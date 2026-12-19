@@ -4,3 +4,4 @@ __pycache__/
 diagrams/src/*.pdf
 diagrams/src/.*.print.html
 Chapter *
+tools/
