@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 640pt 288pt; margin: 0 }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; margin-top: 10pt; }
+.panel { border-radius: 6pt; padding: 8pt 10pt 8pt; border: 0.7pt solid; }
+.p1 { background: var(--slate-xl); border-color: var(--slate-m); }
+.p2 { background: var(--teal-xl); border-color: var(--teal-m); }
+.ph { font-weight: 600; font-size: 9.4pt; }
+.p1 .ph { color: var(--slate-d); } .p2 .ph { color: var(--teal-d); }
+.pq { font-family: "Roboto Serif"; font-style: italic; font-size: 7.6pt; color: var(--muted); }
+ul { margin-top: 4pt; padding-left: 10pt; font-family: "Roboto Serif"; font-size: 7.6pt; line-height: 1.3; }
+li { margin-top: 1.5pt; }
+li::marker { color: var(--muted); }
+</style></head>
+<body><div class="frame">
+  <div class="title">Why transformers replaced seq2seq (RNN) models</div>
+  <div class="subtitle">Translating "How are you" into Spanish. The difference is what the decoder can look at.</div>
+  <div class="panels">
+    <div class="panel p1">
+      <div class="ph">Seq2seq with RNNs (2014)</div>
+      <div class="pq">The decoder sees one summary vector</div>
+      <svg width="276pt" height="104pt" viewBox="0 0 276 104" style="margin-top:6pt">
+        <defs><marker id="a1" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#33465a"/></marker></defs>
+        <g font-family="Lexend" font-size="7.6" text-anchor="middle">
+          <!-- encoder -->
+          <text x="62" y="8" fill="#5d5d66" font-size="7">ENCODER</text>
+          <g fill="#e1e7ee" stroke="#6f8399" stroke-width="0.7">
+            <rect x="8" y="34" width="30" height="22" rx="4"/><rect x="48" y="34" width="30" height="22" rx="4"/><rect x="88" y="34" width="30" height="22" rx="4"/>
+          </g>
+          <text x="23" y="48" fill="#33465a">h1</text><text x="63" y="48" fill="#33465a">h2</text>
+          <rect x="88" y="34" width="30" height="22" rx="4" fill="#33465a"/><text x="103" y="48" fill="#fff" font-weight="600">h3</text>
+          <path d="M38 45 H46" stroke="#33465a" stroke-width="1" marker-end="url(#a1)"/><path d="M78 45 H86" stroke="#33465a" stroke-width="1" marker-end="url(#a1)"/>
+          <text x="23" y="76" fill="#1d1d22">How</text><text x="63" y="76" fill="#1d1d22">are</text><text x="103" y="76" fill="#1d1d22">you</text>
+          <path d="M23 68 V58" stroke="#6f8399" stroke-width="0.8" marker-end="url(#a1)"/><path d="M63 68 V58" stroke="#6f8399" stroke-width="0.8" marker-end="url(#a1)"/><path d="M103 68 V58" stroke="#6f8399" stroke-width="0.8" marker-end="url(#a1)"/>
+          <!-- bottleneck -->
+          <path d="M118 45 H160" stroke="#8e3445" stroke-width="2" marker-end="url(#a1)"/>
+          <text x="139" y="38" fill="#8e3445" font-size="6.8">only h3</text>
+          <!-- decoder -->
+          <text x="212" y="8" fill="#5d5d66" font-size="7">DECODER</text>
+          <g fill="#f2f5f8" stroke="#6f8399" stroke-width="0.7">
+            <rect x="164" y="34" width="30" height="22" rx="4"/><rect x="204" y="34" width="30" height="22" rx="4"/><rect x="244" y="34" width="30" height="22" rx="4"/>
+          </g>
+          <path d="M194 45 H202" stroke="#33465a" stroke-width="1" marker-end="url(#a1)"/><path d="M234 45 H242" stroke="#33465a" stroke-width="1" marker-end="url(#a1)"/>
+          <path d="M179 34 V24" stroke="#6f8399" stroke-width="0.8" marker-end="url(#a1)"/><path d="M219 34 V24" stroke="#6f8399" stroke-width="0.8" marker-end="url(#a1)"/><path d="M259 34 V24" stroke="#6f8399" stroke-width="0.8" marker-end="url(#a1)"/>
+          <text x="179" y="19" fill="#1d1d22">¿Cómo</text><text x="219" y="19" fill="#1d1d22">estás</text><text x="259" y="19" fill="#1d1d22">?</text>
+          <text x="138" y="98" fill="#5d5d66" font-size="6.8" font-family="Roboto Serif" font-style="italic">each step waits for the one before it, in and out</text>
+        </g>
+      </svg>
+      <ul>
+        <li>Decoder uses only the final hidden state: like answering questions about a book from its summary.</li>
+        <li>Input and output are both processed one token at a time, so long inputs are slow; long chains also suffer vanishing or exploding gradients.</li>
+      </ul>
+    </div>
+    <div class="panel p2">
+      <div class="ph">Transformer with attention (2017)</div>
+      <div class="pq">The decoder looks at every input token, weighted</div>
+      <svg width="276pt" height="104pt" viewBox="0 0 276 104" style="margin-top:6pt">
+        <defs><marker id="a2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1f5f5b"/></marker></defs>
+        <g font-family="Lexend" font-size="7.6" text-anchor="middle">
+          <g fill="#dcebe8" stroke="#4f8d86" stroke-width="0.7">
+            <rect x="16" y="58" width="34" height="28" rx="4"/><rect x="56" y="58" width="34" height="28" rx="4"/><rect x="96" y="58" width="34" height="28" rx="4"/>
+          </g>
+          <text x="33" y="70" fill="#1f5f5b">How</text><text x="73" y="70" fill="#1f5f5b">are</text><text x="113" y="70" fill="#1f5f5b">you</text>
+          <text x="33" y="81" fill="#1f5f5b" font-size="6.6" font-weight="600">0.70</text><text x="73" y="81" fill="#1f5f5b" font-size="6.6" font-weight="600">0.10</text><text x="113" y="81" fill="#1f5f5b" font-size="6.6" font-weight="600">0.20</text>
+          <path d="M196 31 C150 31 50 34 33 57" stroke="#4f8d86" stroke-width="2.6" fill="none" opacity=".9"/>
+          <path d="M196 31 C160 33 85 38 73 57" stroke="#4f8d86" stroke-width="0.8" fill="none"/>
+          <path d="M196 31 C170 35 122 42 113 57" stroke="#4f8d86" stroke-width="1.5" fill="none"/>
+          <text x="73" y="8" fill="#5d5d66" font-size="7">ALL INPUT TOKENS AT ONCE</text>
+          <!-- decoder query -->
+          <rect x="196" y="20" width="62" height="22" rx="4" fill="#1f5f5b"/>
+          <text x="227" y="34" fill="#fff" font-weight="600">query: ¿Cómo</text>
+          <text x="227" y="58" fill="#5d5d66" font-size="6.8" font-family="Roboto Serif" font-style="italic">attention weights</text>
+          <text x="227" y="67" fill="#5d5d66" font-size="6.8" font-family="Roboto Serif" font-style="italic">sum to 1</text>
+          <text x="138" y="98" fill="#5d5d66" font-size="6.8" font-family="Roboto Serif" font-style="italic">line width and number = attention weight on each input token</text>
+        </g>
+      </svg>
+      <ul>
+        <li>Attention weighs the importance of every input token when generating each output token.</li>
+        <li>Input tokens are processed in parallel (fast prefill). Output is still generated one token at a time.</li>
+      </ul>
+    </div>
+  </div>
+</div></body></html>

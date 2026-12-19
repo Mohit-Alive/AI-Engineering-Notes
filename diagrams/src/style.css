@@ -1,0 +1,28 @@
+/* Shared look for every diagram in these notes (PaperDraw conventions: Lexend + Roboto Serif, layered colour, live text). */
+:root {
+  --ink: #1d1d22;
+  --muted: #5d5d66;
+  --rule: #b9b6ae;
+  --paper: #fbfaf7;
+  --line: #3c3c3c;
+
+  --teal-d: #1f5f5b; --teal-m: #4f8d86; --teal-l: #dcebe8; --teal-xl: #eff6f4;
+  --plum-d: #553a73; --plum-m: #8a72a8; --plum-l: #e7e0f0; --plum-xl: #f4f0f8;
+  --ochre-d: #87560f; --ochre-m: #c08a3a; --ochre-l: #f3e6cf; --ochre-xl: #faf4e8;
+  --rose-d: #8e3445; --rose-m: #c46b7a; --rose-l: #f4dfe2; --rose-xl: #fbf1f2;
+  --slate-d: #33465a; --slate-m: #6f8399; --slate-l: #e1e7ee; --slate-xl: #f2f5f8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body { font-family: "Lexend"; color: var(--ink); font-size: 9pt; line-height: 1.3; }
+.serif { font-family: "Roboto Serif"; }
+.it { font-family: "Roboto Serif"; font-style: italic; }
+.muted { color: var(--muted); }
+.h { font-weight: 600; }
+.small { font-size: 7.6pt; }
+.frame { padding: 16pt 18pt; }
+.title { font-weight: 600; font-size: 11pt; letter-spacing: 0.01em; }
+.subtitle { font-family: "Roboto Serif"; font-style: italic; color: var(--muted); font-size: 8.4pt; margin-top: 2pt; }
+.card { border-radius: 5pt; padding: 6pt 8pt; border: 0.7pt solid; }
+.pill { display: inline-block; border-radius: 99pt; padding: 1.5pt 7pt; font-size: 7.6pt; font-weight: 600; }
+svg { overflow: visible; display: block; }

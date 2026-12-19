@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 600pt 236pt; margin: 0 }
+.lane { display: grid; grid-template-columns: 118pt 1fr; column-gap: 12pt; align-items: center; margin-top: 12pt; }
+.tag { border-radius: 6pt; padding: 8pt 10pt; color: #fff; }
+.tag .name { font-weight: 600; font-size: 9.6pt; }
+.tag .q { font-family: "Roboto Serif"; font-style: italic; font-size: 7.6pt; margin-top: 2pt; opacity: .92; }
+.flow { display: flex; align-items: center; position: relative; }
+.step { width: 116pt; flex: none; align-self: stretch; border-radius: 5pt; padding: 6pt 8pt; border: 0.7pt solid; }
+.step b { font-weight: 600; font-size: 9pt; display: block; }
+.step span { font-family: "Roboto Serif"; font-size: 7.4pt; color: var(--muted); display: block; margin-top: 1.5pt; line-height: 1.25; }
+.arrow { width: 34pt; height: 12pt; flex: none; }
+.ml .tag { background: var(--slate-d); }
+.ml .step { background: var(--slate-xl); border-color: var(--slate-m); }
+.ml .step b { color: var(--slate-d); }
+.ai .tag { background: var(--teal-d); }
+.ai .step { background: var(--teal-xl); border-color: var(--teal-m); }
+.ai .step b { color: var(--teal-d); }
+.ai .step.first { background: var(--teal-l); border-width: 1.1pt; }
+.loop { position: absolute; left: 0; top: 100%; }
+.note { margin-top: 34pt; border-top: 0.6pt solid var(--rule); padding-top: 6pt; font-family: "Roboto Serif"; font-size: 7.8pt; color: var(--muted); }
+.note b { font-family: "Lexend"; font-weight: 600; color: var(--ink); }
+</style></head>
+<body><div class="frame">
+  <div class="title">ML engineering vs AI engineering: the order of work flips</div>
+  <div class="subtitle">With a model available as an API, you can show a product works before spending on data or models.</div>
+
+  <div class="lane ml">
+    <div class="tag"><div class="name">ML engineering</div><div class="q">model first</div></div>
+    <div class="flow">
+      <div class="step"><b>Data</b><span>Collect and label a dataset</span></div>
+      <svg class="arrow" viewBox="0 0 34 12"><path d="M3 6 H27" stroke="#33465a" stroke-width="1.2" fill="none"/><path d="M26 2.5 L31 6 L26 9.5 Z" fill="#33465a"/></svg>
+      <div class="step"><b>Model</b><span>Train your own model</span></div>
+      <svg class="arrow" viewBox="0 0 34 12"><path d="M3 6 H27" stroke="#33465a" stroke-width="1.2" fill="none"/><path d="M26 2.5 L31 6 L26 9.5 Z" fill="#33465a"/></svg>
+      <div class="step"><b>Product</b><span>Ship it, months later</span></div>
+    </div>
+  </div>
+
+  <div class="lane ai">
+    <div class="tag"><div class="name">AI engineering</div><div class="q">product first</div></div>
+    <div class="flow">
+      <div class="step first"><b>Product</b><span>Prototype on a model API, test with users</span></div>
+      <svg class="arrow" viewBox="0 0 34 12"><path d="M3 6 H27" stroke="#1f5f5b" stroke-width="1.2" fill="none"/><path d="M26 2.5 L31 6 L26 9.5 Z" fill="#1f5f5b"/></svg>
+      <div class="step"><b>Data</b><span>Collect data only if it shows promise</span></div>
+      <svg class="arrow" viewBox="0 0 34 12"><path d="M3 6 H27" stroke="#1f5f5b" stroke-width="1.2" fill="none"/><path d="M26 2.5 L31 6 L26 9.5 Z" fill="#1f5f5b"/></svg>
+      <div class="step"><b>Model</b><span>Finetune or build your own if needed</span></div>
+      <svg class="loop" width="416pt" height="22pt" viewBox="0 0 416 22">
+        <path d="M358 1 V11 Q358 16 353 16 H63 Q58 16 58 11 V5" stroke="#4f8d86" stroke-width="1.1" fill="none" stroke-dasharray="3 2.2"/>
+        <path d="M54.5 7 L58 1 L61.5 7 Z" fill="#4f8d86"/>
+        <rect x="116" y="10" width="184" height="12" fill="#fbfaf7"/>
+        <text x="208" y="19" text-anchor="middle" font-family="Roboto Serif" font-style="italic" font-size="7.4" fill="#1f5f5b">iterate: a better model enables a better product</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="note"><b>Why it matters.</b> One engineer can now own the whole loop, from product to data to model. AI engineering has become closer to full-stack work, and front-end skills count for more than they did in ML engineering.</div>
+</div></body></html>

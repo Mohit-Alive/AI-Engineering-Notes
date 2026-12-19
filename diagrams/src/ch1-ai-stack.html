@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 620pt 316pt; margin: 0 }
+.stack { margin-top: 12pt; display: grid; grid-template-columns: 112pt 1fr 92pt; row-gap: 7pt; column-gap: 8pt; }
+.layer { border-radius: 6pt; padding: 8pt 10pt; display: flex; flex-direction: column; justify-content: center; }
+.layer .n { font-size: 7.4pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: .85; }
+.layer .name { font-weight: 600; font-size: 10pt; margin-top: 1pt; }
+.layer .q { font-family: "Roboto Serif"; font-style: italic; font-size: 7.6pt; margin-top: 3pt; line-height: 1.25; }
+.row { display: grid; gap: 6pt; }
+.c { border-radius: 4.5pt; padding: 6pt 8pt; border: 0.7pt solid; }
+.c b { font-weight: 600; font-size: 8.6pt; display: block; }
+.c span { font-family: "Roboto Serif"; font-size: 7.5pt; line-height: 1.25; display: block; margin-top: 2pt; color: var(--muted); }
+.app .layer { background: var(--teal-d); color: #fff; }
+.app .c { background: var(--teal-xl); border-color: var(--teal-m); }
+.app .c b { color: var(--teal-d); }
+.mod .layer { background: var(--plum-d); color: #fff; }
+.mod .c { background: var(--plum-xl); border-color: var(--plum-m); }
+.mod .c b { color: var(--plum-d); }
+.inf .layer { background: var(--ochre-d); color: #fff; }
+.inf .c { background: var(--ochre-xl); border-color: var(--ochre-m); }
+.inf .c b { color: var(--ochre-d); }
+.side { display: flex; align-items: center; font-size: 7.6pt; line-height: 1.25; }
+.side .box { border-left: 1.6pt solid; padding-left: 6pt; }
+.app .side .box { border-color: var(--teal-m); color: var(--teal-d); }
+.mod .side .box { border-color: var(--plum-m); color: var(--plum-d); }
+.inf .side .box { border-color: var(--ochre-m); color: var(--ochre-d); }
+.contents { display: contents; }
+.foot { margin-top: 10pt; display: flex; justify-content: space-between; font-size: 7.6pt; color: var(--muted); }
+</style></head>
+<body><div class="frame">
+  <div class="title">The AI engineering stack</div>
+  <div class="subtitle">Three layers. Most new AI-engineering work sits in the top layer, on top of a model someone else trained.</div>
+
+  <div class="stack">
+    <div class="contents app">
+      <div class="layer"><div class="n">Layer 1</div><div class="name">Application development</div><div class="q">Build products on top of an existing model</div></div>
+      <div class="row" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+        <div class="c"><b>Evaluation</b><span>Judge open-ended outputs, catch failures, reduce risk</span></div>
+        <div class="c"><b>Prompt engineering</b><span>Clear instructions and examples, no weight updates</span></div>
+        <div class="c"><b>Context construction</b><span>Give the model facts and tools: RAG and agents</span></div>
+        <div class="c"><b>AI interface</b><span>Chat app, plugin, API: where users meet the model</span></div>
+      </div>
+      <div class="side"><div class="box"><span class="h">Most new work</span><br>happens here</div></div>
+    </div>
+
+    <div class="contents mod">
+      <div class="layer"><div class="n">Layer 2</div><div class="name">Model development</div><div class="q">Make, adapt and speed up models</div></div>
+      <div class="row" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+        <div class="c"><b>Modeling &amp; training</b><span>Architecture, pre-training, finetuning (PyTorch, HF Transformers)</span></div>
+        <div class="c"><b>Dataset engineering</b><span>Curate, generate, annotate and deduplicate data; tokenization</span></div>
+        <div class="c"><b>Inference optimization</b><span>Make models faster and cheaper</span></div>
+        <div class="c"><b>Model evaluation</b><span>Benchmarks and metrics for the model itself</span></div>
+      </div>
+      <div class="side"><div class="box"><span class="h">Classic ML skills</span><br>still matter here</div></div>
+    </div>
+
+    <div class="contents inf">
+      <div class="layer"><div class="n">Layer 3</div><div class="name">Infrastructure</div><div class="q">Run everything reliably</div></div>
+      <div class="row" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+        <div class="c"><b>Model serving</b><span>Host the model behind an API</span></div>
+        <div class="c"><b>Compute management</b><span>GPUs, clusters, scheduling</span></div>
+        <div class="c"><b>Data management</b><span>Storage and data pipelines</span></div>
+        <div class="c"><b>Monitoring</b><span>Track quality, latency and cost in production</span></div>
+      </div>
+      <div class="side"><div class="box"><span class="h">Changed least</span><br>since classic ML</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Closer to the user at the top, closer to the hardware at the bottom.</span><span class="it">After Chip Huyen, AI Engineering, ch. 1</span></div>
+</div></body></html>

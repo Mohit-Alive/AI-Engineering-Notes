@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 640pt 372pt; margin: 0 }
+.wrap { display: grid; grid-template-columns: 232pt 1fr; gap: 16pt; margin-top: 10pt; }
+.col { display: flex; flex-direction: column; align-items: stretch; }
+.b { border-radius: 4.5pt; padding: 4.5pt 8pt; border: 0.7pt solid; font-size: 8.2pt; display: flex; justify-content: space-between; align-items: baseline; }
+.b i { font-family: "Roboto Serif"; font-style: italic; font-size: 7.2pt; color: var(--muted); }
+.io { background: #fff; border-color: var(--rule); }
+.emb { background: var(--ochre-xl); border-color: var(--ochre-m); } .emb b { color: var(--ochre-d); }
+.out { background: var(--rose-xl); border-color: var(--rose-m); } .out b { color: var(--rose-d); }
+.blk { border-radius: 6pt; border: 1pt solid var(--plum-m); background: var(--plum-xl); padding: 6pt 8pt 6pt; position: relative; }
+.blk .lab { font-size: 7.2pt; font-weight: 600; color: var(--plum-d); letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.blk .x { background: var(--plum-d); color: #fff; border-radius: 99pt; padding: 0 6pt; letter-spacing: 0; text-transform: none; }
+.norm { background: #fff; border-color: var(--plum-m); }
+.att { background: var(--plum-l); border-color: var(--plum-m); } .att b { color: var(--plum-d); }
+.mlp { background: var(--slate-l); border-color: var(--slate-m); } .mlp b { color: var(--slate-d); }
+.add { align-self: center; width: 15pt; height: 15pt; border-radius: 99pt; border: 0.8pt solid var(--plum-d); color: var(--plum-d); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 9pt; background: #fff; }
+.down { height: 10pt; display: flex; justify-content: center; }
+.res { position: absolute; right: -11pt; font-family: "Roboto Serif"; font-style: italic; font-size: 6.8pt; color: var(--plum-d); writing-mode: vertical-rl; }
+
+.side h4 { font-weight: 600; font-size: 9.4pt; color: var(--plum-d); }
+.steps { display: flex; align-items: center; margin-top: 6pt; flex-wrap: nowrap; }
+.s { border-radius: 4pt; border: 0.7pt solid var(--plum-m); background: #fff; padding: 4pt 5pt; font-size: 7.6pt; text-align: center; line-height: 1.15; }
+.s small { display: block; font-family: "Roboto Serif"; font-size: 6.6pt; color: var(--muted); margin-top: 1pt; }
+.s.opt { border-style: dashed; }
+.s.hi { background: var(--plum-d); color: #fff; border-color: var(--plum-d); }
+.s.hi small { color: #e7e0f0; }
+.ar { width: 12pt; height: 8pt; flex: none; }
+.formula { margin-top: 8pt; padding: 6pt 9pt; background: var(--plum-xl); border-left: 2pt solid var(--plum-m); font-family: "Roboto Serif"; font-size: 9.4pt; }
+.formula .sub { font-size: 7.4pt; color: var(--muted); font-style: italic; margin-top: 2pt; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin-top: 9pt; }
+.mini { border-radius: 5pt; padding: 6pt 8pt; font-family: "Roboto Serif"; font-size: 7.5pt; line-height: 1.3; }
+.mini b { font-family: "Lexend"; font-weight: 600; font-size: 8pt; display: block; margin-bottom: 1.5pt; }
+.m1 { background: var(--teal-xl); border: 0.7pt solid var(--teal-m); } .m1 b { color: var(--teal-d); }
+.m2 { background: var(--ochre-xl); border: 0.7pt solid var(--ochre-m); } .m2 b { color: var(--ochre-d); }
+table.dims { width: 100%; border-collapse: collapse; margin-top: 9pt; font-size: 7.6pt; }
+table.dims th { text-align: left; font-weight: 600; color: var(--plum-d); border-bottom: 0.8pt solid var(--plum-m); padding: 2pt 4pt; }
+table.dims td { padding: 2pt 4pt; border-bottom: 0.5pt solid #e2dfd8; font-family: "Roboto Serif"; }
+table.dims td:first-child { font-family: "Lexend"; }
+</style></head>
+<body><div class="frame">
+  <div class="title">Inside a decoder-only transformer (Llama-style)</div>
+  <div class="subtitle">Left: the full model, bottom to top. Right: what happens inside one attention head.</div>
+  <div class="wrap">
+    <div class="col" style="flex-direction: column-reverse;">
+      <div class="b io"><b>Input tokens</b><i>"The quick brown"</i></div>
+      <div class="down"><svg width="8" height="10"><path d="M4 10 V2" stroke="#3c3c3c" stroke-width="0.9"/><path d="M1.5 4 L4 0 L6.5 4 Z" fill="#3c3c3c"/></svg></div>
+      <div class="b emb"><b>Embedding + position info</b><i>token id to vector</i></div>
+      <div class="down"><svg width="8" height="10"><path d="M4 10 V2" stroke="#3c3c3c" stroke-width="0.9"/><path d="M1.5 4 L4 0 L6.5 4 Z" fill="#3c3c3c"/></svg></div>
+      <div class="blk">
+        <div class="lab"><span>Transformer block</span><span class="x">repeated N times</span></div>
+        <div class="col" style="flex-direction: column-reverse; margin-top: 4pt; gap: 3pt;">
+          <div class="b norm"><b>RMSNorm</b><i>normalize</i></div>
+          <div class="b att"><b>Multi-head self-attention</b><i>tokens look at each other</i></div>
+          <div class="add">+</div>
+          <div class="b norm"><b>RMSNorm</b><i>normalize</i></div>
+          <div class="b mlp"><b>MLP (feed-forward)</b><i>linear, activation, linear</i></div>
+          <div class="add">+</div>
+        </div>
+        <div class="res" style="top: 32pt;">residual (skip) connections</div>
+      </div>
+      <div class="down"><svg width="8" height="10"><path d="M4 10 V2" stroke="#3c3c3c" stroke-width="0.9"/><path d="M1.5 4 L4 0 L6.5 4 Z" fill="#3c3c3c"/></svg></div>
+      <div class="b out"><b>Output layer (unembedding)</b><i>vector to logits</i></div>
+      <div class="down"><svg width="8" height="10"><path d="M4 10 V2" stroke="#3c3c3c" stroke-width="0.9"/><path d="M1.5 4 L4 0 L6.5 4 Z" fill="#3c3c3c"/></svg></div>
+      <div class="b io"><b>Softmax: next-token probabilities</b><i>fox 0.71</i></div>
+    </div>
+
+    <div class="side">
+      <h4>One attention head</h4>
+      <div class="steps">
+        <div class="s">Q, K, V<small>xW<sub>Q</sub>, xW<sub>K</sub>, xW<sub>V</sub></small></div>
+        <svg class="ar" viewBox="0 0 12 8"><path d="M1 4 H8" stroke="#553a73" stroke-width="0.9"/><path d="M7.5 1.5 L11 4 L7.5 6.5 Z" fill="#553a73"/></svg>
+        <div class="s">MatMul<small>Q K<sup>T</sup></small></div>
+        <svg class="ar" viewBox="0 0 12 8"><path d="M1 4 H8" stroke="#553a73" stroke-width="0.9"/><path d="M7.5 1.5 L11 4 L7.5 6.5 Z" fill="#553a73"/></svg>
+        <div class="s">Scale<small>÷ √d</small></div>
+        <svg class="ar" viewBox="0 0 12 8"><path d="M1 4 H8" stroke="#553a73" stroke-width="0.9"/><path d="M7.5 1.5 L11 4 L7.5 6.5 Z" fill="#553a73"/></svg>
+        <div class="s opt">Mask<small>hide future</small></div>
+        <svg class="ar" viewBox="0 0 12 8"><path d="M1 4 H8" stroke="#553a73" stroke-width="0.9"/><path d="M7.5 1.5 L11 4 L7.5 6.5 Z" fill="#553a73"/></svg>
+        <div class="s">Softmax<small>weights</small></div>
+        <svg class="ar" viewBox="0 0 12 8"><path d="M1 4 H8" stroke="#553a73" stroke-width="0.9"/><path d="M7.5 1.5 L11 4 L7.5 6.5 Z" fill="#553a73"/></svg>
+        <div class="s">MatMul<small>× V</small></div>
+        <svg class="ar" viewBox="0 0 12 8"><path d="M1 4 H8" stroke="#553a73" stroke-width="0.9"/><path d="M7.5 1.5 L11 4 L7.5 6.5 Z" fill="#553a73"/></svg>
+        <div class="s hi">Concat heads<small>then × W<sub>O</sub></small></div>
+      </div>
+      <div class="formula">Attention(Q, K, V) = softmax( Q K<sup>T</sup> / √d ) V
+        <div class="sub">Query: what this token is looking for. Key: what each token offers. Value: the content passed on.</div></div>
+
+      <div class="grid2">
+        <div class="mini m1"><b>Prefill</b>All prompt tokens are processed in parallel; their K and V vectors are computed once and cached (the KV cache).</div>
+        <div class="mini m2"><b>Decode</b>Output is generated one token at a time; each new query attends to all cached keys. This step is the slow, sequential part.</div>
+      </div>
+
+      <table class="dims">
+        <tr><th>Llama 2-7B</th><th>Value</th><th>Meaning</th></tr>
+        <tr><td>Blocks (N)</td><td>32</td><td>transformer blocks stacked</td></tr>
+        <tr><td>Model dim d</td><td>4,096</td><td>width of each token vector</td></tr>
+        <tr><td>Heads</td><td>32 × 128</td><td>4,096 split into 32 heads of 128</td></tr>
+        <tr><td>FFN dim</td><td>11,008</td><td>hidden width inside the MLP</td></tr>
+        <tr><td>Vocabulary</td><td>32,000</td><td>rows in the embedding matrix</td></tr>
+        <tr><td>Context</td><td>4,096</td><td>max tokens; does not change parameter count</td></tr>
+      </table>
+    </div>
+  </div>
+</div></body></html>
