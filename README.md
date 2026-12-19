@@ -4,8 +4,8 @@ Chapter-by-chapter notes on **AI Engineering** by Chip Huyen. Each chapter ends 
 
 | # | Chapter | Diagrams |
 |---|---|---|
-| 1 | [Introduction to Building AI Applications with Foundation Models](01-Introduction-to-Building-AI-Apps.md) | AI engineering stack, ML vs AI workflow |
-| 2 | [Understanding Foundation Models](02-Understanding-Foundation-Models.md) | Seq2seq vs attention, transformer, post-training, sampling |
+| 1 | [Chapter 1: Introduction to Building AI Applications with Foundation Models](Chapter%201%3A%20Introduction%20to%20Building%20AI%20Applications%20with%20Foundation%20Models/README.md) | AI engineering stack, ML vs AI workflow |
+| 2 | [Chapter 2: Understanding Foundation Models](Chapter%202%3A%20Understanding%20Foundation%20Models/README.md) | Seq2seq vs attention, transformer, post-training, sampling |
 
 ## Diagrams
 

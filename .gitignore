@@ -3,5 +3,6 @@ __pycache__/
 *.pyc
 diagrams/src/*.pdf
 diagrams/src/.*.print.html
-Chapter *
+/Chapter 1: Introduction to Building AI Apps with Foundation Models
+/Chapter 2: Understanding Foundational Models
 tools/
