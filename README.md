@@ -1,6 +1,6 @@
 # AI Engineering: Notes
 
-Chapter-by-chapter notes on **AI Engineering** by Chip Huyen, written from a video walkthrough of the book (transcripts in this folder) and checked against the book. Each chapter ends with a **Corrections to the video** table and a **Quick revision** table.
+Chapter-by-chapter notes on **AI Engineering** by Chip Huyen. Each chapter ends with a **Quick revision** table.
 
 | # | Chapter | Diagrams |
 |---|---|---|

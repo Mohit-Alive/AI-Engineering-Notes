@@ -1,7 +1,6 @@
 # Chapter 1: Introduction to Building AI Applications with Foundation Models
 
-> Notes on *AI Engineering* by Chip Huyen, written from the video walkthrough and checked against the book.
-> Where the video was wrong or incomplete, the fix is in the text. Every fix is also listed in [Corrections to the video](#corrections-to-the-video).
+> Notes on *AI Engineering* by Chip Huyen.
 
 ---
 
@@ -29,8 +28,6 @@ Models got bigger (more data, parameters and compute, following **scaling laws**
 | **More investment** | Money poured into AI companies after ChatGPT |
 | **Low entry barrier** | You call an API; no GPUs, no ML training, often you can start with plain-English prompts |
 | **Self-supervision** | Models learn from unlabeled text, so training data can scale to trillions of tokens (see §4) |
-
-> ✏️ **Correction:** The video says AI engineering lets you "build apps without writing code". More precisely, you can **start** without ML expertise and prototype with natural-language prompts. Production apps still need normal software engineering.
 
 ---
 
@@ -99,8 +96,6 @@ The sentence *"I love street food."* gives 6 training examples for free:
 - CLIP is an **embedding model**: it maps images and text into the same vector space. It does not generate text.
 - **Embedding** = a vector that captures the **meaning** of the data. Similar meanings give nearby vectors.
 
-> ✏️ **Correction:** The video calls these "multimodel" LLMs. The term is **multimodal** (many modalities), not "multi-model".
-
 ---
 
 ## 6. Three ways to adapt a foundation model
@@ -110,8 +105,6 @@ The sentence *"I love street food."* gives 6 training examples for free:
 | **Prompt engineering** | Give clear instructions and examples in the input | No | Lowest |
 | **RAG** (Retrieval-Augmented Generation) | Retrieve relevant information from a database or documents and add it to the prompt. This is **context construction**; it reduces hallucination | No | Medium |
 | **Finetuning** | Train the model further on your own data | Yes | Highest |
-
-> ✏️ **Correction:** The video says finetuning "keeps most weights frozen and trains a part". That describes **parameter-efficient finetuning (PEFT)**, such as LoRA. **Full finetuning** updates all weights. Both are types of finetuning.
 
 Foundation models make AI apps **cheaper and faster to build**: time to market drops from months to days.
 
@@ -208,23 +201,6 @@ Models, prices and APIs change fast. Keep re-checking **cost vs. benefit** and *
 | Who owns what | Data scientists work on data and model, not the product | One engineer can see and own the **whole stack** |
 
 So AI engineering is closer to **full-stack** work. Front-end skills (for example JavaScript frameworks for AI apps) matter more than they did in ML engineering.
-
----
-
-## Corrections to the video
-
-| Video said | Correct version |
-|---|---|
-| AI engineering lets you build apps "without writing code" | You can **start** without ML expertise using prompts; production apps still need code |
-| LLM + modalities = foundation model | "Foundation model" covers both LLMs and multimodal models |
-| "Multimodel" LLM | **Multimodal** |
-| Finetuning = freeze most weights, train some | That is **PEFT**; **full finetuning** updates all weights |
-| Human-in-the-loop is there because AI engineering is iterative | Human-in-the-loop is about **how much the AI acts on its own** (Crawl-Walk-Run). The iterative product → data → model loop is a separate idea |
-| Latency metrics "TTF, TTT, TPOT" | **TTFT** (time to first token), **TPOT** (time per output token), **total latency** |
-| AI engineering always needs multiple GPU clusters | **Training and serving** big models needs a lot of compute; app builders using APIs usually don't manage GPUs |
-| "OpenAI and Claude" offer models | **Anthropic** is the company; Claude is its model |
-
-**Added from the book:** the token ≈ ¾ word rule, MLM use cases, the CLIP dataset size, the three levels of use-case risk, the role of AI and humans (Crawl-Walk-Run), the usefulness threshold, and the "last mile" milestone example.
 
 ---
 

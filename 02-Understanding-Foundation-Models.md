@@ -1,7 +1,6 @@
 # Chapter 2: Understanding Foundation Models
 
-> Notes on *AI Engineering* by Chip Huyen, written from the video walkthrough and checked against the book.
-> Where the video was wrong or incomplete, the fix is in the text. Every fix is also listed in [Corrections to the video](#corrections-to-the-video).
+> Notes on *AI Engineering* by Chip Huyen.
 
 You rarely train a foundation model yourself, but its design choices shape how you use it. This chapter looks at a model from four angles:
 
@@ -311,27 +310,6 @@ The model states things that are not grounded in fact. Two hypotheses for why:
 - The InstructGPT paper found that **RLHF made hallucination worse than SFT alone**. Labelers still preferred the RLHF model overall: more helpful, less toxic.
 - **Prompt tricks:** "Answer as truthfully as possible; if unsure, say 'I don't know'". Asking for **shorter** answers gives fewer chances to make things up.
 - The real defense is a good **evaluation pipeline** that detects failures. That is the topic of **Chapter 3**.
-
----
-
-## Corrections to the video
-
-| Video said | Correct version |
-|---|---|
-| Common Crawl has low representation of "Telugu or **Vietnamese**" | Telugu, yes (also Punjabi, Swahili, Urdu and others). Vietnamese appears in the book as a **translation** example (its pronouns lose meaning in English) |
-| Prefill processes "the KV from the **encoder**" | GPT-style LLMs are **decoder-only**, with no encoder. Prefill computes K and V for the **prompt tokens** and stores them in the **KV cache** |
-| MLP activation is "ReLU or **GLU**" | Common activations are **ReLU and GELU**. Llama uses **SwiGLU** (a gated variant), so "GLU-style" is fine for Llama |
-| Parameter count doesn't depend on context length | True with **rotary** position encoding. With a **learned** positional embedding table, a longer max context adds `positions × d_model` parameters |
-| MoE router picks an "**adapter**" depending on the **task** | They are **experts** (MLP blocks). The router chooses **per token, per layer**, not per task |
-| Model too big (14 GB) → "that's why **sparse models / MoE**" | MoE reduces **compute per token**, not memory: all experts must still be loaded. **Quantization** reduces memory |
-| Loss vs. parameters goes down then up "because of **overfitting**" | In Chinchilla's curves the U-shape is for a **fixed compute budget**: too small a model can't use the compute, too large a model gets too few tokens |
-| Electricity is needed "to run inference" | Both **training and inference** consume power |
-| Knowledge-mismatch hallucination comes from **preference finetuning** | Schulman's argument is about **SFT**, where the model imitates labelers who know more than it does |
-| Test-time compute declines because of "**adversaries / adversarial attack**" | With many samples, it's more likely that some output **fools the verifier** |
-| Post-processing = **manually** checking brackets | It means **automated scripts** that fix common format errors |
-| Each H100 "delivers 5.2 × 10¹⁸ FLOPs a day" | That figure is the book's **assumption** (60 TFLOP/s sustained), used for the example |
-
-**Added from the book:** English share of Common Crawl, token counts per language (Hindi 32, Burmese 72), domain-specific model examples, the Llama dimension table, Mixtral's active parameters, FLOPs vs FLOP/s, the reward-model loss intuition, DPO and best-of-N, verifier results, LinkedIn's post-processing numbers, and hallucination mitigations.
 
 ---
 
