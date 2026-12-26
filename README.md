@@ -1,6 +1,6 @@
 # AI Engineering: Notes
 
-Chapter-by-chapter notes on **AI Engineering** by Chip Huyen. Each chapter ends with a **Quick revision** table and handwritten **revision sheets** (in its `revision/` folder).
+Chapter-by-chapter notes on **AI Engineering** by Chip Huyen. Each chapter ends with a **Quick revision** table and handwritten **revision sheets** in its `revision/` folder, as a print-ready vector PDF and as images.
 
 | # | Chapter | Diagrams | Revision sheets |
 |---|---|---|---|

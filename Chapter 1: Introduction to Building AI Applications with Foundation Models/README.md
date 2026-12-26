@@ -2,7 +2,7 @@
 
 > Notes on *AI Engineering* by Chip Huyen.
 >
-> **Handwritten revision sheets:** [Page 1](revision/ch1-page-1.png) [Page 2](revision/ch1-page-2.png)
+> **Handwritten revision sheets:** [PDF for printing](revision/ch1-revision-sheets.pdf), or as images: [Page 1](revision/ch1-page-1.png) [Page 2](revision/ch1-page-2.png)
 
 ---
 

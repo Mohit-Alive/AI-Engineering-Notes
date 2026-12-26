@@ -1,7 +1,7 @@
 // sketch.js: draws hand-made strokes around page elements (boxes, highlighter, underlines, circles, arrows).
 // Markup:  data-box="blue" [data-fill="hl-y"] [data-dash]   class="hl" data-h="y|g|p|b|o"   class="ul" [data-u="red"] [data-double]
 //          class="circ" [data-c="red"]   <i class="arr" data-from="id" data-to="id" data-fs="r|l|t|b|c" data-ts="..." data-c="ink" data-curve=".2"></i>
-//          class="strike"   <svg class="ill"> ... <g class="hand"> strokes get a wobble filter.
+//          class="strike"   <svg class="ill"> ... <g class="hand"> strokes get a hand-drawn wobble (vector).
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   let seed = 11;
@@ -90,20 +90,25 @@
     // ruled notebook lines, every 18pt (24px)
     const rule = col("rule");
     for (let y = 58; y < pr.height - 8; y += 24) path(`M0 ${y} L${f(pr.width)} ${y}`, { stroke: rule, w: 0.9 });
+    path(`M48.7 0 L48.7 ${f(pr.height)}`, { stroke: "rgba(214, 80, 80, .4)", w: 1.3 }); // red margin line (36pt)
 
     document.querySelectorAll("[data-fill]:not([data-box])").forEach((el) => { const b = box(el); rect(b.x, b.y, b.w, b.h, { fill: col(el.dataset.fill) }); });
     document.querySelectorAll("[data-box]").forEach((el) => {
       const b = box(el);
       rect(b.x, b.y, b.w, b.h, { stroke: col(el.dataset.box, "#1d2742"), fill: el.dataset.fill ? col(el.dataset.fill) : null, dash: el.hasAttribute("data-dash") ? "4 3" : null, w: +(el.dataset.w || 1.05) });
     });
-    // highlighter goes on top of the ink (multiply), so it also shows on sticky notes
+    // highlighter goes on top of the ink as see-through colour (stays vector in PDF; no blend modes)
     const under = svg;
     svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "sketch"); svg.setAttribute("width", pr.width); svg.setAttribute("height", pr.height);
-    svg.style.zIndex = 5; svg.style.mixBlendMode = "multiply";
+    svg.style.zIndex = 5;
     page.append(svg);
     document.querySelectorAll(".hl").forEach((el) => {
       const c = col("hl-" + (el.dataset.h || "y"));
+      if (el.closest(".sticky, .receipt")) { // tilted notes are their own layer: paint the highlighter right behind the words
+        Object.assign(el.style, { backgroundColor: c, borderRadius: "1.5pt", padding: "0 1.5pt", boxDecorationBreak: "clone", webkitBoxDecorationBreak: "clone" });
+        return;
+      }
       for (const r of el.getClientRects()) {
         const x = r.left - pr.left, y = r.top - pr.top, h = r.height;
         path(`M${f(x - 1.5)} ${f(y + h * 0.58 + j(0.8))} L${f(x + r.width + 1.5)} ${f(y + h * 0.55 + j(0.8))}`, { stroke: c, w: h * 0.62, cap: "butt" });
@@ -134,12 +139,54 @@
       arrow(x1 + +(el.dataset.dx1 || 0), y1 + +(el.dataset.dy1 || 0), x2 + +(el.dataset.dx2 || 0), y2 + +(el.dataset.dy2 || 0),
         { stroke: col(el.dataset.c, "#1d2742"), curve: +(el.dataset.curve || 0), dash: el.hasAttribute("data-dash") ? "4 3" : null });
     });
-    // wobble filter for hand-drawn illustration strokes
-    const defs = document.createElementNS(NS, "svg");
-    defs.setAttribute("width", 0); defs.setAttribute("height", 0); defs.style.position = "absolute";
-    defs.innerHTML = '<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>';
-    document.body.appendChild(defs);
-    document.querySelectorAll("svg.ill .hand").forEach((g) => g.setAttribute("filter", "url(#rough)"));
+    // hand-drawn wobble for illustration strokes: displace the geometry itself (vector, no image filter)
+    const ph = [rnd() * 6.3, rnd() * 6.3, rnd() * 6.3, rnd() * 6.3, rnd() * 6.3, rnd() * 6.3];
+    const A = 1.05;
+    const wob = (x, y) => [
+      x + A * (Math.sin(x * 0.083 + ph[0]) + Math.sin(y * 0.117 + ph[1]) + 0.6 * Math.sin((x + y) * 0.23 + ph[2])) / 2.6,
+      y + A * (Math.sin(y * 0.091 + ph[3]) + Math.sin(x * 0.109 + ph[4]) + 0.6 * Math.sin((x - y) * 0.21 + ph[5])) / 2.6];
+    const toD = (el) => {
+      const g = (a) => +el.getAttribute(a) || 0, tag = el.tagName.toLowerCase();
+      if (tag === "path") return el.getAttribute("d");
+      if (tag === "line") return `M${g("x1")} ${g("y1")} L${g("x2")} ${g("y2")}`;
+      if (tag === "rect") {
+        const x = g("x"), y = g("y"), w = g("width"), h = g("height"), r = Math.min(g("rx"), w / 2, h / 2);
+        if (!r) return `M${x} ${y} H${x + w} V${y + h} H${x} Z`;
+        return `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} H${x + r} Q${x} ${y + h} ${x} ${y + h - r} V${y + r} Q${x} ${y} ${x + r} ${y} Z`;
+      }
+      if (tag === "circle" || tag === "ellipse") {
+        const cx = g("cx"), cy = g("cy"), rx = tag === "circle" ? g("r") : g("rx"), ry = tag === "circle" ? g("r") : g("ry");
+        return `M${cx - rx} ${cy} A${rx} ${ry} 0 1 0 ${cx + rx} ${cy} A${rx} ${ry} 0 1 0 ${cx - rx} ${cy} Z`;
+      }
+      return null;
+    };
+    document.querySelectorAll("svg.ill .hand").forEach((grp) => {
+      grp.querySelectorAll("path, rect, circle, ellipse, line").forEach((el) => {
+        const d = toD(el);
+        if (!d) return;
+        const subs = d.match(/M[^M]*/g) || [d];
+        let out = "";
+        for (const sub of subs) {
+          const tmp = document.createElementNS(NS, "path");
+          tmp.setAttribute("d", sub);
+          el.ownerSVGElement.appendChild(tmp);
+          const L = tmp.getTotalLength(), closed = /z\s*$/i.test(sub.trim());
+          const n = Math.max(2, Math.ceil(L / 2.5));
+          for (let i = 0; i <= n; i++) {
+            const p = tmp.getPointAtLength((L * i) / n), q = wob(p.x, p.y);
+            out += (i ? " L" : " M") + f(q[0]) + " " + f(q[1]);
+          }
+          if (closed) out += " Z";
+          tmp.remove();
+        }
+        const np = document.createElementNS(NS, "path");
+        for (const a of el.attributes) if (!["d", "x", "y", "width", "height", "rx", "ry", "cx", "cy", "r", "x1", "y1", "x2", "y2"].includes(a.name)) np.setAttribute(a.name, a.value);
+        // inherit group styling explicitly where the element had none
+        np.setAttribute("d", out.trim());
+        np.setAttribute("stroke-linejoin", "round");
+        el.replaceWith(np);
+      });
+    });
     document.body.setAttribute("data-drawn", "1");
   }
   document.fonts.ready.then(() => requestAnimationFrame(draw));

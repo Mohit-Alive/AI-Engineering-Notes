@@ -2,7 +2,7 @@
 
 > Notes on *AI Engineering* by Chip Huyen.
 >
-> **Handwritten revision sheets:** [Page 1](revision/ch2-page-1.png) [Page 2](revision/ch2-page-2.png) [Page 3](revision/ch2-page-3.png)
+> **Handwritten revision sheets:** [PDF for printing](revision/ch2-revision-sheets.pdf), or as images: [Page 1](revision/ch2-page-1.png) [Page 2](revision/ch2-page-2.png) [Page 3](revision/ch2-page-3.png)
 
 You rarely train a foundation model yourself, but its design choices shape how you use it. This chapter looks at a model from four angles:
 
