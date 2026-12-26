@@ -1,6 +1,8 @@
 # Chapter 2: Understanding Foundation Models
 
 > Notes on *AI Engineering* by Chip Huyen.
+>
+> **Handwritten revision sheets:** [Page 1](revision/ch2-page-1.png) [Page 2](revision/ch2-page-2.png) [Page 3](revision/ch2-page-3.png)
 
 You rarely train a foundation model yourself, but its design choices shape how you use it. This chapter looks at a model from four angles:
 
@@ -333,3 +335,13 @@ The model states things that are not grounded in fact. Two hypotheses for why:
 | Self-consistency | Pick the most common answer |
 | Constrained sampling | Mask invalid tokens so output follows a format |
 | Hallucination | Confident output not grounded in fact |
+
+---
+
+## Revision sheets
+
+![Revision sheet page 1](revision/ch2-page-1.png)
+
+![Revision sheet page 2](revision/ch2-page-2.png)
+
+![Revision sheet page 3](revision/ch2-page-3.png)

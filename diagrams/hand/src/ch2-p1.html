@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 9pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 / page 1 of 3">
+
+<h1><span class="ch">Ch 2</span> &nbsp;Understanding Foundation Models</h1>
+<div class="sub">AI Engineering, Chip Huyen &nbsp;&mdash;&nbsp; revision notes</div>
+
+<!-- A: four lenses -->
+<div class="sec row" style="gap: 8pt; align-items: stretch;">
+  <div class="box small center" data-box="blue" data-fill="rgba(110,190,255,.18)" style="flex: 1;"><b class="c-blue big">1. Training data</b><br>what it learned from, where it's weak</div>
+  <div class="box small center" data-box="purple" data-fill="rgba(180,150,230,.18)" style="flex: 1;"><b class="c-purple big">2. Modeling</b><br>architecture + size</div>
+  <div class="box small center" data-box="green" data-fill="rgba(120,222,130,.18)" style="flex: 1;"><b class="c-green big">3. Post-training</b><br>text completer &rarr; assistant</div>
+  <div class="box small center" data-box="orange" data-fill="rgba(255,176,90,.2)" style="flex: 1;"><b class="c-orange big">4. Sampling</b><br>how it picks output</div>
+</div>
+
+<!-- B: training data -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">1. Training data</h2> <span class="note c-red">&nbsp; a model is only as good as its data</span>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 178pt;">
+      <svg class="ill" width="178pt" height="72pt" viewBox="0 0 178 72">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 6 H74 L58 34 V58 H22 V34 Z" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.18)"/>
+          <path d="M80 30 H104 M99 25 L105 30 L99 35" stroke="#1d2742" stroke-width="1.3"/>
+          <rect x="110" y="14" width="62" height="34" rx="5" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.22)"/>
+        </g>
+        <text x="40" y="20" text-anchor="middle" font-size="9.5">Common Crawl</text>
+        <text x="40" y="46" text-anchor="middle" font-size="8" fill="#6b7080">filter</text>
+        <text x="141" y="30" text-anchor="middle" font-size="11" fill="#2c7a4b">C4</text>
+        <text x="141" y="42" text-anchor="middle" font-size="7.5" fill="#2c7a4b">cleaned (Google)</text>
+        <text x="4" y="70" font-size="8.5" class="cv" fill="#6b7080">web crawl: fake news, bias, junk</text>
+      </svg>
+      <div class="small mt2"><span class="hl">Quality beats quantity</span>: small model + good data can beat big model + bad data.</div>
+    </div>
+    <div style="flex: 1;">
+      <h3>Multilingual: English &asymp; 46% of Common Crawl</h3>
+      <div class="row mt2" style="gap: 10pt; align-items: flex-end;">
+        <svg class="ill" width="164pt" height="74pt" viewBox="0 0 164 74">
+          <g class="hand" stroke-linecap="round">
+            <path d="M44 6 V64 H160" stroke="#1d2742" stroke-width="1.1" fill="none"/>
+            <rect x="46" y="12" width="12" height="12" fill="rgba(110,190,255,.55)" stroke="#2350a8" stroke-width="1"/>
+            <rect x="46" y="29" width="48" height="12" fill="rgba(255,176,90,.55)" stroke="#c9701c" stroke-width="1"/>
+            <rect x="46" y="46" width="98" height="12" fill="rgba(255,140,185,.5)" stroke="#c2352b" stroke-width="1"/>
+          </g>
+          <text x="40" y="22" text-anchor="end" font-size="9">English</text><text x="62" y="22" font-size="9">7</text>
+          <text x="40" y="39" text-anchor="end" font-size="9">Hindi</text><text x="98" y="39" font-size="9">32</text>
+          <text x="40" y="56" text-anchor="end" font-size="9">Burmese</text><text x="148" y="56" font-size="9" fill="#c2352b">72</text>
+          <text x="96" y="73" text-anchor="middle" font-size="7.5" class="cv" fill="#6b7080">tokens for the same text</text>
+        </svg>
+        <ul class="d small" style="flex: 1;">
+          <li><b>low-resource</b> languages (Telugu, Punjabi, Swahili) &rarr; <b>worse quality</b></li>
+          <li>more tokens &rarr; <b>slower + costlier</b> (APIs bill per token)</li>
+          <li>translating isn't a full fix: meaning gets lost (Vietnamese pronouns)</li>
+        </ul>
+      </div>
+      <div class="small mt4"><b>Domain-specific models</b> win on rare domains: <b>AlphaFold</b> (proteins), <b>BioNeMo</b> (drugs), <b>Med-PaLM 2</b> (medicine). Unknown data? Test on domain benchmarks.</div>
+    </div>
+  </div>
+</div>
+
+<!-- C: seq2seq vs transformer -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">2. Modeling: why the transformer won</h2>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12pt;">
+    <div>
+      <svg class="ill" width="256pt" height="66pt" viewBox="0 0 256 66">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="22" width="26" height="20" rx="3" stroke="#6b7080" stroke-width="1.2"/>
+          <rect x="40" y="22" width="26" height="20" rx="3" stroke="#6b7080" stroke-width="1.2"/>
+          <rect x="76" y="22" width="26" height="20" rx="3" stroke="#1d2742" stroke-width="1.6" fill="rgba(29,39,66,.15)"/>
+          <path d="M30 32 H38 M66 32 H74" stroke="#1d2742" stroke-width="1.2"/>
+          <path d="M102 32 H140 M134 27 L141 32 L134 37" stroke="#c2352b" stroke-width="2"/>
+          <rect x="146" y="22" width="26" height="20" rx="3" stroke="#6b7080" stroke-width="1.2"/>
+          <rect x="182" y="22" width="26" height="20" rx="3" stroke="#6b7080" stroke-width="1.2"/>
+          <rect x="218" y="22" width="26" height="20" rx="3" stroke="#6b7080" stroke-width="1.2"/>
+          <path d="M172 32 H180 M208 32 H216" stroke="#1d2742" stroke-width="1.2"/>
+        </g>
+        <text x="17" y="56" text-anchor="middle" font-size="9">How</text><text x="53" y="56" text-anchor="middle" font-size="9">are</text><text x="89" y="56" text-anchor="middle" font-size="9">you</text>
+        <text x="89" y="36" text-anchor="middle" font-size="9">h3</text>
+        <text x="121" y="24" text-anchor="middle" font-size="8.5" fill="#c2352b">only h3</text>
+        <text x="159" y="14" text-anchor="middle" font-size="9">&iquest;C&oacute;mo</text><text x="195" y="14" text-anchor="middle" font-size="9">est&aacute;s</text><text x="231" y="14" text-anchor="middle" font-size="9">?</text>
+        <text x="54" y="12" text-anchor="middle" font-size="8" class="cv" fill="#6b7080">encoder</text>
+        <text x="196" y="56" text-anchor="middle" font-size="8" class="cv" fill="#6b7080">decoder</text>
+      </svg>
+      <div class="small"><b>Seq2seq + RNN (2014)</b>: decoder sees <b>only the final hidden state</b> (= answering from a book's summary). Input + output one token at a time &rarr; slow; <b>vanishing / exploding gradients</b>.</div>
+    </div>
+    <div>
+      <svg class="ill" width="256pt" height="66pt" viewBox="0 0 256 66">
+        <g class="hand" fill="none" stroke-linecap="round">
+          <rect x="6" y="36" width="34" height="24" rx="3" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.2)"/>
+          <rect x="48" y="36" width="34" height="24" rx="3" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.2)"/>
+          <rect x="90" y="36" width="34" height="24" rx="3" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.2)"/>
+          <path d="M190 14 C140 12 40 16 23 35" stroke="#2c7a4b" stroke-width="3"/>
+          <path d="M190 14 C150 16 75 22 65 35" stroke="#2c7a4b" stroke-width="0.9"/>
+          <path d="M190 14 C160 20 115 26 107 35" stroke="#2c7a4b" stroke-width="1.7"/>
+          <rect x="190" y="4" width="58" height="20" rx="3" stroke="#1d2742" stroke-width="1.4" fill="rgba(255,226,64,.35)"/>
+        </g>
+        <text x="23" y="47" text-anchor="middle" font-size="9">How</text><text x="65" y="47" text-anchor="middle" font-size="9">are</text><text x="107" y="47" text-anchor="middle" font-size="9">you</text>
+        <text x="23" y="57" text-anchor="middle" font-size="7.5" fill="#2c7a4b">.70</text><text x="65" y="57" text-anchor="middle" font-size="7.5" fill="#2c7a4b">.10</text><text x="107" y="57" text-anchor="middle" font-size="7.5" fill="#2c7a4b">.20</text>
+        <text x="219" y="17" text-anchor="middle" font-size="9">&iquest;C&oacute;mo</text>
+        <text x="190" y="44" font-size="9" class="cv" fill="#6b7080">weights sum to 1</text>
+      </svg>
+      <div class="small"><b>Transformer (2017)</b>: <span class="hl" data-h="g">attention</span> weighs <b>every input token</b> for each output token. Input processed <b>in parallel</b>; output still one at a time.</div>
+    </div>
+  </div>
+</div>
+
+<!-- D: inside the transformer -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 168pt;">
+    <h3 class="c-purple">Inside (decoder-only, Llama-style)</h3>
+    <div class="mt4" style="display: flex; flex-direction: column; gap: 13pt;">
+      <div id="t5" class="box tiny center" data-box="red">softmax &rarr; next-token probabilities</div>
+      <div id="t4" class="box tiny center" data-box="red" data-fill="hl-p">output layer (unembed) &rarr; <b>logits</b></div>
+      <div id="tb" class="box tiny" data-box="purple" data-fill="#f3ecfb" style="padding: 5pt 7pt;">
+        <div class="cav c-purple" style="font-size: 12pt; font-weight: 700;">block &times; N &nbsp;<span class="tiny">(Llama 2-7B: N = 32)</span></div>
+        <div>RMSNorm &rarr; <b>multi-head attention</b> &rarr; +</div>
+        <div>RMSNorm &rarr; <b>MLP</b> (linear, act, linear) &rarr; +</div>
+        <div class="c-grey">+ = residual (skip) connection</div>
+      </div>
+      <div id="t1" class="box tiny center" data-box="orange" data-fill="hl-o">embedding + position info</div>
+      <div id="t0" class="box tiny center" data-box="ink">tokens: "The quick brown"</div>
+    </div>
+    <i class="arr" data-from="t0" data-to="t1" data-fs="t" data-ts="b" data-pad="1"></i>
+    <i class="arr" data-from="t1" data-to="tb" data-fs="t" data-ts="b" data-pad="1"></i>
+    <i class="arr" data-from="tb" data-to="t4" data-fs="t" data-ts="b" data-pad="1"></i>
+    <i class="arr" data-from="t4" data-to="t5" data-fs="t" data-ts="b" data-pad="1"></i>
+  </div>
+  <div style="flex: 1;">
+    <div class="box" data-box="purple" style="padding: 7pt 9pt;">
+      <div class="cav c-purple" style="font-size: 17pt; font-weight: 700;">Attention = softmax( Q K<sup>T</sup> / &radic;d ) V</div>
+      <div class="row small mt2" style="gap: 14pt;">
+        <div><b>Q</b> = xW<sub>Q</sub> &nbsp;what I'm looking for</div>
+        <div><b>K</b> = xW<sub>K</sub> &nbsp;what I offer</div>
+        <div><b>V</b> = xW<sub>V</sub> &nbsp;my content</div>
+      </div>
+      <div class="tiny mt4">QK<sup>T</sup> scores &rarr; &divide;&radic;d keeps it stable &rarr; <b>mask</b> future tokens (decoder) &rarr; softmax weights &rarr; &times; V</div>
+    </div>
+    <div class="small mt6"><b>Multi-head</b>: many heads learn different patterns, then concat &times; <b>W<sub>O</sub></b>. Llama 2-7B: d = 4096 = <span class="circ" data-c="purple">32 heads &times; 128</span></div>
+    <div class="grid mt8" style="grid-template-columns: 1fr 1fr; gap: 10pt;">
+      <div class="sticky green tiny"><b class="c-green" style="font-size: 9.6pt;">Prefill</b><br>whole prompt <b>in parallel</b>; K, V saved in the <b>KV cache</b>. Fast.</div>
+      <div class="sticky tiny"><b class="c-orange" style="font-size: 9.6pt;">Decode</b><br>output <b>one token at a time</b>, each attends to the cache. Slow part.</div>
+    </div>
+    <div class="tiny mt8 c-grey">Context length adds <b>no parameters</b> (with rotary positions) but costs memory; attention cost grows <b>quadratically</b> with length.</div>
+  </div>
+</div>
+
+<!-- E: beyond plain transformers -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Beyond plain transformers</h2>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <svg class="ill" width="250pt" height="112pt" viewBox="0 0 250 112">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="44" width="40" height="22" rx="4" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.35)"/>
+        <path d="M44 55 H64 M58 50 L65 55 L58 60" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M70 55 L92 36 L114 55 L92 74 Z" stroke="#6a3d9a" stroke-width="1.5" fill="rgba(180,150,230,.25)"/>
+        <g stroke="#6b7080" stroke-width="1">
+          <rect x="160" y="2" width="56" height="11" rx="2"/><rect x="160" y="16" width="56" height="11" rx="2"/>
+          <rect x="160" y="44" width="56" height="11" rx="2"/><rect x="160" y="58" width="56" height="11" rx="2"/>
+          <rect x="160" y="72" width="56" height="11" rx="2"/><rect x="160" y="86" width="56" height="11" rx="2"/>
+        </g>
+        <rect x="160" y="30" width="56" height="11" rx="2" stroke="#c2352b" stroke-width="1.6" fill="rgba(255,140,185,.4)"/>
+        <rect x="160" y="100" width="56" height="11" rx="2" stroke="#c2352b" stroke-width="1.6" fill="rgba(255,140,185,.4)"/>
+        <path d="M114 55 Q138 50 157 36 M151 33 L158 36 L153 41" stroke="#c2352b" stroke-width="1.5"/>
+        <path d="M114 55 Q138 70 157 105 M150 102 L158 106 L156 98" stroke="#c2352b" stroke-width="1.5"/>
+        <path d="M114 55 L158 8 M114 55 L158 22 M114 55 L158 50 M114 55 L158 64 M114 55 L158 78 M114 55 L158 92" stroke="#c8c8d0" stroke-width="0.7" stroke-dasharray="2 2"/>
+      </g>
+      <text x="24" y="59" text-anchor="middle" font-size="9">token</text>
+      <text x="92" y="59" text-anchor="middle" font-size="9" fill="#6a3d9a">router</text>
+      <text x="188" y="39" text-anchor="middle" font-size="7.5" fill="#c2352b">expert 3</text>
+      <text x="188" y="109" text-anchor="middle" font-size="7.5" fill="#c2352b">expert 8</text>
+      <text x="222" y="58" font-size="10" class="cv" fill="#6b7080">8 experts,</text>
+      <text x="222" y="70" font-size="10" class="cv" fill="#6b7080">2 used</text>
+      <text x="4" y="100" font-size="10" class="cv" fill="#6a3d9a">Mixture of Experts</text>
+    </svg>
+    <div style="flex: 1;">
+      <div class="small"><b class="c-purple">MoE</b>: a <b>router</b> sends <b>each token, at each layer</b>, to its top few expert MLPs. Only part of the model runs per token.</div>
+      <div class="sticky pink small mt6" style="width: 200pt;"><b>Mixtral 8x7B</b>: <b>46.7B</b> params total, only <span class="hl">12.9B active</span> per token &rarr; speed + cost of a ~13B model.<br><span class="tiny">Saves compute, <b>not memory</b>: all experts stay loaded.</span></div>
+      <table class="h mt6">
+        <tr><td><b class="c-blue">Mamba (SSM)</b></td><td>inference grows <b>linearly</b> with length, not quadratically</td></tr>
+        <tr><td><b class="c-blue">RWKV</b></td><td>RNN that trains in parallel</td></tr>
+        <tr><td><b class="c-blue">Jamba</b></td><td>transformer + Mamba layers + MoE</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div></body></html>

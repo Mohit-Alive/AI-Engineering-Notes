@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 8pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 / page 1 of 2">
+
+<h1><span class="ch">Ch 1</span> &nbsp;Intro to Building AI Apps with Foundation Models</h1>
+<div class="sub">AI Engineering, Chip Huyen &nbsp;&mdash;&nbsp; revision notes</div>
+
+<!-- A: what is AI engineering -->
+<div class="row sec" style="gap: 14pt;">
+  <div style="width: 270pt;">
+    <h2 class="c-blue ul" data-u="blue">What is AI engineering?</h2>
+    <div>Building <span class="hl">apps on top of foundation models</span>, big models someone else trained, used via an <b>API</b> or open weights.</div>
+    <svg class="ill mt4" width="268pt" height="117pt" viewBox="0 0 270 118">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- apps -->
+        <rect x="12" y="8" width="64" height="30" rx="4" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.25)"/>
+        <rect x="103" y="8" width="64" height="30" rx="4" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.25)"/>
+        <rect x="194" y="8" width="64" height="30" rx="4" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.25)"/>
+        <!-- API pipes -->
+        <path d="M44 38 V60 M135 38 V60 M226 38 V60" stroke="#1d2742" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <!-- model block -->
+        <path d="M8 62 H262 V100 H8 Z" stroke="#2350a8" stroke-width="1.6" fill="rgba(110,190,255,.22)"/>
+        <path d="M8 62 L20 54 H274 L262 62 M274 54 V92 L262 100" stroke="#2350a8" stroke-width="1.4"/>
+      </g>
+      <text x="44" y="27" text-anchor="middle" font-size="10">chatbot</text>
+      <text x="135" y="27" text-anchor="middle" font-size="10">coding tool</text>
+      <text x="226" y="27" text-anchor="middle" font-size="10">doc search</text>
+      <text x="150" y="51" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">API calls</text>
+      <text x="135" y="80" text-anchor="middle" font-size="12" fill="#2350a8">FOUNDATION MODEL</text>
+      <text x="135" y="94" text-anchor="middle" font-size="9" fill="#2350a8">OpenAI, Anthropic, Google, Meta ...</text>
+      <text x="135" y="115" text-anchor="middle" font-size="12" class="cv" fill="#c2352b">model-as-a-service: you don't train it, you adapt it</text>
+    </svg>
+  </div>
+  <div class="sticky" style="flex: 1; margin-top: 6pt;">
+    <div class="note c-red" style="font-size: 14pt; font-weight: 700;">ML eng vs AI eng</div>
+    <table class="h mt2">
+      <tr><th></th><th>ML eng</th><th>AI eng</th></tr>
+      <tr><td><b>job</b></td><td>train own model</td><td><b>adapt</b> a model</td></tr>
+      <tr><td><b>output</b></td><td>close-ended (label)</td><td><b>open-ended</b> text</td></tr>
+      <tr><td><b>eval</b></td><td>easy</td><td><span class="hl" data-h="p">hard!</span></td></tr>
+      <tr><td><b>compute</b></td><td>small models</td><td>huge, so latency + cost matter</td></tr>
+      <tr><td><b>order</b></td><td>data &rarr; model &rarr; product</td><td>product &rarr; data &rarr; model</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- B: why it took off -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Why did it take off?</h2>
+  <div class="row" style="align-items: center; gap: 0;">
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 7pt 10pt; width: 330pt;">
+      <div id="w1" class="box small" data-box="purple"><b>General purpose</b>: one model translates, codes, summarizes, classifies</div>
+      <div id="w2" class="box small" data-box="purple"><b>More investment</b> after ChatGPT</div>
+      <div id="w3" class="box small" data-box="purple"><b>Low entry barrier</b>: just call an API, start with plain-English prompts</div>
+      <div id="w4" class="box small" data-box="purple"><b>Self-supervision</b>: no labels needed &rarr; train on trillions of tokens</div>
+    </div>
+    <svg class="ill" width="40pt" height="80pt" viewBox="0 0 40 80"><g class="hand" fill="none" stroke="#c2352b" stroke-width="1.6" stroke-linecap="round">
+      <path d="M4 2 Q12 2 12 12 V30 Q12 40 20 40 Q12 40 12 50 V68 Q12 78 4 78"/><path d="M22 40 H36 M31 35 L37 40 L31 45"/></g></svg>
+    <div id="boom" class="box center" data-box="red" data-fill="hl-o" style="width: 118pt; padding: 8pt;">
+      <div class="note" style="font-size: 15pt; font-weight: 700;">AI engineering boom</div>
+      <div class="tiny">bigger data + params + compute &rarr; better models (<b>scaling laws</b>)</div>
+    </div>
+  </div>
+</div>
+
+<!-- C: tokens -->
+<div class="row sec" style="gap: 14pt;">
+  <div style="width: 268pt;">
+    <h2 class="c-green ul" data-u="green">Language model &amp; tokens</h2>
+    <div><b>Language model</b> = statistics of a language &rarr; <span class="hl" data-h="g">how likely is the next token?</span></div>
+    <div class="mt6 row" style="align-items: center; gap: 6pt;">
+      <span class="mono big">cooking</span><span class="c-grey">&rarr;</span>
+      <span class="chip" data-box="green">cook</span><span class="chip" data-box="green">ing</span>
+      <span style="width: 10pt"></span>
+      <span class="mono big">chatgpting</span><span class="c-grey">&rarr;</span>
+      <span class="chip" data-box="green">chatgpt</span><span class="chip" data-box="green">ing</span>
+    </div>
+    <div class="mt6"><span class="circ" data-c="green"><b>1 token &asymp; &frac34; word</b></span> &nbsp; (100 tokens &asymp; 75 words)</div>
+    <div class="mt6 small">Tokenizer algorithm: <b>BPE</b> (Byte Pair Encoding)</div>
+  </div>
+  <div class="box" data-box="green" data-dash style="flex: 1;">
+    <h3 class="c-green">Why tokens, not words?</h3>
+    <ul class="d small mt2">
+      <li><b>meaningful parts</b>: cook + ing</li>
+      <li><b>smaller vocabulary</b> than all words &rarr; efficient (GPT-4 &asymp; 100K tokens)</li>
+      <li><b>unknown words</b> split into known pieces</li>
+    </ul>
+  </div>
+</div>
+
+<!-- D: masked vs autoregressive -->
+<div class="sec">
+  <h2 class="c-orange ul" data-u="orange">2 types of language models</h2>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 14pt;">
+    <div>
+      <svg class="ill" width="252pt" height="62pt" viewBox="0 0 250 62">
+        <text x="2" y="34" font-size="12.5">My favorite</text>
+        <text x="122" y="34" font-size="12.5">is blue</text>
+        <g class="hand" fill="none" stroke-linecap="round">
+          <rect x="80" y="18" width="36" height="22" stroke="#c9701c" stroke-width="1.5" fill="rgba(255,176,90,.25)"/>
+          <path d="M40 18 Q58 0 88 15" stroke="#c9701c" stroke-width="1.3"/><path d="M83 10 L88 15 L82 17" stroke="#c9701c" stroke-width="1.3"/>
+          <path d="M150 18 Q134 0 110 15" stroke="#c9701c" stroke-width="1.3"/><path d="M116 10 L110 15 L116 17" stroke="#c9701c" stroke-width="1.3"/>
+        </g>
+        <text x="98" y="34" text-anchor="middle" font-size="12" fill="#c9701c">?</text>
+        <text x="98" y="56" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">looks both ways &rarr; "color"</text>
+      </svg>
+      <div class="small"><b class="c-orange">Masked LM</b>: fill a gap anywhere using context <b>before + after</b>. e.g. <b>BERT</b>. Used for classification, sentiment, code debugging.</div>
+    </div>
+    <div>
+      <svg class="ill" width="252pt" height="62pt" viewBox="0 0 250 62">
+        <text x="2" y="34" font-size="12.5">The quick brown</text>
+        <g class="hand" fill="none" stroke-linecap="round">
+          <rect x="112" y="18" width="36" height="22" stroke="#2350a8" stroke-width="1.5" fill="rgba(110,190,255,.25)"/>
+          <path d="M40 18 Q76 0 118 15" stroke="#2350a8" stroke-width="1.3"/><path d="M113 10 L118 15 L112 17" stroke="#2350a8" stroke-width="1.3"/>
+          <path d="M160 29 L200 29" stroke="#6b7080" stroke-width="1.1" stroke-dasharray="2 3"/>
+        </g>
+        <text x="130" y="34" text-anchor="middle" font-size="12" fill="#2350a8">fox</text>
+        <text x="208" y="33" font-size="10" fill="#6b7080" class="cv">no peeking</text>
+        <text x="130" y="56" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">only looks back</text>
+      </svg>
+      <div class="small"><b class="c-blue">Autoregressive LM</b>: predict the <b>next</b> token from <b>past tokens only</b>. GPT, Claude, Llama. <span class="hl">Default for generation.</span></div>
+    </div>
+  </div>
+  <div class="note c-grey mt2">outputs are <b>open-ended</b>: endless possible answers, not a fixed label set</div>
+</div>
+
+<!-- E: self-supervision -->
+<div class="row sec" style="gap: 14pt; align-items: stretch;">
+  <div style="width: 210pt;">
+    <h2 class="c-red ul" data-u="red">Self-supervision</h2>
+    <div class="small">Problem: labels are slow + expensive.<br>Fix: the <span class="hl" data-h="p">labels come from the text itself</span>. One sentence = many free examples:</div>
+    <div class="note mt6 c-blue">"I love street food."</div>
+    <div class="small mt4"><b>Parameters</b> = weights learned in training (7B = 7 billion).<br><span class="mono">&lt;BOS&gt;</span> / <span class="mono">&lt;EOS&gt;</span> = begin / end of sequence. Wrong guess &rarr; loss.</div>
+  </div>
+  <div style="flex: 1;">
+    <svg class="ill" width="300pt" height="122pt" viewBox="0 0 300 122">
+      <g class="hand" fill="none" stroke-linecap="round">
+        <path d="M8 4 V118" stroke="#6b7080" stroke-width="1"/>
+        <path d="M196 4 V118" stroke="#6b7080" stroke-width="1"/>
+      </g>
+      <text x="14" y="12" font-size="10.5" class="cv" fill="#c2352b">input (context)</text>
+      <text x="204" y="12" font-size="10.5" class="cv" fill="#c2352b">label (next token)</text>
+      <g font-size="10">
+        <text x="14" y="30">&lt;BOS&gt;</text><text x="204" y="30" fill="#2350a8">I</text>
+        <text x="14" y="46">&lt;BOS&gt; I</text><text x="204" y="46" fill="#2350a8">love</text>
+        <text x="14" y="62">&lt;BOS&gt; I love</text><text x="204" y="62" fill="#2350a8">street</text>
+        <text x="14" y="78">&lt;BOS&gt; I love street</text><text x="204" y="78" fill="#2350a8">food</text>
+        <text x="14" y="94">&lt;BOS&gt; I love street food</text><text x="204" y="94" fill="#2350a8">.</text>
+        <text x="14" y="110">&lt;BOS&gt; I love street food .</text><text x="204" y="110" fill="#2350a8">&lt;EOS&gt;</text>
+      </g>
+            <text x="252" y="70" font-size="13" class="cv" fill="#2c7a4b" transform="rotate(-6 252 70)">6 free</text>
+      <text x="252" y="84" font-size="13" class="cv" fill="#2c7a4b" transform="rotate(-6 252 84)">examples!</text>
+    </svg>
+  </div>
+</div>
+
+<!-- F: LLM -> foundation model -->
+<div class="row sec" style="gap: 12pt; align-items: center;">
+  <div style="width: 150pt;">
+    <h2 class="c-blue ul" data-u="blue">LLM &rarr; foundation model</h2>
+    <div class="small"><b>Foundation model</b> = umbrella for big general models you build on: <b>LLMs</b> (text) + <b>multimodal</b> models (text + images, audio, video).</div>
+  </div>
+  <svg class="ill" width="214pt" height="86pt" viewBox="0 0 214 86">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- image -->
+      <rect x="4" y="10" width="54" height="40" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.25)"/>
+      <path d="M8 46 L24 28 L34 38 L42 30 L54 46" stroke="#2c7a4b" stroke-width="1.3"/><circle cx="46" cy="19" r="4" stroke="#c9701c" stroke-width="1.2"/>
+      <!-- caption -->
+      <path d="M4 60 H58 M4 67 H46" stroke="#6b7080" stroke-width="1.1"/>
+      <path d="M64 36 H92 M87 31 L93 36 L87 41" stroke="#1d2742" stroke-width="1.3"/>
+      <!-- shared vector space -->
+      <ellipse cx="146" cy="38" rx="50" ry="31" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(110,190,255,.14)"/>
+      <circle cx="132" cy="32" r="3.2" fill="#c9701c" stroke="#c9701c"/><circle cx="140" cy="36" r="3.2" fill="#2350a8" stroke="#2350a8"/>
+      <circle cx="172" cy="50" r="3" fill="#6b7080" stroke="#6b7080"/>
+      <path d="M134 33 L139 35" stroke="#6a3d9a" stroke-width="1"/>
+    </g>
+    <text x="4" y="80" font-size="9">"a dog on a beach"</text>
+    <text x="146" y="20" text-anchor="middle" font-size="9" fill="#6a3d9a">shared vector space</text>
+    <text x="124" y="48" font-size="8.5" fill="#c9701c">img</text><text x="146" y="30" font-size="8.5" fill="#2350a8">text</text>
+    <text x="146" y="80" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">close points = similar meaning</text>
+  </svg>
+  <div class="sticky blue tiny" style="flex: 1; margin-bottom: 8pt;">
+    <b class="c-purple">CLIP</b> (OpenAI, 2021): trained on ~400M <b>(image, caption)</b> pairs from the web. The caption is the label &rarr; <b>natural language supervision</b>.<br>
+    It's an <span class="hl" data-h="b">embedding model</span>, not a generator. <b>Embedding</b> = vector that captures <b>meaning</b>.
+  </div>
+</div>
+
+</div></body></html>

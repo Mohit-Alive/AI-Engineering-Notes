@@ -1,6 +1,8 @@
 # Chapter 1: Introduction to Building AI Applications with Foundation Models
 
 > Notes on *AI Engineering* by Chip Huyen.
+>
+> **Handwritten revision sheets:** [Page 1](revision/ch1-page-1.png) [Page 2](revision/ch1-page-2.png)
 
 ---
 
@@ -217,3 +219,11 @@ So AI engineering is closer to **full-stack** work. Front-end skills (for exampl
 | RAG | Retrieve relevant information and add it to the prompt |
 | TTFT / TPOT | Time to first token / time per output token |
 | AI engineering stack | Application → Model → Infrastructure |
+
+---
+
+## Revision sheets
+
+![Revision sheet page 1](revision/ch1-page-1.png)
+
+![Revision sheet page 2](revision/ch1-page-2.png)

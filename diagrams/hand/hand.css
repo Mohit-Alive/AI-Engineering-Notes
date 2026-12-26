@@ -1,0 +1,80 @@
+/* Handwritten revision sheets: notebook paper, pen colours, handwriting fonts. */
+@font-face { font-family: "Caveat"; src: url("fonts/Caveat-Variable.ttf"); font-weight: 400 700; }
+@font-face { font-family: "Kalam"; src: url("fonts/Kalam-Light.ttf"); font-weight: 300; }
+@font-face { font-family: "Kalam"; src: url("fonts/Kalam-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Kalam"; src: url("fonts/Kalam-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Patrick Hand"; src: url("fonts/PatrickHand-Regular.ttf"); }
+
+@page { size: 595pt 842pt; margin: 0 }
+:root {
+  --ink: #1d2742;      /* black-blue gel pen */
+  --blue: #2350a8;
+  --red: #c2352b;
+  --green: #2c7a4b;
+  --purple: #6a3d9a;
+  --orange: #c9701c;
+  --grey: #6b7080;
+  --hl-y: rgba(255, 226, 64, .55);
+  --hl-g: rgba(120, 222, 130, .45);
+  --hl-p: rgba(255, 140, 185, .42);
+  --hl-b: rgba(110, 190, 255, .42);
+  --hl-o: rgba(255, 176, 90, .45);
+  --paper: #fdfbf4;
+  --rule: rgba(120, 160, 205, .22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body { font-family: "Kalam"; font-weight: 400; color: var(--ink); font-size: 9.6pt; line-height: 1.28; }
+
+.page {
+  position: relative; z-index: 0; width: 595pt; height: 842pt; overflow: hidden;
+  padding: 22pt 22pt 18pt 46pt;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, transparent 36pt, rgba(214, 80, 80, .38) 36pt, rgba(214, 80, 80, .38) 37pt, transparent 37pt);
+}
+.page::after { /* page number + chapter tag in the corner */
+  content: attr(data-tag); position: absolute; right: 22pt; bottom: 10pt;
+  font-family: "Caveat"; font-size: 11pt; color: var(--grey);
+}
+svg.sketch { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; pointer-events: none; }
+
+/* type */
+.cav { font-family: "Caveat"; }
+.ph  { font-family: "Patrick Hand"; }
+h1 { font-family: "Caveat"; font-weight: 700; font-size: 27pt; line-height: 1; color: var(--ink); }
+h1 .ch { color: var(--red); }
+.sub { font-family: "Caveat"; font-size: 13pt; color: var(--grey); margin-top: 1pt; }
+h2 { font-family: "Caveat"; font-weight: 700; font-size: 17pt; line-height: 1; display: inline-block; margin-bottom: 3pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 10pt; display: inline-block; }
+.c-blue { color: var(--blue); } .c-red { color: var(--red); } .c-green { color: var(--green); }
+.c-purple { color: var(--purple); } .c-orange { color: var(--orange); } .c-grey { color: var(--grey); }
+b, strong { font-weight: 700; }
+.small { font-size: 8.4pt; line-height: 1.22; }
+.tiny { font-size: 7.6pt; line-height: 1.2; }
+.big { font-size: 11pt; }
+.note { font-family: "Caveat"; font-size: 12pt; line-height: 1.05; }
+ul.d { list-style: none; }
+ul.d li { padding-left: 11pt; position: relative; margin-top: 1.5pt; }
+ul.d li::before { content: "–"; position: absolute; left: 1pt; color: var(--grey); }
+ul.s li::before { content: "★"; font-size: 7pt; top: 2pt; color: var(--orange); }
+
+/* blocks */
+.box { position: relative; padding: 6pt 8pt; }
+.row { display: flex; gap: 10pt; align-items: flex-start; }
+.grid { display: grid; gap: 10pt; }
+.sticky { background: #fff3a6; padding: 7pt 9pt; transform: rotate(-1.2deg); box-shadow: 1pt 2pt 3pt rgba(0,0,0,.12); }
+.sticky.pink { background: #ffd9e6; transform: rotate(1deg); }
+.sticky.blue { background: #dcefff; transform: rotate(-0.6deg); }
+.sticky.green { background: #dcf5d9; transform: rotate(0.8deg); }
+.chip { display: inline-block; padding: 0 5pt; margin: 1pt 1pt; font-family: "Patrick Hand"; font-size: 9pt; position: relative; }
+.mono { font-family: "Patrick Hand"; letter-spacing: .02em; }
+table.h { border-collapse: collapse; width: 100%; }
+table.h th { font-family: "Caveat"; font-weight: 700; font-size: 12.5pt; text-align: left; padding: 1pt 5pt; }
+table.h td { padding: 1.5pt 5pt; vertical-align: top; font-size: 8.8pt; line-height: 1.2; }
+table.h tr + tr td { border-top: 0.6pt dashed rgba(29, 39, 66, .28); }
+svg.ill { display: block; overflow: visible; }
+svg.ill text { font-family: "Patrick Hand"; fill: var(--ink); }
+svg.ill .cv { font-family: "Caveat"; }
+.mt2 { margin-top: 2pt; } .mt4 { margin-top: 4pt; } .mt6 { margin-top: 6pt; } .mt8 { margin-top: 8pt; } .mt10 { margin-top: 10pt; } .mt12 { margin-top: 12pt; }
+.center { text-align: center; }
