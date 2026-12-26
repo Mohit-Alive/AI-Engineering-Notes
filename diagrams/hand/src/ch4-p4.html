@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 8pt; }
+table.ax td { font-size: 8pt; line-height: 1.17; padding: 1.2pt 4pt; }
+table.ax th { font-size: 12pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 4 / page 4 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 4</span> &nbsp;continued: picking a model</h1>
+
+<!-- A: workflow -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Model selection workflow</h2> <span class="small">&nbsp; not "the best model" but the best <b>for your app</b></span>
+  <div class="row mt2" style="gap: 10pt; align-items: flex-start;">
+    <svg class="ill" width="318pt" height="104pt" viewBox="0 0 318 104">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 10 L76 22 V74 L2 86 Z" stroke="#6b7080" stroke-width="1.3" fill="rgba(110,190,255,.18)"/>
+        <path d="M78 48 H88 M84 44 L89 48 L84 52" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M92 24 L156 32 V64 L92 72 Z" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.2)"/>
+        <path d="M158 48 H168 M164 44 L169 48 L164 52" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M172 32 L228 38 V58 L172 64 Z" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.25)"/>
+        <path d="M230 48 H240 M236 44 L241 48 L236 52" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="244" y="36" width="72" height="24" rx="4" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.25)"/>
+        <path d="M280 34 Q280 4 160 4 Q60 4 40 8" stroke="#c2352b" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M45 4 L39 8 L45 12" stroke="#c2352b" stroke-width="1"/>
+        <path d="M94 78 Q94 84 104 84 H155 Q160 84 161 90 Q162 84 167 84 H218 Q228 84 228 78" stroke="#2c7a4b" stroke-width="1"/>
+      </g>
+      <text x="38" y="44" text-anchor="middle" font-size="8">1. filter by</text>
+      <text x="38" y="54" text-anchor="middle" font-size="8">hard attributes</text>
+      <text x="38" y="66" text-anchor="middle" font-size="7" fill="#6b7080">build vs buy</text>
+      <text x="124" y="46" text-anchor="middle" font-size="8">2. public</text>
+      <text x="124" y="56" text-anchor="middle" font-size="7" fill="#6b7080">benchmarks</text>
+      <text x="200" y="46" text-anchor="middle" font-size="8">3. private</text>
+      <text x="200" y="55" text-anchor="middle" font-size="7" fill="#6b7080">own prompts</text>
+      <text x="280" y="46" text-anchor="middle" font-size="8">4. monitor</text>
+      <text x="280" y="56" text-anchor="middle" font-size="7" fill="#6b7080">online eval</text>
+      <text x="161" y="100" text-anchor="middle" font-size="9" class="cv" fill="#2c7a4b">balance quality, cost + latency, ease of use</text>
+      <text x="86" y="20" font-size="9.5" class="cv" fill="#c2352b">iterate: no open model good enough? switch to API</text>
+    </svg>
+    <div style="flex: 1;">
+      <table class="h">
+        <tr><th class="c-purple">hard</th><th class="c-purple">soft</th></tr>
+        <tr><td class="tiny">can't (or won't) change: license, training data, size, your privacy + control rules</td><td class="tiny">can improve: accuracy, toxicity, factual consistency</td></tr>
+      </table>
+      <div class="tiny mt2"><b>Latency</b>: soft if you host it, hard if someone else does. Soft is hard to judge: one task went <b>20% &rarr; 70%</b> just by splitting it in two steps; some models never get there.</div>
+    </div>
+  </div>
+  <div class="tiny mt2">You'll select <b>again and again</b>: prompting starts with the <b>strongest</b> model, then tries smaller; finetuning starts <b>small</b> to test code, then the biggest that fits. Each round: find the <b>best achievable</b> score, then the best <b>performance per $</b>.</div>
+</div>
+
+<!-- B: build vs buy -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">Build vs buy</h2> <span class="small">&nbsp; few train from scratch, so: <b>commercial model API</b> or <b>host an open model</b>?</span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 252pt;">
+      <div class="row" style="gap: 8pt; align-items: stretch;">
+        <div class="box tiny center" data-box="blue" style="flex: 1;"><b class="c-blue" style="font-size: 9.6pt;">open weight</b><br>weights &#10003; &nbsp;data &#10007;<br><span class="c-grey">most "open source" models</span></div>
+        <div class="box tiny center" data-box="green" style="flex: 1;"><b class="c-green" style="font-size: 9.6pt;">open model</b><br>weights &#10003; &nbsp;data &#10003;<br><span class="c-grey">retrain, audit, understand</span></div>
+      </div>
+      <div class="small mt4"><b>License</b>: ask 3 questions <span class="tiny c-grey">(Gemma, Mistral-7B: Apache 2.0; many are custom)</span></div>
+      <ul class="d tiny">
+        <li><b>commercial use?</b> (first Llama: no)</li>
+        <li><b>restrictions?</b> Llama 2/3: &gt; <b>700M monthly users</b> need Meta's OK</li>
+        <li><b>train other models on its outputs</b> (distillation)? Mistral: no, later yes; Llama: still no</li>
+      </ul>
+    </div>
+    <div style="flex: 1;">
+      <svg class="ill" width="224pt" height="58pt" viewBox="0 0 224 58">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="14" cy="16" r="6" stroke="#1d2742" stroke-width="1.2"/>
+          <path d="M4 36 Q14 22 24 36" stroke="#1d2742" stroke-width="1.2"/>
+          <path d="M30 26 H58 M53 22 L59 26 L53 30" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="62" y="14" width="40" height="24" rx="3" stroke="#2350a8" stroke-width="1.3"/>
+          <path d="M102 26 H112" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="114" y="4" width="106" height="44" rx="5" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.15)"/>
+          <rect x="140" y="20" width="54" height="20" rx="3" stroke="#1d2742" stroke-width="1.2" fill="rgba(255,226,64,.35)"/>
+        </g>
+        <text x="82" y="29" text-anchor="middle" font-size="8">model API</text>
+        <text x="167" y="15" text-anchor="middle" font-size="8" fill="#6a3d9a">inference service</text>
+        <text x="167" y="33" text-anchor="middle" font-size="8">model</text>
+        <text x="14" y="50" text-anchor="middle" font-size="8">user</text>
+      </svg>
+      <ul class="d tiny">
+        <li>API sellers: <b>model providers</b> (OpenAI, Anthropic), <b>clouds</b> (Azure, GCP, AWS), <b>third parties</b> (Databricks Mosaic, Anyscale)</li>
+        <li>same model, different API &rarr; can score <b>slightly differently</b>: re-test when you switch</li>
+        <li>providers usually <b>open source weaker models</b>, keep the best behind APIs</li>
+      </ul>
+    </div>
+  </div>
+  <table class="h ax mt4">
+    <tr><th class="c-blue" style="width: 62pt;">7 axes</th><th style="width: 262pt;">model API</th><th>self-host open model</th></tr>
+    <tr><td><b>Data privacy</b></td><td>data leaves you: <b>Samsung</b> leak &rarr; banned ChatGPT; <b>Zoom</b> quietly allowed training on user data; models <b>memorize</b> (StarCoder 8%)</td><td>data stays in</td></tr>
+    <tr><td><b>Lineage</b></td><td>opaque data, but <b>contracts</b> can protect you</td><td>if it infringes, they sue <b>you</b></td></tr>
+    <tr><td><b>Performance</b></td><td>best models likely <b>closed</b></td><td>gap closing, but will <b>lag</b> (no incentive, no feedback)</td></tr>
+    <tr><td><b>Functionality</b></td><td>scaling, function calling, JSON, guardrails built in; <b>logprobs limited</b>; finetune only if allowed</td><td>build it yourself; full <b>logprobs</b>; finetune + quantize</td></tr>
+    <tr><td><b>Cost</b></td><td>per-token, painful at scale; depend on their <b>SLA</b></td><td><b>engineering</b>: talent, time, upkeep</td></tr>
+    <tr><td><b>Control</b></td><td><b>rate limits</b>, over-censoring (<b>Convai</b>: "I don't have physical abilities"), silent model changes, can <b>lose access</b> (Italy banned OpenAI, 2023)</td><td><b>freeze</b> a version, see changes; you run the API</td></tr>
+    <tr><td><b>On-device</b></td><td>&#10007; needs internet</td><td>&#10003; possible, but hard</td></tr>
+  </table>
+  <div class="tiny mt2 c-grey">Prefer a <b>standard API</b> (many copy OpenAI's) so models are easy to swap, and good <b>community support</b>. a16z 2024: enterprises want open models for <b>control</b> + <b>customizability</b>.</div>
+</div>
+
+<!-- C: public benchmarks -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">Navigating public benchmarks</h2> <span class="small">&nbsp; thousands (BIG-bench alone: 214); old ones <b>saturate</b></span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <div class="tiny"><b>Evaluation harness</b> = runs a model on many benchmarks: <b>lm-evaluation-harness</b> (400+), OpenAI <b>evals</b> (~500). <b>Leaderboard</b> = aggregated results. Design Qs: <b>which</b> benchmarks? <b>how</b> to aggregate?</div>
+      <table class="h mt2">
+        <tr><td class="tiny"><b class="c-green">Hugging Face</b> (late 2023)</td><td class="tiny">6: ARC-C, MMLU, HellaSwag, TruthfulQA, WinoGrande, GSM-8K &rarr; <b>plain average</b> (every 80% treated equal)</td></tr>
+        <tr><td class="tiny"><b class="c-green">Stanford HELM</b></td><td class="tiny">10, only MMLU + GSM-8K shared (adds MATH, LegalBench, MedQA, WMT14 ...) &rarr; <b>mean win rate</b></td></tr>
+      </table>
+      <div class="tiny mt2">Few benchmarks because each costs compute (HELM Lite dropped MS MARCO; HF skipped HumanEval). June 2024 HF moved to harder ones: MATH lvl 5, MMLU-PRO, GPQA, MuSR, BBH, IFEval.</div>
+      <div class="tiny mt2"><b>Own leaderboard</b>: pick benchmarks for <i>your</i> needs &rarr; check they're reliable &rarr; run missing scores (full HELM, 30 models: <b>$80&ndash;100K</b>) &rarr; <b>weight</b> them (units differ: accuracy, F1, BLEU) &rarr; shortlist.</div>
+    </div>
+    <div style="width: 150pt;">
+      <svg class="ill" width="150pt" height="100pt" viewBox="0 0 150 100">
+        <g class="hand" stroke="#1d2742" stroke-width="0.8">
+          <rect x="44" y="6" width="24" height="18" fill="rgba(44,122,75,.55)"/><rect x="68" y="6" width="24" height="18" fill="rgba(44,122,75,.5)"/><rect x="92" y="6" width="24" height="18" fill="rgba(44,122,75,.12)"/>
+          <rect x="44" y="24" width="24" height="18" fill="rgba(44,122,75,.5)"/><rect x="68" y="24" width="24" height="18" fill="rgba(44,122,75,.55)"/><rect x="92" y="24" width="24" height="18" fill="rgba(44,122,75,.16)"/>
+          <rect x="44" y="42" width="24" height="18" fill="rgba(44,122,75,.12)"/><rect x="68" y="42" width="24" height="18" fill="rgba(44,122,75,.16)"/><rect x="92" y="42" width="24" height="18" fill="rgba(44,122,75,.55)"/>
+        </g>
+        <text x="40" y="18" text-anchor="end" font-size="7.5">WinoG.</text><text x="40" y="36" text-anchor="end" font-size="7.5">MMLU</text><text x="40" y="54" text-anchor="end" font-size="7.5">TruthQA</text>
+        <text x="80" y="18" text-anchor="middle" font-size="7.5">.90</text><text x="56" y="36" text-anchor="middle" font-size="7.5">.90</text>
+        <text x="104" y="18" text-anchor="middle" font-size="7.5">.46</text><text x="104" y="36" text-anchor="middle" font-size="7.5">.55</text>
+        <text x="56" y="54" text-anchor="middle" font-size="7.5">.46</text><text x="80" y="54" text-anchor="middle" font-size="7.5">.55</text>
+        <text x="2" y="74" font-size="9.5" class="cv" fill="#2c7a4b">reasoning tests move together;</text>
+        <text x="2" y="85" font-size="9.5" class="cv" fill="#2c7a4b">truthfulness doesn't</text>
+      </svg>
+      <div class="tiny"><b>Correlated</b> benchmarks are redundant and <b>exaggerate biases</b> (ARC-C, MMLU, WinoGrande &asymp; 0.87&ndash;0.90).</div>
+    </div>
+  </div>
+  <div class="sticky blue tiny mt4"><b>"Are OpenAI's models getting worse?"</b> GPT-3.5/4 scores shifted Mar &rarr; Jun 2023; one update hurt one app (&minus;10% intent classification) and helped another &rarr; best overall &ne; best for you.</div>
+</div>
+
+<!-- D: contamination -->
+<div class="sec">
+  <h2 class="c-red ul" data-u="red">Data contamination</h2> <span class="small">&nbsp; model trained on the test set &rarr; memorizes answers &rarr; <b>inflated</b> scores</span>
+  <div class="grid mt2" style="grid-template-columns: 1fr 1.1fr 1.15fr; gap: 10pt;">
+    <div class="tiny"><b class="c-red">How it happens</b><br><b>unintentional</b> (most): web scraping pulls in public benchmarks &rarr; why they saturate fast<br><b>indirect</b>: same source (one math textbook for training + test)<br><b>on purpose, for good reasons</b>: after model choice, train on high-quality benchmark data</div>
+    <div class="tiny"><b class="c-red">Detect</b><br><span class="hl" data-h="p">n-gram overlap</span>: 13-token run from a test sample in training data &rarr; "dirty". Accurate, but slow + needs the training data<br><span class="hl" data-h="p">perplexity</span>: unusually <b>low</b> on test data &rarr; seen it before. Cheaper, rougher</div>
+    <div class="tiny"><b class="c-red">Handle</b><br>remove benchmarks you care about before training; report <b>% contaminated</b> + score on the <b>clean</b> part (GPT-3: <b>13 benchmarks</b> &ge; 40% in training)<br>HF plots std devs to spot outliers; benchmarks should keep part <b>private</b></div>
+  </div>
+  <div class="row mt4" style="gap: 10pt; align-items: center;">
+    <div class="tiny c-grey" style="flex: 1;">Satire proof: "<i>Pretraining on the Test Set Is All You Need</i>" got a <b>1M-param</b> model near-perfect scores, beating far bigger models.</div>
+    <div class="note c-red" style="font-size: 12.5pt;">public benchmarks filter out <b>bad</b> models; they don't find <b>your best</b> one</div>
+  </div>
+</div>
+
+</div></body></html>

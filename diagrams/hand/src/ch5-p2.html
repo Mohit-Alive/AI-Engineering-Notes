@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 10pt; }
+.card { padding: 5pt 7pt; }
+.card .hd { font-family: "Caveat"; font-weight: 700; font-size: 13pt; line-height: 1; }
+.pill7 { flex: 1; text-align: center; padding: 3pt 2pt; font-size: 8pt; line-height: 1.15; }
+.pill7 b { font-family: "Caveat"; font-size: 13pt; display: block; line-height: 1; }
+.code { font-family: "Patrick Hand"; font-size: 8.2pt; line-height: 1.3; background: #fff; padding: 3pt 6pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+</style></head>
+<body><div class="page" data-tag="Ch 5 / page 2 of 5">
+
+<h1 style="font-size: 23pt;"><span class="ch">Ch 5</span> &nbsp;continued: prompt engineering best practices</h1>
+<div class="sub">general tips that work across models (OpenAI, Anthropic, Meta, Google guides); each model has quirks too</div>
+
+<!-- overview -->
+<div class="sec row" style="gap: 5pt; align-items: stretch;">
+  <div class="pill7" data-box="green" data-fill="rgba(120,222,130,.16)"><b class="c-green">1</b>clear + explicit</div>
+  <div class="pill7" data-box="green" data-fill="rgba(120,222,130,.16)"><b class="c-green">2</b>enough context</div>
+  <div class="pill7" data-box="green" data-fill="rgba(120,222,130,.16)"><b class="c-green">3</b>split into subtasks</div>
+  <div class="pill7" data-box="green" data-fill="rgba(120,222,130,.16)"><b class="c-green">4</b>time to think</div>
+  <div class="pill7" data-box="orange" data-fill="rgba(255,176,90,.16)"><b class="c-orange">5</b>iterate</div>
+  <div class="pill7" data-box="orange" data-fill="rgba(255,176,90,.16)"><b class="c-orange">6</b>check tools</div>
+  <div class="pill7" data-box="orange" data-fill="rgba(255,176,90,.16)"><b class="c-orange">7</b>organize + version</div>
+</div>
+
+<!-- 1 clear instructions -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">1. Write clear + explicit instructions</h2> <span class="note c-red">&nbsp; talk to AI like to a person: clarity helps</span>
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 8pt;">
+    <div class="card small" data-box="ink">
+      <div class="hd c-green">No ambiguity</div>
+      Scoring essays: <b>1&ndash;5 or 1&ndash;10</b>? Unsure &rarr; guess or say <b>"I don't know"</b>? Getting 4.5s you don't want? Add <b>"integers only"</b>.
+    </div>
+    <div class="card small" data-box="ink">
+      <div class="hd c-green">Give a persona</div>
+      <div class="row" style="gap: 6pt; align-items: center;">
+        <svg class="ill" width="34pt" height="38pt" viewBox="0 0 34 38">
+          <g class="hand" fill="none" stroke="#1d2742" stroke-width="1.2" stroke-linecap="round">
+            <circle cx="17" cy="10" r="7"/>
+            <path d="M5 36 Q17 14 29 36"/>
+            <path d="M14 9 h0.1 M20 9 h0.1" stroke-width="2"/>
+            <path d="M14 12.5 Q17 15 20 12.5"/>
+          </g>
+        </svg>
+        <div><i>"I like chickens. Chickens are fluffy and they give tasty eggs."</i><br>default <b class="strike">2/5</b> &rarr; <b>first-grade teacher</b> &rarr; &nbsp;<span class="circ" data-c="green">4/5</span></div>
+      </div>
+    </div>
+    <div class="card small" data-box="ink">
+      <div class="hd c-green">Show examples</div>
+      Kids' bot: "Will Santa bring me presents?" &rarr; <span class="c-red">"Santa is fictional..."</span>. Add one example (<i>tooth fairy? "Of course!"</i>) &rarr; it plays along.
+    </div>
+    <div class="card small" data-box="ink">
+      <div class="hd c-green">Cheap example formats</div>
+      <div class="code tiny mt2"><span class="c-grey">Input: chickpea / Output: edible ...</span> &nbsp;<b class="c-red">38 tok</b><br><span class="c-grey">chickpea --&gt; edible ...</span> &nbsp;<b class="c-green">27 tok</b></div>
+      <span class="tiny">same accuracy? pick the shorter one</span>
+    </div>
+    <div class="card small" data-box="ink">
+      <div class="hd c-green">Specify the output format</div>
+      Be <b>concise</b>, <b>no preambles</b> ("Based on this essay, I'd give..."): output tokens cost money + latency. JSON? name the <b>keys</b>, give examples.
+    </div>
+    <div class="card small" data-box="ink">
+      <div class="hd c-green">Mark where output starts</div>
+      <div class="code tiny mt2">cardboard --&gt; inedible<br>chicken <span class="c-red">tacos --&gt; edible</span> &nbsp;&#10007; kept writing input<br>chicken --&gt; <span class="c-green">edible</span> &nbsp;&#10003; marker <b>--&gt;</b> ends input</div>
+      <span class="tiny">pick markers that never appear in inputs</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2 context -->
+<div class="sec row" style="gap: 12pt; align-items: flex-start;">
+  <div style="width: 236pt;">
+    <h2 class="c-green ul" data-u="green">2. Provide sufficient context</h2>
+    <ul class="d small">
+      <li>like a reference text in an exam &rarr; better answers + <span class="hl">fewer hallucinations</span> (no info &rarr; falls back on shaky internal knowledge)</li>
+      <li>give it the context, or give it <b>tools</b> to fetch it = <b>context construction</b> (RAG retrieval, web search &rarr; Ch 6)</li>
+    </ul>
+    <svg class="ill mt4" width="230pt" height="40pt" viewBox="0 0 230 40">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 8 Q28 2 46 8 V34 Q28 28 10 34 Z" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.22)"/>
+        <path d="M46 8 Q64 2 82 8 V34 Q64 28 46 34 Z" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.22)"/>
+        <path d="M90 21 H118 M112 16 L119 21 L112 26" stroke="#1d2742" stroke-width="1.2"/>
+        <rect x="124" y="10" width="40" height="22" rx="4" stroke="#1d2742" stroke-width="1.2" fill="rgba(255,226,64,.35)"/>
+        <path d="M170 21 H186 M181 16 L187 21 L181 26" stroke="#2c7a4b" stroke-width="1.2"/>
+      </g>
+      <text x="28" y="23" text-anchor="middle" font-size="7.5">ref.</text><text x="64" y="23" text-anchor="middle" font-size="7.5">text</text>
+      <text x="144" y="25" text-anchor="middle" font-size="8.5">model</text>
+      <text x="190" y="19" font-size="8" fill="#2c7a4b">grounded</text>
+      <text x="190" y="29" font-size="8" fill="#2c7a4b">answer</text>
+    </svg>
+  </div>
+  <div style="flex: 1;">
+    <div class="sticky blue small" style="margin-top: 4pt;"><b class="c-blue">Only use the context?</b> <span class="tiny">(a Skyrim character shouldn't know Starbucks)</span>
+      <table class="h mt2">
+        <tr><td><b>prompt</b>: "answer only from the context", examples it can't answer, ask it to <b>quote</b> its source</td><td class="c-red">may not obey</td></tr>
+        <tr><td><b>finetune</b> on your corpus</td><td class="c-red">pre-training leaks</td></tr>
+        <tr><td><b>train only</b> on allowed corpus</td><td class="c-green">safest, rarely feasible</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 3 decompose -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">3. Break complex tasks into simpler subtasks</h2> <span class="note c-red">&nbsp; one prompt per subtask, chained</span>
+  <div class="row" style="gap: 10pt; align-items: center; margin-top: 2pt;">
+    <div id="q" class="box tiny center" data-box="ink" style="width: 82pt;">"I need to get my internet working again."</div>
+    <div id="ic" class="box tiny center" data-box="blue" data-fill="rgba(110,190,255,.18)" style="width: 100pt;"><b class="c-blue" style="font-size: 9pt;">Prompt 1: intent</b><br>&rarr; Technical Support / Troubleshooting<br><span class="c-grey">cheap model OK</span></div>
+    <div style="width: 92pt;" class="tiny">
+      <div class="c-grey strike" style="display: inline-block;">Billing</div><br>
+      <div id="tr" class="hl" data-h="o" style="display: inline-block;"><b>Troubleshooting</b></div><br>
+      <div class="c-grey strike" style="display: inline-block;">Account mgmt</div><br>
+      <span class="c-grey">10 intents = 10 prompts</span>
+    </div>
+    <div id="p2" class="box tiny" data-box="orange" data-fill="hl-o" style="flex: 1;"><b class="c-orange" style="font-size: 9pt;">Prompt 2: troubleshoot</b> <span class="c-grey">strong model</span><br>check cables &rarr; ask router model &rarr; restarted + waited 5 min? &rarr; output <span class="mono">{"IT support requested"}</span></div>
+  </div>
+  <i class="arr" data-from="q" data-to="ic" data-pad="2"></i>
+  <i class="arr" data-from="ic" data-to="tr" data-pad="3"></i>
+  <i class="arr" data-from="tr" data-to="p2" data-pad="3"></i>
+  <div class="row mt8" style="gap: 10pt; align-items: flex-start;">
+    <div style="flex: 1.3;">
+      <div class="small"><b class="c-green">Wins:</b> better performance (simple &gt; complex), <b>monitoring</b> of every step, <b>debugging</b> one step alone, <b>parallel</b> steps (3 stories for 3 reading levels at once), less <b>effort</b>.</div>
+      <div class="small mt4"><b class="c-red">Costs:</b> higher <b>perceived latency</b> (wait for the final step's first token); more calls, but <b>not 2&times; cost</b>: smaller prompts, cheaper models for easy steps.</div>
+    </div>
+    <div class="sticky small" style="flex: 1;"><b>GoDaddy (2024)</b>: support prompt bloated to <b>1,500+ tokens</b> after one iteration. Split into smaller prompts &rarr; <span class="hl" data-h="g">better <i>and</i> cheaper</span>.<br><span class="tiny">How small to split? Trade off performance, cost, latency.</span></div>
+  </div>
+</div>
+
+<!-- 4 time to think -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">4. Give the model time to think</h2>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 220pt;">
+      <div class="small"><b class="c-purple">Chain-of-thought (CoT)</b>: ask it to reason <b>step by step</b>. Wei et al. 2022, ~a year <b>before ChatGPT</b>. Boosted LaMDA, GPT-3, PaLM on math (MAWPS, SVAMP, GSM-8K). LinkedIn: also <span class="hl" data-h="p">fewer hallucinations</span>.</div>
+      <div class="small mt4"><b class="c-purple">Self-critique</b> (= self-eval, Ch 3): ask it to <b>check its own output</b>.</div>
+      <div class="small mt4 c-red">Both add steps before the first visible token &rarr; more <b>latency + cost</b>, worst when it invents its own steps.</div>
+    </div>
+    <div style="flex: 1;">
+      <div class="code small" style="line-height: 1.38;"><span class="cav c-purple" style="font-size: 12pt; font-weight: 700;">"Which animal is faster: cats or dogs?"</span> +<br>
+        <span class="c-grey">zero-shot:</span> "Think step by step before arriving at an answer."<br>
+        <span class="c-grey">zero-shot:</span> "Explain your rationale before giving an answer."<br>
+        <span class="c-grey">given steps:</span> "1. fastest dog breed 2. fastest cat breed 3. compare"<br>
+        <span class="c-grey">one-shot:</span> worked example first: sharks (mako ~74 km/h) vs dolphins (~60 km/h) &rarr; sharks</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 iterate -->
+<div class="sec">
+  <h2 class="c-orange ul" data-u="orange">5. Iterate on your prompts</h2> <span class="note c-red">&nbsp; prompting is back-and-forth</span>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <svg class="ill" width="150pt" height="92pt" viewBox="0 0 150 92">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M75 8 A38 38 0 0 1 113 46" stroke="#c9701c" stroke-width="1.4"/>
+        <path d="M108 40 L113 47 L118 40" stroke="#c9701c" stroke-width="1.4"/>
+        <path d="M113 46 A38 38 0 0 1 75 84" stroke="#c9701c" stroke-width="1.4"/>
+        <path d="M81 79 L74 84 L81 89" stroke="#c9701c" stroke-width="1.4"/>
+        <path d="M75 84 A38 38 0 0 1 37 46" stroke="#c9701c" stroke-width="1.4"/>
+        <path d="M32 52 L37 45 L42 52" stroke="#c9701c" stroke-width="1.4"/>
+        <path d="M37 46 A38 38 0 0 1 75 8" stroke="#c9701c" stroke-width="1.4"/>
+        <path d="M69 3 L76 8 L69 13" stroke="#c9701c" stroke-width="1.4"/>
+      </g>
+      <text x="104" y="16" font-size="8.5">run</text>
+      <text x="106" y="84" font-size="8.5">evaluate</text>
+      <text x="4" y="84" font-size="8.5">revise</text>
+      <text x="6" y="16" font-size="8.5">write</text>
+      <text x="75" y="44" text-anchor="middle" font-size="10" class="cv" fill="#c9701c">version</text>
+      <text x="75" y="55" text-anchor="middle" font-size="10" class="cv" fill="#c9701c">every try</text>
+    </svg>
+    <div style="flex: 1;">
+      <ul class="d small">
+        <li><b>Learn the model's quirks</b>: one is better with numbers, another at roleplay; one wants instructions first, another last. Read its guide, use the <b>playground</b>, try the same prompt on other models.</li>
+        <li>React to outputs: it says "no game is the absolute best"? &rarr; tell it to <b>pick one anyway</b>.</li>
+        <li><b>Be systematic</b>: <span class="hl" data-h="o">version prompts</span>, use <b>experiment tracking</b>, keep <b>standard eval data + metrics</b>.</li>
+        <li>Judge a prompt in the <b>whole system</b>: it can help one subtask and hurt the overall result.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div></body></html>

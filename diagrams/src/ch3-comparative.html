@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 660pt 382pt; margin: 0 }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 12pt; }
+.panel { border-radius: 6pt; border: 0.8pt solid; padding: 7pt 9pt; display: grid; grid-template-columns: 150pt 1fr; gap: 8pt; align-items: center; }
+.panel .ph { font-weight: 600; font-size: 9pt; }
+.panel .txt { font-family: "Roboto Serif"; font-size: 7.3pt; line-height: 1.32; margin-top: 2pt; }
+.pa { border-color: var(--slate-m); background: var(--slate-xl); } .pa .ph { color: var(--slate-d); }
+.pb { border-color: var(--plum-m); background: var(--plum-xl); } .pb .ph { color: var(--plum-d); }
+.flow { display: grid; grid-template-columns: 1.25fr 14pt 1fr 14pt 1fr 14pt 1fr; align-items: stretch; margin-top: 11pt; }
+.st { border-radius: 6pt; border: 0.8pt solid var(--plum-m); background: #fff; padding: 6pt 8pt; }
+.st .t { font-weight: 600; font-size: 8.6pt; color: var(--plum-d); }
+.st .d { font-family: "Roboto Serif"; font-size: 7.1pt; color: var(--muted); line-height: 1.3; margin-top: 2pt; }
+.arr { display: flex; align-items: center; justify-content: center; }
+table.m { width: 100%; border-collapse: collapse; margin-top: 4pt; font-size: 6.9pt; }
+table.m th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 0.6pt solid var(--rule); padding: 1pt 3pt; }
+table.m td { padding: 1.5pt 3pt; border-bottom: 0.4pt solid #eee; font-family: "Roboto Serif"; }
+table.m td.w { font-family: "Lexend"; font-weight: 600; color: var(--plum-d); }
+.wr { margin-top: 5pt; font-size: 7pt; }
+.wr .bar { display: grid; grid-template-columns: 40pt 1fr 22pt; align-items: center; gap: 3pt; margin-top: 2.5pt; }
+.wr .b { height: 6pt; border-radius: 1.5pt; background: var(--plum-m); }
+.wr .v { font-family: "Roboto Serif"; color: var(--muted); text-align: right; }
+.pill2 { display: inline-block; border-radius: 99pt; padding: 1pt 6pt; font-size: 6.9pt; font-weight: 600; background: var(--plum-l); color: var(--plum-d); margin: 3pt 2pt 0 0; }
+.lb { margin-top: 4pt; font-size: 7.2pt; }
+.lb div { display: grid; grid-template-columns: 12pt 1fr; padding: 1.5pt 0; border-bottom: 0.4pt solid #eee; }
+.lb span:first-child { color: var(--plum-d); font-weight: 600; }
+.lab { margin-top: 11pt; font-size: 6.8pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ch { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 9pt; margin-top: 5pt; }
+.ch div { font-family: "Roboto Serif"; font-size: 7.2pt; line-height: 1.3; color: var(--muted); border-left: 1.6pt solid var(--rose-m); padding-left: 6pt; }
+.ch b { font-family: "Lexend"; color: var(--rose-d); font-weight: 600; }
+.ch div.good { border-color: var(--teal-m); } .ch div.good b { color: var(--teal-d); }
+</style></head>
+<body><div class="frame">
+  <div class="title">Ranking models with comparative evaluation</div>
+  <div class="subtitle">Often you only need to know which model is best. For subjective quality, "which is better?" is easier than "how good is it?"</div>
+
+  <div class="vs">
+    <div class="panel pa">
+      <svg width="150pt" height="52pt" viewBox="0 0 150 52">
+        <g font-family="Lexend" font-size="7" text-anchor="middle">
+          <g fill="#e1e7ee" stroke="#6f8399" stroke-width="0.7">
+            <rect x="4" y="6" width="38" height="20" rx="4"/><rect x="56" y="6" width="38" height="20" rx="4"/><rect x="108" y="6" width="38" height="20" rx="4"/>
+          </g>
+          <text x="23" y="19" fill="#33465a">Model A</text><text x="75" y="19" fill="#33465a">Model B</text><text x="127" y="19" fill="#33465a">Model C</text>
+          <path d="M23 26 V34 M75 26 V34 M127 26 V34" stroke="#6f8399" stroke-width="0.7"/>
+          <text x="23" y="45" fill="#33465a" font-weight="600" font-size="8.5">7.1</text><text x="75" y="45" fill="#33465a" font-weight="600" font-size="8.5">8.4</text><text x="127" y="45" fill="#33465a" font-weight="600" font-size="8.5">6.2</text>
+        </g>
+      </svg>
+      <div><div class="ph">Pointwise evaluation</div><div class="txt">Score each model on its own, then sort by score. Like judging each dancer alone. The hard part is designing the benchmark; ranking is easy.</div></div>
+    </div>
+    <div class="panel pb">
+      <svg width="150pt" height="52pt" viewBox="0 0 150 52">
+        <g font-family="Lexend" font-size="7" text-anchor="middle">
+          <rect x="6" y="4" width="56" height="30" rx="4" fill="#f4f0f8" stroke="#8a72a8" stroke-width="0.7"/>
+          <rect x="88" y="4" width="56" height="30" rx="4" fill="#e7e0f0" stroke="#553a73" stroke-width="1.3"/>
+          <text x="34" y="17" fill="#553a73">Answer 1</text><text x="34" y="27" fill="#5d5d66" font-size="6">(anonymous)</text>
+          <text x="116" y="17" fill="#553a73">Answer 2</text><text x="116" y="27" fill="#5d5d66" font-size="6">(anonymous)</text>
+          <text x="75" y="22" fill="#5d5d66" font-weight="600">vs</text>
+          <path d="M116 38 V44" stroke="#553a73" stroke-width="0.8"/>
+          <text x="116" y="51" fill="#553a73" font-weight="600">vote &#10003;</text>
+          <text x="34" y="47" fill="#5d5d66" font-size="6.2">ties allowed</text>
+        </g>
+      </svg>
+      <div><div class="ph">Comparative evaluation</div><div class="txt">Show two outputs side by side, a human or AI picks the winner. Like dancers performing together. Both collecting signals and ranking are hard.</div></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="st">
+      <div class="t">1. Matches</div><div class="d">Each comparison is a match.</div>
+      <table class="m"><tr><th>#</th><th>A</th><th>B</th><th>Winner</th></tr>
+        <tr><td>1</td><td>Model 1</td><td>Model 2</td><td class="w">Model 1</td></tr>
+        <tr><td>2</td><td>Model 3</td><td>Model 10</td><td class="w">Model 10</td></tr>
+        <tr><td>3</td><td>Model 7</td><td>Model 4</td><td class="w">Model 4</td></tr></table>
+      <div class="d" style="margin-top:4pt">Not an A/B test: there, each user sees only one model's output. Don't let votes decide <b>facts</b>; voters must know the subject.</div>
+    </div>
+    <div class="arr"><svg width="12" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div class="st">
+      <div class="t">2. Win rates</div><div class="d">Share of A-vs-B matches that A wins (1,000 matches each):</div>
+      <div class="wr">
+        <div class="bar"><span>M1 &gt; M2</span><div class="b" style="width:90%"></div><span class="v">90%</span></div>
+        <div class="bar"><span>M2 &gt; M3</span><div class="b" style="width:60%"></div><span class="v">60%</span></div>
+        <div class="bar"><span>M1 &gt; M3</span><div class="b" style="width:40%"></div><span class="v">40%</span></div>
+      </div>
+      <div class="d" style="margin-top:4pt">With many models, the right order isn't obvious from the table.</div>
+    </div>
+    <div class="arr"><svg width="12" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div class="st">
+      <div class="t">3. Rating algorithm</div><div class="d">Turns comparisons into a score per model. Borrowed from sports and games:</div>
+      <span class="pill2">Elo</span><span class="pill2">Bradley&ndash;Terry</span><span class="pill2">TrueSkill</span>
+      <div class="d" style="margin-top:4pt">Chatbot Arena moved from Elo to Bradley&ndash;Terry: Elo was sensitive to the order of evaluators and prompts.</div>
+    </div>
+    <div class="arr"><svg width="12" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div class="st">
+      <div class="t">4. Ranking</div>
+      <div class="lb"><div><span>1</span><span>Model X</span></div><div><span>2</span><span>Model Y</span></div><div><span>3</span><span>Model Z</span></div></div>
+      <div class="d" style="margin-top:4pt">Correct if a higher-ranked model beats a lower one <b>more than half the time</b>. Ranking is a prediction problem.</div>
+    </div>
+  </div>
+
+  <div class="lab">Challenges, and why it is still worth it</div>
+  <div class="ch">
+    <div><b>Scalability.</b> Pairs grow quadratically. LMSYS, Jan 2024: 57 models, 1,596 pairs, 244K votes = only ~153 per pair. Rankers assume transitivity, which may not hold. New and private models are hard to add.</div>
+    <div><b>Quality control.</b> Crowdsourced prompts are often trivial: 180 of 33K Arena prompts were "hello" or "hi". Voters may not fact-check, or may vote maliciously. LMSYS filters to hard prompts for ranking.</div>
+    <div><b>Better &ne; good.</b> B beating A says nothing about whether either is good enough. A 51% win rate doesn't tell you how many more tickets B will resolve, or if it's worth twice the cost.</div>
+    <div class="good"><b>Why use it.</b> Easier for people than absolute scores, captures human preference, never saturates, hard to game. Complements benchmarks offline and A/B tests online.</div>
+  </div>
+</div></body></html>

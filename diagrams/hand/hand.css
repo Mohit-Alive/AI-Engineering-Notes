@@ -72,7 +72,8 @@ table.h th { font-family: "Caveat"; font-weight: 700; font-size: 12.5pt; text-al
 table.h td { padding: 1.5pt 5pt; vertical-align: top; font-size: 8.8pt; line-height: 1.2; }
 table.h tr + tr td { border-top: 0.6pt dashed rgba(29, 39, 66, .28); }
 svg.ill { display: block; overflow: visible; }
-svg.ill text { font-family: "Patrick Hand"; fill: var(--ink); }
+svg.ill text { font-family: "Patrick Hand"; }
+svg.ill text:not([fill]) { fill: var(--ink); }
 svg.ill .cv { font-family: "Caveat"; }
 .mt2 { margin-top: 2pt; } .mt4 { margin-top: 4pt; } .mt6 { margin-top: 6pt; } .mt8 { margin-top: 8pt; } .mt10 { margin-top: 10pt; } .mt12 { margin-top: 12pt; }
 .center { text-align: center; }

@@ -189,5 +189,6 @@
     });
     document.body.setAttribute("data-drawn", "1");
   }
-  document.fonts.ready.then(() => requestAnimationFrame(draw));
+  // draw as soon as fonts are ready (no requestAnimationFrame: headless print can fire before the next frame)
+  document.fonts.ready.then(draw);
 })();

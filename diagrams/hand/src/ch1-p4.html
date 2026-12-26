@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 16pt; }
+table.h td:first-child { white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 / page 4 of 4">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 1</span> &nbsp;continued: maintenance, the stack &amp; what changed</h1>
+
+<!-- A: maintenance -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Maintenance: riding a bullet train</h2>
+  <table class="h">
+    <tr><td><b class="c-green">good</b></td><td>longer context, better outputs, <b>inference</b> faster + cheaper</td><td>still friction: you build in-house to save money, then providers <b>halve prices</b> &rarr; keep doing <b>cost-benefit</b></td></tr>
+    <tr><td><b class="c-blue">easier</b></td><td>providers converge on one API &rarr; easy to swap models</td><td>each model has quirks: adjust prompts + data. Need <span class="hl" data-h="b">versioning + evaluation</span></td></tr>
+    <tr><td><b class="c-orange">harder</b></td><td><b>regulation</b>: GDPR &asymp; $9B to comply; GPU export rules</td><td>your GPU vendor can be banned overnight</td></tr>
+    <tr><td><b class="c-red">fatal?</b></td><td><b>IP</b> of models trained on others' data still unsettled</td><td>game studios hesitate to use AI</td></tr>
+  </table>
+</div>
+
+<!-- B: stack + what changed -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 228pt;">
+    <h2 class="c-blue ul" data-u="blue">The AI engineering stack</h2>
+    <div class="box small" data-box="green" data-fill="rgba(120,222,130,.22)"><b class="c-green">Application dev</b> &nbsp;<span class="hl">most action</span><br>evaluation, prompt eng + context (RAG, agents), AI interface</div>
+    <div class="box small mt4" data-box="purple" data-fill="rgba(180,150,230,.2)"><b class="c-purple">Model dev</b><br>modeling + training, dataset eng, inference optimization, evaluation</div>
+    <div class="box small mt4" data-box="orange" data-fill="rgba(255,176,90,.22)"><b class="c-orange">Infrastructure</b> &nbsp;<span class="tiny c-grey">grew least</span><br>serving, compute + data management, monitoring</div>
+    <div class="note c-grey mt2">start at the top, move down as needed</div>
+  </div>
+  <div style="flex: 1;">
+    <h3 class="c-red">What changed vs classic ML</h3>
+    <table class="h">
+      <tr><th></th><th>classic ML</th><th>foundation models</th></tr>
+      <tr><td><b>ML knowledge</b></td><td>must-have</td><td>nice-to-have</td></tr>
+      <tr><td><b>dataset eng</b></td><td>feature eng, tabular</td><td>dedup, tokenization, context retrieval, quality control</td></tr>
+      <tr><td><b>inference opt.</b></td><td>important</td><td><b>even more</b></td></tr>
+      <tr><td><b>AI interface</b></td><td>less important</td><td>important</td></tr>
+      <tr><td><b>prompt eng</b></td><td>n/a</td><td>important</td></tr>
+      <tr><td><b>evaluation</b></td><td>important</td><td><span class="hl" data-h="p">more important</span></td></tr>
+    </table>
+    <div class="tiny mt2"><b>Same as before:</b> business &rarr; ML metrics, systematic experiments (now models, prompts, retrieval, sampling), faster + cheaper, feedback loops.</div>
+  </div>
+</div>
+
+<!-- C: evaluation + inference -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 262pt;">
+    <h3 class="c-red">Why evaluation is tricky</h3> <span class="small">&nbsp;no single right answer + many adaptation tricks</span>
+    <table class="h mt2">
+      <tr><th>MMLU</th><th>Gemini Ultra</th><th>GPT-4</th></tr>
+      <tr><td>5-shot</td><td>83.7%</td><td><b class="c-green">86.4%</b></td></tr>
+      <tr><td>CoT@32</td><td><b class="c-green">90.04%</b></td><td>87.29%</td></tr>
+    </table>
+    <div class="small mt2">Google compared Gemini <b>CoT@32</b> vs GPT-4 <b>5-shot</b>. Same setup &rarr; GPT-4 wins. <span class="hl" data-h="y">Prompt changes the score.</span></div>
+  </div>
+  <div class="sticky green small" style="flex: 1;">
+    <b class="c-green">Inference optimization</b> = faster + cheaper.<br>
+    Autoregressive = one token at a time:<br>
+    <span class="mono big">10 ms &times; 100 tokens = 1 s</span><br>
+    but users expect <b>~100 ms</b> from web apps.<br>
+    <span class="tiny">Evaluation: pick models, track progress, decide ready-to-ship, catch issues in production.</span>
+  </div>
+</div>
+
+<!-- D: interfaces + order flips -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 228pt;">
+    <h3 class="c-orange">AI interfaces</h3>
+    <div class="mt4" style="display: flex; flex-wrap: wrap; gap: 6pt 7pt;">
+      <span class="chip" data-box="orange" style="margin: 0;">web / desktop / mobile app</span><span class="chip" data-box="orange" style="margin: 0;">browser extension</span>
+      <span class="chip" data-box="orange" style="margin: 0;">bot in Slack, Discord</span><span class="chip" data-box="orange" style="margin: 0;">plug-in via API (VSCode)</span>
+      <span class="chip" data-box="orange" style="margin: 0;">voice</span><span class="chip" data-box="orange" style="margin: 0;">AR / VR</span>
+    </div>
+    <div class="tiny mt4">Chat makes feedback easy to give, hard to extract. Same models for everyone &rarr; <b>the app layer is the differentiator</b>.</div>
+  </div>
+  <div style="flex: 1;">
+    <h2 class="c-red ul" data-u="red">The order flips</h2>
+    <div class="small"><b>ML eng</b></div>
+    <div class="row" style="gap: 14pt;"><span id="m1" class="chip" data-box="ink">Data</span><span id="m2" class="chip" data-box="ink">Model</span><span id="m3" class="chip" data-box="ink">Product</span></div>
+    <div class="small mt6"><b class="c-red">AI eng</b></div>
+    <div class="row" style="gap: 14pt;"><span id="a1" class="chip" data-box="red" data-fill="hl-p">Product</span><span id="a2" class="chip" data-box="red">Data</span><span id="a3" class="chip" data-box="red">Model</span></div>
+    <i class="arr" data-from="m1" data-to="m2" data-pad="2"></i><i class="arr" data-from="m2" data-to="m3" data-pad="2"></i>
+    <i class="arr" data-from="a1" data-to="a2" data-pad="2" data-c="red"></i><i class="arr" data-from="a2" data-to="a3" data-pad="2" data-c="red"></i>
+    <i class="arr" data-from="a3" data-to="a1" data-fs="b" data-ts="b" data-c="red" data-curve="-.14" data-dash></i>
+    <div class="small" style="margin-top: 20pt;">Prototype on an API, invest in data + models <b>only if it shows promise</b> &rarr; <span class="hl" data-h="o">full-stack</span>. JS joins Python: LangChain.js, Transformers.js, Vercel AI SDK.</div>
+  </div>
+</div>
+
+<!-- E: must remember -->
+<div class="sticky green" style="margin-top: 20pt; transform: rotate(-0.4deg);">
+  <div class="note c-green" style="font-size: 16pt; font-weight: 700;">Must remember for Ch 1</div>
+  <div class="grid small mt2" style="grid-template-columns: 1fr 1fr; gap: 2pt 16pt;">
+    <div>1. AI eng = <b>adapt + evaluate</b> someone else's model; ML eng = train your own.</div>
+    <div>2. Open-ended outputs make <span class="hl" data-h="p">evaluation the hard part</span>.</div>
+    <div>3. Self-supervision removed the labeling bottleneck &rarr; LLMs.</div>
+    <div>4. LM = completion machine; autoregressive = next token from the past only.</div>
+    <div>5. Foundation model = LLM + LMM; task-specific &rarr; general-purpose.</div>
+    <div>6. Prompt-based (no weight change) vs finetuning (weights change).</div>
+    <div>7. Plan: why &rarr; metrics &rarr; milestones &rarr; maintenance; mind the <b>last mile</b>.</div>
+    <div>8. Moats: technology, distribution, <b>data</b>.</div>
+    <div>9. Stack: application / model / infrastructure.</div>
+    <div>10. Order flips: <b>product &rarr; data &rarr; model</b>.</div>
+  </div>
+</div>
+
+</div></body></html>

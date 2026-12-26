@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 diagrams/src/*.pdf
 diagrams/src/.*.print.html
-/Chapter 1: Introduction to Building AI Apps with Foundation Models
-/Chapter 2: Understanding Foundational Models
+# local reference material (not for the repo)
+/transcripts/
+/Book Reference/
 tools/

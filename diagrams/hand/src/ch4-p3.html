@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 14pt; }
+.ck { font-family: "Patrick Hand"; font-size: 8.6pt; line-height: 1.35; }
+</style></head>
+<body><div class="page" data-tag="Ch 4 / page 3 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 4</span> &nbsp;continued: instructions, roleplay, cost &amp; latency</h1>
+
+<!-- A: instruction following -->
+<div class="sec">
+  <h2 class="c-orange ul" data-u="orange">3. Instruction-following capability</h2> <span class="small">&nbsp; does it do <b>what you asked</b>?</span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 212pt;">
+      <svg class="ill" width="212pt" height="78pt" viewBox="0 0 212 78">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="122" height="30" rx="4" stroke="#1d2742" stroke-width="1.2" fill="rgba(110,190,255,.15)"/>
+          <path d="M124 19 H140 M135 15 L141 19 L135 23" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="144" y="8" width="58" height="22" rx="4" stroke="#c2352b" stroke-width="1.4" fill="rgba(255,140,185,.25)"/>
+          <path d="M40 38 Q34 50 44 60" stroke="#2c7a4b" stroke-width="1"/>
+          <path d="M172 34 Q178 48 170 60" stroke="#c2352b" stroke-width="1"/>
+        </g>
+        <text x="63" y="16" text-anchor="middle" font-size="8">Tweet sentiment? Output only</text>
+        <text x="63" y="27" text-anchor="middle" font-size="8">NEGATIVE / POSITIVE / NEUTRAL</text>
+        <text x="173" y="23" text-anchor="middle" font-size="9.5" fill="#c2352b">"HAPPY"</text>
+        <text x="4" y="72" font-size="10" class="cv" fill="#2c7a4b">knows sentiment: domain &#10003;</text>
+        <text x="122" y="72" font-size="10" class="cv" fill="#c2352b">wrong label: instructions &#10007;</text>
+      </svg>
+    </div>
+    <ul class="d small" style="flex: 1;">
+      <li>vital for <b>structured outputs</b> (JSON, regex): "classify as A, B or C" &rarr; "That's correct" <b>breaks</b> downstream code</li>
+      <li>goes <b>beyond format</b>: "only words of &le; 4 letters". <b>Ello</b> (kids' reading app) needs stories using only words a child knows</li>
+      <li>hard to isolate: failed a <i>l&#7909;c b&aacute;t</i> poem &rarr; doesn't know the form, or didn't get the task?</li>
+      <li><span class="hl" data-h="o">bad output = bad model OR bad instruction</span></li>
+      <li>stronger models follow better (GPT-4 &gt; GPT-3.5, Claude-v2 &gt; v1); <b>InstructGPT</b> was named for it</li>
+    </ul>
+  </div>
+
+  <div class="grid mt6" style="grid-template-columns: 1fr 1fr; gap: 12pt;">
+    <div class="box" data-box="orange" style="padding: 6pt 8pt;">
+      <div><b class="c-orange big">IFEval</b> <span class="small">(Google) &mdash; <b>format</b> only</span></div>
+      <div class="small"><b>25</b> instruction types a <span class="hl" data-h="o">program can check</span>:</div>
+      <div class="mt2">
+        <span class="chip" data-box="grey">include "ephemeral"</span><span class="chip" data-box="grey">forbidden words</span><span class="chip" data-box="grey">&le; N words</span><span class="chip" data-box="grey">N paragraphs</span><span class="chip" data-box="grey">exactly N bullets</span><span class="chip" data-box="grey">reply in {language}</span><span class="chip" data-box="grey">&lt;&lt;title&gt;&gt;</span><span class="chip" data-box="grey">P.S. at end</span><span class="chip" data-box="grey">[placeholders]</span><span class="chip" data-box="grey">JSON</span>
+      </div>
+      <div class="tiny mt4">e.g. "write a sentence using <i>ephemeral</i>": a script checks the word is there.</div>
+      <div class="small mt2">score = <b>instructions followed &divide; all instructions</b></div>
+    </div>
+    <div class="box" data-box="orange" style="padding: 6pt 8pt;">
+      <div><b class="c-orange big">INFOBench</b> <span class="small">&mdash; format <b>+ content, language, style</b></span></div>
+      <div class="tiny">"discuss only climate change", "use Victorian English", "respectful tone": not auto-checkable &rarr; <b>yes/no criteria</b> per instruction</div>
+      <div class="ck mt2"><i>"Make a questionnaire to help hotel guests write reviews"</i><br><b class="c-green">&#10003;</b> is it a questionnaire?<br><b class="c-green">&#10003;</b> designed for hotel guests?<br><b class="c-red">&#10007;</b> helps them write reviews? &nbsp;&rarr; <b class="c-orange">2/3</b></div>
+      <div class="tiny mt2">GPT-4 as evaluator: worse than experts, <b>better than Mechanical Turk</b> workers</div>
+    </div>
+  </div>
+  <div class="sticky small mt8" style="transform: rotate(-0.6deg);"><b>Tip:</b> benchmarks miss <i>your</i> instructions &rarr; <span class="hl">build your own</span>. Need YAML? test YAML. Must never say "As a language model"? test that.</div>
+</div>
+
+<!-- B: roleplaying -->
+<div class="sec">
+  <h3 class="c-orange" style="font-size: 12pt;">Roleplaying</h3> <span class="small">&nbsp; act as a character / persona: <b>8th</b> most common use case (LMSYS, 1M chats)</span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <svg class="ill" width="120pt" height="70pt" viewBox="0 0 120 70">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="22" cy="20" r="10" stroke="#1d2742" stroke-width="1.3"/>
+        <path d="M22 30 V52 M22 36 L10 46 M22 36 L36 30 M22 52 L12 66 M22 52 L32 66" stroke="#1d2742" stroke-width="1.3"/>
+        <path d="M14 16 H30" stroke="#c2352b" stroke-width="2.2"/>
+        <path d="M48 4 H114 Q118 4 118 8 V36 Q118 40 114 40 H62 L52 50 L54 40 H48 Q44 40 44 36 V8 Q44 4 48 4 Z" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.18)"/>
+      </g>
+      <text x="81" y="17" text-anchor="middle" font-size="8">style &#10003; knowledge &#10003;</text>
+      <text x="81" y="30" text-anchor="middle" font-size="8">no spoilers &#10003;</text>
+      <text x="44" y="64" font-size="9.5" class="cv" fill="#6b7080">NPC in a game</text>
+    </svg>
+    <div style="flex: 1;">
+      <table class="h">
+        <tr><td><b class="c-orange">CharacterEval</b></td><td>human annotators + a trained <b>reward model</b>, 5-point scale per aspect</td></tr>
+        <tr><td><b class="c-orange">RoleLLM</b></td><td><b>similarity</b> to expected outputs + <b>AI judges</b></td></tr>
+      </table>
+      <div class="small mt2">Check it <b>stays in character</b> in <b>style</b> and <b>knowledge</b>: playing Jackie Chan &rarr; talks like him, knows only what he knows (no Vietnamese if he doesn't speak it). This <b>negative knowledge</b> stops NPCs giving spoilers. Heuristics help too: a quiet character &rarr; check average output length.</div>
+    </div>
+  </div>
+</div>
+
+<!-- C: cost and latency -->
+<div class="sec">
+  <h2 class="c-red ul" data-u="red">4. Cost &amp; latency</h2> <span class="small">&nbsp; great but slow or pricey = useless; many pick a <b>lower-quality</b> model that is cheaper + faster</span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 250pt;">
+      <svg class="ill" width="250pt" height="62pt" viewBox="0 0 250 62">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 30 H244" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M239 26 L245 30 L239 34" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M8 22 V38" stroke="#1d2742" stroke-width="1.6"/>
+          <rect x="70" y="24" width="12" height="12" rx="2" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.45)"/>
+          <rect x="96" y="24" width="12" height="12" rx="2" stroke="#2c7a4b" stroke-width="1.1"/>
+          <rect x="122" y="24" width="12" height="12" rx="2" stroke="#2c7a4b" stroke-width="1.1"/>
+          <rect x="148" y="24" width="12" height="12" rx="2" stroke="#2c7a4b" stroke-width="1.1"/>
+          <rect x="196" y="24" width="12" height="12" rx="2" stroke="#2c7a4b" stroke-width="1.1"/>
+          <path d="M8 16 H76" stroke="#c2352b" stroke-width="1.1"/><path d="M8 12 V20 M76 12 V20" stroke="#c2352b" stroke-width="1.1"/>
+          <path d="M82 44 H96" stroke="#2350a8" stroke-width="1.1"/><path d="M82 40 V48 M96 40 V48" stroke="#2350a8" stroke-width="1.1"/>
+          <path d="M8 56 H208" stroke="#6a3d9a" stroke-width="1"/><path d="M8 52 V60 M208 52 V60" stroke="#6a3d9a" stroke-width="1"/>
+        </g>
+        <text x="8" y="8" font-size="7.5">request</text>
+        <text x="50" y="12" text-anchor="middle" font-size="8" fill="#c2352b">TTFT</text>
+        <text x="172" y="33" text-anchor="middle" font-size="9">&middot;&middot;&middot;</text>
+        <text x="102" y="52" font-size="7.5" fill="#2350a8">time per token / between tokens</text>
+        <text x="216" y="58" font-size="7.5" fill="#6a3d9a">per query</text>
+      </svg>
+      <ul class="d small mt2">
+        <li>latency metrics: <b>time to first token</b>, time per token, time between tokens, <b>time per query</b>. Know which matter</li>
+        <li>output is generated token by token &rarr; <b>more output tokens = more latency</b>. Fix: "be concise", stop conditions (Ch 2), Ch 9 tricks</li>
+      </ul>
+      <div class="sticky pink tiny mt6" style="width: 236pt;"><b>Pareto optimization</b>: you can't max everything. Decide what you <b>can't compromise</b> on (e.g. latency), drop models that fail it, pick the best of the rest. Lower latency is often <b>nice-to-have</b>: an annoyance, not a deal breaker.</div>
+    </div>
+    <div style="flex: 1;">
+      <svg class="ill" width="222pt" height="92pt" viewBox="0 0 222 92">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 4 V74 H216" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M24 28 H212" stroke="#2350a8" stroke-width="1.7"/>
+          <path d="M26 8 Q60 52 110 60 Q160 66 212 68" stroke="#2c7a4b" stroke-width="1.7"/>
+          <path d="M70 6 V74" stroke="#c2352b" stroke-width="0.9" stroke-dasharray="2 2"/>
+        </g>
+        <text x="16" y="40" font-size="7.5" text-anchor="middle" transform="rotate(-90 16 40)">$ per token</text>
+        <text x="216" y="86" font-size="7.5" text-anchor="end">tokens served per day &rarr;</text>
+        <text x="150" y="24" font-size="8.5" fill="#2350a8">model API: flat</text>
+        <text x="118" y="54" font-size="8.5" fill="#2c7a4b">self-hosted: cheaper at scale</text>
+        <text x="74" y="86" font-size="7.5" fill="#c2352b">re-check here</text>
+      </svg>
+      <div class="tiny">A cluster built for 1B tokens/day costs the same serving 1M &rarr; <b>re-evaluate API vs self-host as you scale</b>. APIs bill <b>input + output tokens</b>.</div>
+      <div class="small mt4">GPUs come with <b>16 / 24 / 48 / 80 GB</b> &rarr; teams pick the biggest model that fits &rarr; why so many models are <span class="hl" data-h="p">7B or 65B</span></div>
+    </div>
+  </div>
+
+  <table class="h mt8">
+    <tr><th class="c-red">example criteria</th><th>metric</th><th>benchmark</th><th>must</th><th>ideal</th></tr>
+    <tr><td>Cost</td><td>$ per output token</td><td>&ndash;</td><td>&lt; $30 / 1M</td><td>&lt; $15 / 1M</td></tr>
+    <tr><td>Scale</td><td>tokens per minute</td><td>&ndash;</td><td>&gt; 1M TPM</td><td>&gt; 1M TPM</td></tr>
+    <tr><td>Latency</td><td>TTFT (P90)</td><td>internal prompts</td><td>&lt; 200 ms</td><td>&lt; 100 ms</td></tr>
+    <tr><td>Latency</td><td>time per query (P90)</td><td>internal prompts</td><td>&lt; 1 min</td><td>&lt; 30 s</td></tr>
+    <tr><td>Quality</td><td>Elo</td><td>Chatbot Arena</td><td>&gt; 1200</td><td>&gt; 1250</td></tr>
+    <tr><td>Code</td><td>pass@1</td><td>HumanEval</td><td>&gt; 90%</td><td>&gt; 95%</td></tr>
+    <tr><td>Facts</td><td>internal GPT metric</td><td>internal hallucination set</td><td>&gt; 0.8</td><td>&gt; 0.9</td></tr>
+  </table>
+  <div class="tiny c-grey mt4">The <b>scale</b> row matters most for model APIs: the provider must handle your traffic. Self-hosting cost = compute (+ engineering); API cost = tokens, so teams trim input and output tokens.</div>
+</div>
+
+</div></body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 15pt; }
+table.h td:first-child { white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 / page 4 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 2</span> &nbsp;continued: post-training &amp; sampling</h1>
+
+<!-- A: post-training intro -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">3. Post-training</h2> <span class="small">&nbsp; a base model only <b>completes text</b> ("How to make pizza" &rarr; "for a family of six?") and can be <b>rude, biased, wrong</b></span>
+  <div class="row mt4" style="gap: 15pt; align-items: stretch;">
+    <div id="s1" class="box small center" data-box="ink" data-fill="rgba(29,39,66,.06)" style="flex: 1;"><b>Pre-training</b><br>self-supervised<br><span class="tiny c-grey">huge, low-quality web text</span></div>
+    <div id="s2" class="box small center" data-box="green" data-fill="rgba(120,222,130,.2)" style="flex: 1;"><b class="c-green">SFT</b><br>follow instructions<br><span class="tiny c-grey">demonstrations: (prompt, response)</span></div>
+    <div id="s3" class="box small center" data-box="purple" data-fill="rgba(180,150,230,.2)" style="flex: 1;"><b class="c-purple">Reward model</b><br>scores answers<br><span class="tiny c-grey">comparisons: (prompt, winner, loser)</span></div>
+    <div id="s4" class="box small center" data-box="red" data-fill="hl-p" style="flex: 1;"><b class="c-red">RL with PPO</b><br>maximize reward<br><span class="tiny c-grey">prompts only, RM judges</span></div>
+    <div id="s5" class="box small center" data-box="orange" data-fill="hl-o" style="width: 70pt;"><b class="c-orange">Chat model</b><br>helpful, less toxic</div>
+  </div>
+  <i class="arr" data-from="s1" data-to="s2" data-pad="2"></i><i class="arr" data-from="s2" data-to="s3" data-pad="2"></i><i class="arr" data-from="s3" data-to="s4" data-pad="2"></i><i class="arr" data-from="s4" data-to="s5" data-pad="2"></i>
+  <div class="row" style="gap: 15pt; margin-top: 3pt;">
+    <div style="flex: 1;"></div><div style="flex: 1;"></div>
+    <div class="cav c-red center" style="flex: 2.1; font-size: 13pt; border-top: 1.4pt solid var(--red); padding-top: 1pt;">RLHF = reward model + RL &nbsp;<span class="c-grey" style="font-size: 11pt;">(or DPO, RLAIF)</span></div>
+    <div style="width: 70pt;"></div>
+  </div>
+  <div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+    <svg class="ill" width="178pt" height="66pt" viewBox="0 0 178 66">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="26" cy="28" r="20" stroke="#1d2742" stroke-width="1.4" fill="rgba(29,39,66,.1)"/>
+        <path d="M14 22 L22 25 M38 22 L30 25 M16 38 L20 34 L24 38 L28 34 L32 38 L36 34" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M50 28 H60 M56 24 L61 28 L56 32" stroke="#6b7080" stroke-width="1.1"/>
+        <circle cx="86" cy="28" r="20" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.2)"/>
+        <path d="M78 22 V25 M94 22 V25 M78 37 H94" stroke="#2c7a4b" stroke-width="1.3"/>
+        <path d="M110 28 H120 M116 24 L121 28 L116 32" stroke="#6b7080" stroke-width="1.1"/>
+        <circle cx="146" cy="28" r="20" stroke="#c9701c" stroke-width="1.4" fill="rgba(255,226,64,.35)"/>
+        <path d="M138 21 V25 M154 21 V25 M136 33 Q146 43 156 33" stroke="#c9701c" stroke-width="1.4"/>
+      </g>
+      <text x="26" y="62" text-anchor="middle" font-size="8">monster</text>
+      <text x="86" y="62" text-anchor="middle" font-size="8">socially OK</text>
+      <text x="146" y="62" text-anchor="middle" font-size="8">smiley face</text>
+    </svg>
+    <ul class="d small" style="flex: 1;">
+      <li>pre-training = <b>token-level</b> quality; post-training = quality of the <b>whole response</b> (reading vs learning to use knowledge)</li>
+      <li>InstructGPT: only <b>2%</b> of compute &rarr; it <span class="hl">unlocks</span> what the model already has</li>
+      <li>Shoggoth meme &larr;; any step can be skipped. "Instruction finetuning" is ambiguous: avoid</li>
+    </ul>
+  </div>
+</div>
+
+<!-- B: SFT + preference -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 220pt;">
+    <h3 class="c-green">SFT = behavior cloning</h3>
+    <ul class="d small mt2">
+      <li>show (prompt, response) <b>demonstrations</b> across tasks (QA, summaries, translation...)</li>
+      <li>skilled labelers: InstructGPT ~90% college degree</li>
+      <li>up to <b>30 min</b> per pair: 13K pairs &times; $10 = <b>$130K</b></li>
+    </ul>
+    <table class="h mt4">
+      <tr><td><b>volunteers</b></td><td>LAION: 13.5K people, but 90% male &rarr; <b>bias</b></td></tr>
+      <tr><td><b>heuristics</b></td><td>Gopher: find web text shaped like <span class="mono">[A]: [B]: [A]:</span></td></tr>
+      <tr><td><b>AI data</b></td><td>synthetic (Ch 8)</td></tr>
+    </table>
+    <div class="tiny c-grey mt2">Training from scratch on demos works, but pre-train first wins.</div>
+  </div>
+  <div style="flex: 1;">
+    <h3 class="c-purple">Preference finetuning: <i>what</i> should it say?</h3>
+    <div class="small mt2">Race essay or plane hijack: easy no. Abortion, gun control? Answer &rarr; upset someone; censor too much &rarr; boring. Assumes one "human preference" exists.</div>
+    <div class="grid mt6" style="grid-template-columns: 1fr 1fr; gap: 9pt;">
+      <div class="sticky small"><b class="c-orange">Why compare, not score?</b><br>Pointwise 1&ndash;10 scores vary (5 vs 7). Picking the <b>better of two</b> is easier. Still 3&ndash;5 min each; <b>$3.50</b> per comparison vs <b>$25</b> per written answer.</div>
+      <div class="sticky blue small"><b class="c-purple">Reward model loss</b><br><span class="cav" style="font-size: 13pt; white-space: nowrap;">&minus;log &sigma;(r(x, y<sub>w</sub>) &minus; r(x, y<sub>l</sub>))</span><br><span class="tiny">winner far above loser &rarr; loss &asymp; 0. Ranking A&gt;B&gt;C = 3 pairs. Labelers agree ~73%.</span></div>
+    </div>
+    <table class="h mt6">
+      <tr><td><b class="c-green">DPO</b></td><td>no reward model, no RL: Llama 2 RLHF &rarr; <b>Llama 3 DPO</b> (simpler; RLHF more flexible)</td></tr>
+      <tr><td><b class="c-green">RLAIF</b></td><td>AI feedback instead of human (maybe Claude)</td></tr>
+      <tr><td><b class="c-green">Best-of-N</b></td><td>skip RL: RM picks the best of N (Stitch Fix, Grab)</td></tr>
+    </table>
+  </div>
+</div>
+<div class="row mt6" style="gap: 10pt; align-items: stretch;">
+  <div class="box small" data-box="purple" data-dash style="flex: 1;"><b class="c-purple">Reward model</b>: finetune it on the <b>strongest</b> model you have. It needn't beat the model it scores: judging is easier than generating (Ch 3).</div>
+  <div class="box small" data-box="green" data-dash style="flex: 1;"><b class="c-green">Why it all exists</b>: SFT + preference finetuning patch <b>low-quality pre-training data</b>. RLHF and DPO both beat SFT alone; <i>why</i> is still debated.</div>
+</div>
+
+<!-- C: sampling -->
+<div class="sec">
+  <h2 class="c-orange ul" data-u="orange">4. Sampling: picking the next token</h2> <span class="small">&nbsp; logits (one per vocab token, not probabilities) &rarr; <b>softmax</b> p<sub>i</sub> = e<sup>x<sub>i</sub></sup> / &Sigma; e<sup>x<sub>j</sub></sup></span>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div style="width: 196pt;">
+      <svg class="ill" width="196pt" height="112pt" viewBox="0 0 196 112">
+        <text x="2" y="10" font-size="9">logits: A = 1, B = 2 &rarr; P(B) by temperature</text>
+        <g class="hand" stroke-linecap="round">
+          <path d="M6 88 H192" stroke="#1d2742" stroke-width="1" fill="none"/>
+          <rect x="14" y="80" width="18" height="8" fill="rgba(110,190,255,.55)" stroke="#2350a8" stroke-width="1"/>
+          <rect x="36" y="27" width="18" height="61" fill="rgba(255,176,90,.6)" stroke="#c9701c" stroke-width="1"/>
+          <rect x="78" y="69" width="18" height="19" fill="rgba(110,190,255,.55)" stroke="#2350a8" stroke-width="1"/>
+          <rect x="100" y="37" width="18" height="51" fill="rgba(255,176,90,.6)" stroke="#c9701c" stroke-width="1"/>
+          <rect x="142" y="61" width="18" height="27" fill="rgba(110,190,255,.55)" stroke="#2350a8" stroke-width="1"/>
+          <rect x="164" y="45" width="18" height="43" fill="rgba(255,176,90,.6)" stroke="#c9701c" stroke-width="1"/>
+        </g>
+        <g font-size="7.5" text-anchor="middle"><text x="23" y="76">.12</text><text x="45" y="23">.88</text><text x="87" y="65">.27</text><text x="109" y="33">.73</text><text x="151" y="57">.38</text><text x="173" y="41">.62</text></g>
+        <g font-size="8" text-anchor="middle" fill="#6b7080"><text x="23" y="96">A</text><text x="45" y="96">B</text><text x="87" y="96">A</text><text x="109" y="96">B</text><text x="151" y="96">A</text><text x="173" y="96">B</text></g>
+        <g font-size="9" text-anchor="middle"><text x="34" y="110" fill="#c9701c">T = 0.5</text><text x="98" y="110">T = 1</text><text x="162" y="110" fill="#2350a8">T = 2</text></g>
+      </svg>
+      <div class="tiny mt2">T &rarr; 0: always B. Providers allow <b>0&ndash;2</b>; ~<b>0.7</b> for creative. "T = 0" really means take the top logit.</div>
+    </div>
+    <table class="h" style="flex: 1;">
+      <tr><td><b>Greedy</b></td><td>always the top token: fine for classifiers, boring for text</td></tr>
+      <tr><td><b>Sample</b></td><td>"My favorite color is..." green 50%, red 30% &rarr; picked that often</td></tr>
+      <tr><td><b class="c-orange">Temperature</b></td><td>softmax(logits / T). High = rare tokens rise: creative, less coherent. Low = consistent, boring</td></tr>
+      <tr><td><b class="c-orange">Top-k</b></td><td>softmax over the k best only (50&ndash;500): <b>saves compute</b>; small k = predictable</td></tr>
+      <tr><td><b class="c-orange">Top-p</b></td><td>smallest set adding up to p (0.9&ndash;0.95): "yes or no?" &rarr; 2 tokens, "meaning of life?" &rarr; many. <b>Min-p</b>: floor on probability</td></tr>
+      <tr><td><b>Stop</b></td><td>max tokens, stop words, <b>EOS</b>: cuts cost, but may break JSON</td></tr>
+    </table>
+  </div>
+  <div class="box small mt6" data-box="orange" data-dash style="padding: 4pt 8pt;"><b class="c-orange">Logprobs</b>: 100K-token vocab &rarr; tiny probabilities round to 0 (<b>underflow</b>); logs fix it. Used for classification, evaluation, debugging (random-looking probabilities = model learned little). Often hidden or limited: OpenAI top 20, Anthropic none, since they make copying a model easier.</div>
+</div>
+
+</div></body></html>

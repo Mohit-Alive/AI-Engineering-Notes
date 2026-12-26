@@ -1,153 +1,164 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
 <style>
-.sec { margin-top: 11pt; }
-.step { width: 118pt; }
+.sec { margin-top: 15pt; }
+table.h td:first-child { white-space: nowrap; }
 </style></head>
-<body><div class="page" data-tag="Ch 1 / page 2 of 2">
+<body><div class="page" data-tag="Ch 1 / page 2 of 4">
 
-<h1 style="font-size: 22pt;"><span class="ch">Ch 1</span> &nbsp;continued: adapting, planning &amp; the stack</h1>
+<h1 style="font-size: 22pt;"><span class="ch">Ch 1</span> &nbsp;continued: self-supervision, foundation models &amp; adapting</h1>
 
-<!-- A: three ways to adapt -->
+<!-- A: self-supervision -->
+<div class="row sec" style="gap: 12pt; align-items: flex-start;">
+  <div style="width: 232pt;">
+    <h2 class="c-red ul" data-u="red">Self-supervision</h2>
+    <div class="small">Why did <b>language models</b> become the center of scaling? They need <span class="hl" data-h="p">no hand-made labels</span>: each next token is the label.</div>
+    <table class="h mt4">
+      <tr><th></th><th>labels</th></tr>
+      <tr><td><b>supervised</b></td><td>made by people (fraud / not fraud; AlexNet on ImageNet)</td></tr>
+      <tr><td><b class="c-red">self-supervised</b></td><td><b>inferred from the data itself</b></td></tr>
+      <tr><td><b>unsupervised</b></td><td>no labels needed at all</td></tr>
+    </table>
+    <div class="box small mt4" data-box="red" data-dash><b>Labeling bottleneck</b>: 5&cent;/image &times; 1M images = <b>$50K</b>; 1M categories &rarr; <b>$50M</b>. CT scans for cancer: far more.</div>
+  </div>
+  <div style="flex: 1;">
+    <svg class="ill" width="270pt" height="122pt" viewBox="0 0 270 122">
+      <g class="hand" fill="none" stroke-linecap="round">
+        <path d="M8 4 V118" stroke="#6b7080" stroke-width="1"/>
+        <path d="M166 4 V118" stroke="#6b7080" stroke-width="1"/>
+      </g>
+      <text x="14" y="12" font-size="10.5" class="cv" fill="#c2352b">input (context)</text>
+      <text x="172" y="12" font-size="10.5" class="cv" fill="#c2352b">label (next token)</text>
+      <g font-size="10">
+        <text x="14" y="30">&lt;BOS&gt;</text><text x="174" y="30" fill="#2350a8">I</text>
+        <text x="14" y="46">&lt;BOS&gt; I</text><text x="174" y="46" fill="#2350a8">love</text>
+        <text x="14" y="62">&lt;BOS&gt; I love</text><text x="174" y="62" fill="#2350a8">street</text>
+        <text x="14" y="78">&lt;BOS&gt; I love street</text><text x="174" y="78" fill="#2350a8">food</text>
+        <text x="14" y="94">&lt;BOS&gt; I love street food</text><text x="174" y="94" fill="#2350a8">.</text>
+        <text x="14" y="110">&lt;BOS&gt; I love street food .</text><text x="174" y="110" fill="#2350a8">&lt;EOS&gt;</text>
+      </g>
+      <text x="218" y="70" font-size="13" class="cv" fill="#2c7a4b" transform="rotate(-6 218 70)">6 free</text>
+      <text x="218" y="84" font-size="13" class="cv" fill="#2c7a4b" transform="rotate(-6 218 84)">examples!</text>
+    </svg>
+    <div class="small mt2">"I love street food." &rarr; <b>6 examples</b>. <span class="mono">&lt;BOS&gt;</span>/<span class="mono">&lt;EOS&gt;</span> = begin / end; <span class="hl" data-h="y">&lt;EOS&gt; tells the model when to stop</span>. Wrong guess &rarr; <b>loss</b>.</div>
+  </div>
+</div>
+
+<!-- B: how large is large -->
+<div class="sec row" style="gap: 12pt; align-items: center;">
+  <div style="width: 200pt;">
+    <h2 class="c-purple ul" data-u="purple">How large is "large"?</h2>
+    <div class="small"><b>Parameters</b> = values updated in training (today "weights" = all of them). 7B = 7 billion. More params &asymp; more capacity to learn.</div>
+  </div>
+  <svg class="ill" width="194pt" height="62pt" viewBox="0 0 194 62">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 50 H188 M182 45 L189 50 L182 55" stroke="#1d2742" stroke-width="1.2"/>
+      <circle cx="22" cy="44" r="4" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.35)"/>
+      <circle cx="84" cy="38" r="9" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.35)"/>
+      <circle cx="154" cy="27" r="20" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.35)"/>
+    </g>
+    <text x="22" y="34" text-anchor="middle" font-size="8.5">117M</text>
+    <text x="84" y="25" text-anchor="middle" font-size="8.5">1.5B</text>
+    <text x="154" y="30" text-anchor="middle" font-size="9.5">100B</text>
+    <text x="22" y="61" text-anchor="middle" font-size="8" fill="#6b7080">GPT 2018</text>
+    <text x="84" y="61" text-anchor="middle" font-size="8" fill="#6b7080">GPT-2 2019</text>
+    <text x="154" y="61" text-anchor="middle" font-size="8" fill="#6b7080">"large" now</text>
+  </svg>
+  <div class="sticky small" style="flex: 1;"><b>Bigger model &rarr; more data.</b> More capacity needs more data to reach its best. Big model + small data = <b>wasted compute</b>.</div>
+</div>
+
+<!-- C: LLM -> foundation model -->
 <div class="sec">
-  <h2 class="c-green ul" data-u="green">3 ways to adapt a foundation model</h2>
+  <h2 class="c-blue ul" data-u="blue">LLM &rarr; foundation model</h2>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <table class="h" style="width: 240pt;">
+      <tr><td><b>LLM</b></td><td>text in, text out</td></tr>
+      <tr><td><b>multimodal</b></td><td>&gt; 1 modality: next token conditioned on text <b>+ image</b> tokens</td></tr>
+      <tr><td><b>LMM</b></td><td><b>generative</b> multimodal model</td></tr>
+      <tr><td><b class="c-blue">foundation model</b></td><td>umbrella for LLMs + LMMs: you <span class="hl" data-h="b">build upon</span> it</td></tr>
+    </table>
+    <div style="flex: 1;">
+      <div class="note c-purple">2 shifts:</div>
+      <div class="row small" style="gap: 6pt; align-items: center;"><span class="chip" data-box="grey">NLP | vision | audio</span><span>&rarr;</span><span class="chip" data-box="blue" data-fill="hl-b">one model, many modalities</span></div>
+      <div class="row small mt4" style="gap: 6pt; align-items: center;"><span class="chip" data-box="grey">task-specific</span><span>&rarr;</span><span class="chip" data-box="blue" data-fill="hl-b">general-purpose</span><span class="tiny c-grey">(one LLM: sentiment + translation)</span></div>
+    </div>
+  </div>
+  <div class="row mt4" style="gap: 12pt; align-items: center;">
+    <svg class="ill" width="214pt" height="86pt" viewBox="0 0 214 86">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="54" height="40" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.25)"/>
+        <path d="M8 46 L24 28 L34 38 L42 30 L54 46" stroke="#2c7a4b" stroke-width="1.3"/><circle cx="46" cy="19" r="4" stroke="#c9701c" stroke-width="1.2"/>
+        <path d="M4 60 H58 M4 67 H46" stroke="#6b7080" stroke-width="1.1"/>
+        <path d="M64 36 H92 M87 31 L93 36 L87 41" stroke="#1d2742" stroke-width="1.3"/>
+        <ellipse cx="146" cy="38" rx="50" ry="31" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(110,190,255,.14)"/>
+        <circle cx="132" cy="32" r="3.2" fill="#c9701c" stroke="#c9701c"/><circle cx="140" cy="36" r="3.2" fill="#2350a8" stroke="#2350a8"/>
+        <circle cx="172" cy="50" r="3" fill="#6b7080" stroke="#6b7080"/>
+        <path d="M134 33 L139 35" stroke="#6a3d9a" stroke-width="1"/>
+      </g>
+      <text x="4" y="80" font-size="9">"a dog on a beach"</text>
+      <text x="146" y="20" text-anchor="middle" font-size="9" fill="#6a3d9a">shared vector space</text>
+      <text x="124" y="48" font-size="8.5" fill="#c9701c">img</text><text x="146" y="30" font-size="8.5" fill="#2350a8">text</text>
+      <text x="146" y="80" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">close points = similar meaning</text>
+    </svg>
+    <div class="sticky blue small" style="flex: 1;">
+      <b class="c-purple">CLIP</b> (OpenAI, 2021): <b>natural language supervision</b> = 400M <b>(image, text)</b> pairs found on the web, <b>400&times; ImageNet</b>, zero manual labels. First model to do many image-classification tasks with no extra training.<br>
+      It's an <span class="hl" data-h="b">embedding model</span>, not a generator. <b>Embedding</b> = vector that captures <b>meaning</b>. Backbone of generative LMMs (Flamingo, LLaVA, Gemini).
+    </div>
+  </div>
+</div>
+
+<!-- D: three ways to adapt -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">3 ways to adapt a foundation model</h2> <span class="small c-grey">&nbsp;e.g. product descriptions in a retailer's brand voice</span>
   <div class="row" style="gap: 12pt; align-items: flex-end;">
-    <svg class="ill" width="300pt" height="104pt" viewBox="0 0 300 104">
+    <svg class="ill" width="250pt" height="96pt" viewBox="0 0 300 104">
       <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 100 H96 V72 H196 V44 H296 V100 Z" stroke="#1d2742" stroke-width="1.3" fill="rgba(120,222,130,.12)"/>
         <path d="M4 100 V72 H96" stroke="#1d2742" stroke-width="1.1" stroke-dasharray="2 3"/>
         <path d="M14 32 Q150 22 268 8 M261 4 L268 8 L263 14" stroke="#c2352b" stroke-width="1.4"/>
       </g>
-      <text x="50" y="88" text-anchor="middle" font-size="12" fill="#2c7a4b">1. Prompting</text>
-      <text x="146" y="60" text-anchor="middle" font-size="12" fill="#2c7a4b">2. RAG</text>
-      <text x="246" y="32" text-anchor="middle" font-size="12" fill="#2c7a4b">3. Finetuning</text>
-      <text x="146" y="88" text-anchor="middle" font-size="8.5">add retrieved facts</text>
-      <text x="246" y="60" text-anchor="middle" font-size="8.5">train on your data</text>
-      <text x="246" y="72" text-anchor="middle" font-size="8.5" fill="#c2352b">changes weights!</text>
-      <text x="14" y="18" font-size="12" class="cv" fill="#c2352b">more effort, cost, control &rarr;</text>
+      <text x="50" y="88" text-anchor="middle" font-size="13" fill="#2c7a4b">1. Prompting</text>
+      <text x="146" y="60" text-anchor="middle" font-size="13" fill="#2c7a4b">2. RAG</text>
+      <text x="246" y="32" text-anchor="middle" font-size="13" fill="#2c7a4b">3. Finetuning</text>
+      <text x="146" y="90" text-anchor="middle" font-size="10">+ database of reviews</text>
+      <text x="246" y="62" text-anchor="middle" font-size="10">train on good examples</text>
+      <text x="246" y="78" text-anchor="middle" font-size="10" fill="#c2352b">changes weights!</text>
+      <text x="14" y="18" font-size="13" class="cv" fill="#c2352b">more effort, data, control &rarr;</text>
     </svg>
-    <div style="flex: 1;" class="small">
-      <div class="box" data-box="green" data-dash>
-        <b>Prompting</b>: instructions + examples, no weight change, cheapest.<br>
-        <b>RAG</b> = <b>context construction</b>: fetch relevant docs into the prompt &rarr; <span class="hl" data-h="g">less hallucination</span>.<br>
-        <b>Finetuning</b>: <b>full</b> (all weights) or <b>PEFT</b> e.g. LoRA (small part).
-      </div>
-      <div class="note c-blue mt4">Foundation models &rarr; apps built in days, not months.</div>
-    </div>
+    <table class="h" style="flex: 1;">
+      <tr><th></th><th>prompt-based</th><th>finetuning</th></tr>
+      <tr><td><b>weights</b></td><td>unchanged</td><td class="c-red">updated</td></tr>
+      <tr><td><b>data</b></td><td>little, easy start, try many models</td><td>more, more complex</td></tr>
+      <tr><td><b>wins</b></td><td>many apps need only this</td><td>quality, latency, cost; new tasks</td></tr>
+    </table>
   </div>
+  <div class="small mt4">Adapting vs from scratch: <span class="hl" data-h="g">10 examples + 1 weekend</span> vs 1M examples + 6 months. RAG = <b>context construction</b>. Small task-specific models are still faster + cheaper &rarr; <b>buy or build?</b></div>
 </div>
 
-<!-- B: use cases mind map -->
-<div class="sec row" style="gap: 12pt; align-items: center;">
-  <svg class="ill" width="330pt" height="128pt" viewBox="0 0 330 128">
-    <g class="hand" fill="none" stroke-linecap="round">
-      <ellipse cx="165" cy="64" rx="44" ry="20" stroke="#c9701c" stroke-width="1.5" fill="rgba(255,176,90,.25)"/>
-      <path d="M128 54 L78 22 M122 64 L64 64 M128 74 L78 106 M165 44 L165 22 M202 54 L252 22 M208 64 L266 64 M202 74 L252 106 M165 84 L165 106" stroke="#6b7080" stroke-width="1"/>
-    </g>
-    <text x="165" y="68" text-anchor="middle" font-size="13" class="cv" fill="#c9701c" font-weight="700">USE CASES</text>
-    <g font-size="10">
-      <text x="72" y="18" text-anchor="end">coding</text>
-      <text x="58" y="68" text-anchor="end">writing</text>
-      <text x="72" y="116" text-anchor="end">education</text>
-      <text x="165" y="16" text-anchor="middle">image &amp; video</text>
-      <text x="258" y="18">chatbots</text>
-      <text x="272" y="62">info</text><text x="272" y="73">aggregation</text>
-      <text x="258" y="116">workflow automation</text>
-      <text x="165" y="120" text-anchor="middle">data organization</text>
-    </g>
-  </svg>
-  <div class="sticky pink small" style="flex: 1;">Enterprises start with <b>low-risk, internal</b> uses (privacy, compliance) before customer-facing ones.</div>
-</div>
-
-<!-- C: planning road -->
-<div class="sec">
-  <h2 class="c-purple ul" data-u="purple">Planning an AI app: 4 steps</h2>
-  <div class="row mt2" style="gap: 13pt; align-items: stretch;">
-    <div id="p1" class="box step small" data-box="purple" data-fill="#f3ecfb">
-      <b class="c-purple">1. Use-case eval</b><br>Why build it? (riskiest first)
-      <ul class="d tiny mt2"><li>rivals with AI could make you <b>obsolete</b></li><li>miss <b>profit / productivity</b></li><li>don't want to be <b>left behind</b></li></ul>
-    </div>
-    <div id="p2" class="box step small" data-box="purple" data-fill="#f3ecfb">
-      <b class="c-purple">2. Set expectations</b><br><b>business metric</b> &rarr; <b>AI metric</b>. Set a <span class="hl" data-h="p">usefulness threshold</span>: how good before it's worth shipping?
-    </div>
-    <div id="p3" class="box step small" data-box="purple" data-fill="#f3ecfb">
-      <b class="c-purple">3. Milestones</b><br>Demo is easy, production is hard: <b>the last mile</b>.<br><span class="tiny">LinkedIn: 80% in 1 month, 4 more months to pass 95%</span>
-    </div>
-    <div id="p4" class="box step small" data-box="purple" data-fill="#f3ecfb" style="width: 96pt;">
-      <b class="c-purple">4. Maintenance</b><br>Models + prices change fast: keep checking <b>cost vs benefit</b>, build vs buy.
-    </div>
-  </div>
-  <i class="arr" data-from="p1" data-to="p2" data-pad="2"></i><i class="arr" data-from="p2" data-to="p3" data-pad="2"></i><i class="arr" data-from="p3" data-to="p4" data-pad="2"></i>
-</div>
-
-<!-- D: metrics + humans -->
-<div class="sec row" style="gap: 14pt; align-items: flex-start;">
-  <div style="width: 286pt;">
-    <h3 class="c-red">Metrics to set</h3> <span class="small">quality, <b>latency</b>, <b>cost</b> (per request), fairness, interpretability</span>
-    <svg class="ill mt4" width="286pt" height="76pt" viewBox="0 0 286 76">
-      <g class="hand" fill="none" stroke-linecap="round">
-        <path d="M8 28 Q126 -22 244 28" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 3"/>
-        <path d="M6 36 H276 M270 31 L277 36 L270 41" stroke="#1d2742" stroke-width="1.3"/>
-        <path d="M8 28 V44" stroke="#1d2742" stroke-width="1.6"/>
-        <path d="M96 28 V44 M124 28 V44 M152 28 V44 M180 28 V44 M208 28 V44" stroke="#2350a8" stroke-width="1.6"/>
-        <path d="M244 26 V46" stroke="#c2352b" stroke-width="1.8"/>
-        <path d="M8 56 V60 H96 V56" stroke="#c9701c" stroke-width="1.2"/>
-        <path d="M124 56 V60 H152 V56" stroke="#2c7a4b" stroke-width="1.2"/>
-      </g>
-      <text x="126" y="18" font-size="10.5" text-anchor="middle" fill="#c2352b">total latency</text>
-      <text x="8" y="53" font-size="8.5" text-anchor="middle">send</text>
-      <text x="96" y="53" font-size="8.5" text-anchor="middle" fill="#2350a8">1st token</text>
-      <text x="244" y="55" font-size="8.5" text-anchor="middle" fill="#c2352b">done</text>
-      <text x="52" y="72" font-size="10.5" text-anchor="middle" fill="#c9701c">TTFT</text>
-      <text x="138" y="72" font-size="10.5" text-anchor="middle" fill="#2c7a4b">TPOT</text>
-    </svg>
-    <div class="tiny c-grey">TTFT = time to first token &nbsp;&nbsp; TPOT = time per output token</div>
+<!-- E: training words -->
+<div class="sec row" style="gap: 12pt; align-items: flex-start;">
+  <div style="width: 330pt;">
+    <h3 class="c-orange">Training words</h3>
+    <table class="h">
+      <tr><td><b class="c-orange">pre-training</b></td><td>from scratch (random weights); most expensive: up to <b>98%</b> of InstructGPT's compute + data</td></tr>
+      <tr><td><b class="c-orange">post-training</b></td><td>more training after that, done by <b>model developers</b> (e.g. instruction following)</td></tr>
+      <tr><td><b class="c-orange">finetuning</b></td><td>same idea, done by <b>app developers</b> on a trained model</td></tr>
+    </table>
   </div>
   <div class="box small" data-box="orange" style="flex: 1;">
-    <h3 class="c-orange">Role of AI &amp; humans</h3>
-    <ul class="d mt2">
-      <li>AI <b>critical</b> or <b>complementary</b>?</li>
-      <li><b>reactive</b> (answers) or <b>proactive</b> (acts)?</li>
-      <li><b>human-in-the-loop</b>, Microsoft's<br><b>Crawl &rarr; Walk &rarr; Run</b>: humans approve all &rarr; AI talks to staff &rarr; more automation</li>
-    </ul>
+    Training always changes weights, but <b>quantization</b> changes weights and <span class="ul" data-u="red">isn't</span> training.<br>
+    Teaching via the prompt = <b>prompt engineering</b>, <span class="ul" data-u="red">not</span> training.
   </div>
 </div>
-
-<!-- E: stack + workflow -->
-<div class="sec row" style="gap: 14pt; align-items: flex-start;">
-  <div style="width: 262pt;">
-    <h2 class="c-blue ul" data-u="blue">The AI engineering stack</h2>
-    <div class="box small" data-box="green" data-fill="rgba(120,222,130,.22)"><b class="c-green">Application dev</b> &nbsp;<span class="hl">most new work</span><br>evaluation, prompt eng, context (RAG, agents), AI interface</div>
-    <div class="box small mt4" data-box="purple" data-fill="rgba(180,150,230,.2)"><b class="c-purple">Model dev</b><br>modeling + training, dataset eng, inference optimization, model eval</div>
-    <div class="box small mt4" data-box="orange" data-fill="rgba(255,176,90,.22)"><b class="c-orange">Infrastructure</b> &nbsp;<span class="tiny c-grey">changed least</span><br>serving, compute + data management, monitoring</div>
-    <div class="note c-grey mt2">top = near the user, bottom = near the hardware</div>
-  </div>
-  <div style="flex: 1;">
-    <h2 class="c-red ul" data-u="red">The order flips</h2>
-    <div class="small"><b>ML eng</b></div>
-    <div class="row" style="gap: 14pt;"><span id="m1" class="chip" data-box="ink">Data</span><span id="m2" class="chip" data-box="ink">Model</span><span id="m3" class="chip" data-box="ink">Product</span></div>
-    <div class="small mt6"><b class="c-red">AI eng</b></div>
-    <div class="row" style="gap: 14pt;"><span id="a1" class="chip" data-box="red" data-fill="hl-p">Product</span><span id="a2" class="chip" data-box="red">Data</span><span id="a3" class="chip" data-box="red">Model</span></div>
-    <i class="arr" data-from="m1" data-to="m2" data-pad="2"></i><i class="arr" data-from="m2" data-to="m3" data-pad="2"></i>
-    <i class="arr" data-from="a1" data-to="a2" data-pad="2" data-c="red"></i><i class="arr" data-from="a2" data-to="a3" data-pad="2" data-c="red"></i>
-    <i class="arr" data-from="a3" data-to="a1" data-fs="b" data-ts="b" data-c="red" data-curve="-.14" data-dash></i>
-    <div class="small" style="margin-top: 20pt;">Prototype on an API first, invest in data + models <b>only if it works</b>.<br>&rarr; one engineer owns the whole loop: <span class="hl" data-h="o">full-stack</span>.</div>
-  </div>
+<div class="row mt12" style="gap: 22pt; align-items: center; justify-content: center;">
+  <span id="t1" class="chip" data-box="orange" data-fill="hl-o">pre-training</span>
+  <span id="t2" class="chip" data-box="orange">post-training</span>
+  <span id="t3" class="chip" data-box="green" data-fill="hl-g">finetuning</span>
+  <span id="t4" class="chip" data-box="blue">prompting</span>
 </div>
-
-<!-- F: must remember -->
-<div class="sticky green mt12" style="transform: rotate(-0.4deg);">
-  <div class="note c-green" style="font-size: 16pt; font-weight: 700;">Must remember for Ch 1</div>
-  <div class="grid small mt2" style="grid-template-columns: 1fr 1fr; gap: 2pt 16pt;">
-    <div>1. AI eng = <b>adapt</b> someone else's model; ML eng = train your own.</div>
-    <div>2. Open-ended outputs make <span class="hl" data-h="p">evaluation the hard part</span>.</div>
-    <div>3. Self-supervision removed the labeling bottleneck &rarr; huge models.</div>
-    <div>4. Autoregressive = next token from the past only (GPT, Claude, Llama).</div>
-    <div>5. Adapt in order: <b>prompt &rarr; RAG &rarr; finetune</b>.</div>
-    <div>6. Latency = <b>TTFT + TPOT</b> &times; tokens; plan for the last mile.</div>
-    <div>7. Stack: application / model / infrastructure.</div>
-    <div>8. Order flips: <b>product &rarr; data &rarr; model</b>.</div>
-  </div>
+<div class="row tiny c-grey" style="gap: 0; justify-content: center; margin-top: 3pt;">
+  <span style="width: 150pt; text-align: center;">by model developers (OpenAI, Meta ...)</span><span style="width: 160pt; text-align: center;">by you, the app developer</span>
 </div>
+<i class="arr" data-from="t1" data-to="t2" data-pad="3" data-c="orange"></i><i class="arr" data-from="t2" data-to="t3" data-pad="3"></i><i class="arr" data-from="t3" data-to="t4" data-pad="3" data-dash></i>
 
 </div></body></html>

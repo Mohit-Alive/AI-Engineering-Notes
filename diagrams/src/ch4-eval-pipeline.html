@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 660pt 326pt; margin: 0 }
+.flow { display: grid; grid-template-columns: 1fr 14pt 1.08fr 14pt 1.2fr 14pt 0.82fr; align-items: stretch; margin-top: 22pt; position: relative; }
+.stage { border-radius: 6pt; overflow: hidden; border: 0.8pt solid; display: flex; flex-direction: column; }
+.stage .top { padding: 5pt 7pt; color: #fff; }
+.stage .top .n { font-size: 6.8pt; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.stage .top .t { font-weight: 600; font-size: 9pt; }
+.stage ul { list-style: none; padding: 5pt 7pt 2pt; font-family: "Roboto Serif"; font-size: 7.2pt; line-height: 1.28; }
+.stage li { position: relative; padding-left: 8pt; margin-bottom: 3pt; }
+.stage li::before { content: ""; position: absolute; left: 0; top: 4pt; width: 3pt; height: 3pt; border-radius: 50%; background: currentColor; opacity: .55; }
+.stage li b { font-family: "Lexend"; font-weight: 600; }
+.stage .data { margin: auto 7pt 7pt; border-radius: 4pt; padding: 4pt 6pt; font-size: 7pt; line-height: 1.25; }
+.stage .data b { font-weight: 600; display: block; }
+.s1 { border-color: var(--slate-m); background: var(--slate-xl); } .s1 .top { background: var(--slate-d); } .s1 .data { background: var(--slate-l); color: var(--slate-d); }
+.s2 { border-color: var(--teal-m); background: var(--teal-xl); } .s2 .top { background: var(--teal-d); } .s2 .data { background: var(--teal-l); color: var(--teal-d); }
+.s3 { border-color: var(--plum-m); background: var(--plum-xl); } .s3 .top { background: var(--plum-d); } .s3 .data { background: var(--plum-l); color: var(--plum-d); }
+.s4 { border-color: var(--ochre-m); background: var(--ochre-xl); } .s4 .top { background: var(--ochre-d); } .s4 .data { background: var(--ochre-l); color: var(--ochre-d); }
+.arr { display: flex; align-items: center; justify-content: center; }
+.loop { position: absolute; left: 0; top: -20pt; }
+.looplbl { position: absolute; top: -21pt; left: 230pt; font-family: "Roboto Serif"; font-style: italic; font-size: 7.4pt; color: var(--ochre-d); background: var(--paper); padding: 0 4pt; }
+.note { margin-top: 9pt; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+.note div { font-family: "Roboto Serif"; font-size: 7.3pt; line-height: 1.3; color: var(--muted); border-left: 1.6pt solid var(--rule); padding-left: 6pt; }
+.note b { font-family: "Lexend"; color: var(--ink); font-weight: 600; }
+</style></head>
+<body><div class="frame">
+  <div class="title">Designing your own evaluation pipeline</div>
+  <div class="subtitle">Public benchmarks only shortlist models. To tell good outputs from bad ones in your application, you need a pipeline you can trust.</div>
+
+  <div class="flow">
+    <svg class="loop" width="624pt" height="22pt" viewBox="0 0 624 22">
+      <path d="M560 22 V8 Q560 4 556 4 H70 Q66 4 66 8 V18" fill="none" stroke="#c08a3a" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+      <path d="M62.5 15 L66 21 L69.5 15 Z" fill="#c08a3a"/>
+    </svg>
+    <div class="looplbl">needs and users change: go back, refine, re-run</div>
+
+    <div class="stage s1">
+      <div class="top"><div class="n">Step 1</div><div class="t">Evaluate every component</div></div>
+      <ul>
+        <li>Score the <b>end-to-end</b> output and each <b>intermediate</b> output, or you can't tell where it fails</li>
+        <li><b>Turn-based</b>: quality of each output</li>
+        <li><b>Task-based</b>: was the task done, in how many turns? Matters more</li>
+      </ul>
+      <div class="data"><b>Example: employer from a resume</b>PDF &rarr; text: similarity to true text. Text &rarr; employer: accuracy</div>
+    </div>
+    <div class="arr"><svg width="12" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div class="stage s2">
+      <div class="top"><div class="n">Step 2 &middot; most important</div><div class="t">Write an evaluation guideline</div></div>
+      <ul>
+        <li>What the app <b>should and shouldn't</b> do (out-of-scope inputs)</li>
+        <li><b>Criteria</b>: e.g. relevance, factual consistency, safety. Correct is not always good</li>
+        <li><b>Rubric with examples</b> (0/1, 1&ndash;5 ...), checked by humans</li>
+        <li><b>Tie to business metrics</b> and set a usefulness threshold</li>
+      </ul>
+      <div class="data"><b>Example mapping</b>80% factual consistency &rarr; automate 30% of support requests; 98% &rarr; 90%</div>
+    </div>
+    <div class="arr"><svg width="12" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div class="stage s3">
+      <div class="top"><div class="n">Step 3</div><div class="t">Choose methods and data</div></div>
+      <ul>
+        <li><b>Methods per criterion</b>: toxicity classifier, semantic similarity, AI judge, logprobs, humans, user feedback</li>
+        <li>Cheap scorer on 100% + costly judge on 1%</li>
+        <li><b>Annotate</b> real data; <b>slice</b> it (free vs paid, mobile vs web) to catch bias and Simpson's paradox</li>
+        <li><b>Bootstrap</b> to check the set is big enough</li>
+      </ul>
+      <div class="data"><b>Then evaluate the pipeline itself</b>right signals? reproducible (judge temperature 0)? metrics correlated? cost and latency?</div>
+    </div>
+    <div class="arr"><svg width="12" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div class="stage s4">
+      <div class="top"><div class="n">Ongoing</div><div class="t">Iterate</div></div>
+      <ul>
+        <li>Update criteria, rubric and examples as needs change</li>
+        <li>Stay consistent enough to compare runs</li>
+      </ul>
+      <div class="data"><b>Experiment tracking</b>log eval data, rubric, judge prompt and sampling settings</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div><b>Samples for 95% confidence</b> (OpenAI): a 30% difference needs ~10 examples, 10% ~100, 3% ~1,000, 1% ~10,000. Each 3&times; smaller gap needs 10&times; more data.</div>
+    <div><b>Bootstrapping.</b> Resample your 100 examples with replacement, evaluate, repeat. Scores of 90% on one draw and 70% on another mean the set is too small.</div>
+    <div><b>Multiple evaluation sets.</b> One that matches production traffic, plus known failures, common user mistakes (typos) and out-of-scope inputs.</div>
+  </div>
+</div></body></html>

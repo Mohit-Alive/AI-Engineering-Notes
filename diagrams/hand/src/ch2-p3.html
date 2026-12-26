@@ -1,136 +1,127 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
 <style>
-.sec { margin-top: 17pt; }
+.sec { margin-top: 16pt; }
+.receipt { background: #fff; padding: 7pt 10pt; transform: rotate(0.4deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 9pt; line-height: 1.3; }
+.receipt td { vertical-align: baseline; padding: 0.5pt 0; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
 </style></head>
-<body><div class="page" data-tag="Ch 2 / page 3 of 3">
+<body><div class="page" data-tag="Ch 2 / page 3 of 5">
 
-<h1 style="font-size: 22pt;"><span class="ch">Ch 2</span> &nbsp;continued: test-time compute, structure &amp; hallucination</h1>
+<h1 style="font-size: 22pt;"><span class="ch">Ch 2</span> &nbsp;continued: model size, scaling law, bottlenecks</h1>
 
-<!-- A: test-time compute -->
+<!-- A: three numbers -->
 <div class="sec">
-  <h2 class="c-blue ul" data-u="blue">Test-time compute</h2> <span class="small">&nbsp; generate <b>many</b> answers, keep the <b>best</b>: more compute at inference = better answers</span>
-  <div class="row mt4" style="gap: 12pt; align-items: flex-start;">
-    <svg class="ill" width="196pt" height="104pt" viewBox="0 0 196 104">
-      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="40" width="40" height="22" rx="4" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.35)"/>
-        <path d="M42 51 L84 10 M42 51 L84 31 M42 51 L84 51 M42 51 L84 71 M42 51 L84 92" stroke="#6b7080" stroke-width="1"/>
-        <rect x="86" y="2" width="38" height="16" rx="3" stroke="#6b7080" stroke-width="1"/>
-        <rect x="86" y="23" width="38" height="16" rx="3" stroke="#6b7080" stroke-width="1"/>
-        <rect x="86" y="43" width="38" height="16" rx="3" stroke="#2c7a4b" stroke-width="1.8" fill="rgba(120,222,130,.35)"/>
-        <rect x="86" y="63" width="38" height="16" rx="3" stroke="#6b7080" stroke-width="1"/>
-        <rect x="86" y="84" width="38" height="16" rx="3" stroke="#6b7080" stroke-width="1"/>
-        <path d="M126 51 H150 M144 46 L151 51 L144 56" stroke="#2c7a4b" stroke-width="1.4"/>
-      </g>
-      <text x="22" y="55" text-anchor="middle" font-size="9">prompt</text>
-      <text x="105" y="14" text-anchor="middle" font-size="8">0.41</text><text x="105" y="35" text-anchor="middle" font-size="8">0.62</text>
-      <text x="105" y="55" text-anchor="middle" font-size="8" fill="#2c7a4b">0.93</text>
-      <text x="105" y="75" text-anchor="middle" font-size="8">0.55</text><text x="105" y="96" text-anchor="middle" font-size="8">0.20</text>
-      <text x="154" y="48" font-size="10" class="cv" fill="#2c7a4b">pick the</text>
-      <text x="154" y="60" font-size="10" class="cv" fill="#2c7a4b">top score</text>
-      <text x="138" y="96" font-size="8" class="cv" fill="#6b7080">score = verifier / RM</text>
-    </svg>
-    <table class="h" style="width: 190pt;">
-      <tr><td><b class="c-blue">Best-of-N</b></td><td>highest reward / verifier score</td></tr>
-      <tr><td><b class="c-blue">Avg logprob</b></td><td>most confident answer (average, so long answers aren't punished)</td></tr>
-      <tr><td><b class="c-blue">Beam search</b></td><td>keep the top few partial answers each step</td></tr>
-      <tr><td><b class="c-blue">Self-consistency</b></td><td>pick the <b>most common</b> answer</td></tr>
-    </table>
-    <div style="flex: 1;">
-      <div class="sticky small"><b>Self-consistency</b><br>400 runs of a math problem:<br><span class="mono">42</span> &times; 300 &nbsp;<span class="hl" data-h="g">&larr; pick</span><br><span class="mono">41</span> &times; 60, <span class="mono">40</span> &times; 40</div>
+  <h2 class="c-purple ul" data-u="purple">Model size: 3 numbers</h2> <span class="small">&nbsp; newer beats older at the same size: <b>Llama 3-8B &gt; Llama 2-70B</b> on MMLU</span>
+  <div class="row" style="gap: 10pt; align-items: stretch;">
+    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple big">Parameters</b><br>&asymp; learning <b>capacity</b><br><span class="tiny c-grey">Llama 2-7B: 7 billion</span></div>
+    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple big">Training tokens</b><br>&asymp; how much it <b>learned</b><br><span class="tiny c-grey">dataset tokens &times; epochs (1T &times; 2 = 2T)</span></div>
+    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple big">FLOPs</b><br>&asymp; training <b>cost</b><br><span class="tiny c-grey">GPT-3-175B: 3.14 &times; 10<sup>23</sup></span></div>
+    <div class="sticky small" style="width: 138pt;"><b class="c-red">FLOPs &ne; FLOP/s</b><br>FLOPs = total operations a task needs. FLOP/s = machine speed. <span class="tiny">(beware "FLOPS"; OpenAI uses FLOP/s-day)</span></div>
+  </div>
+</div>
+
+<!-- B: memory + data size -->
+<div class="sec row" style="gap: 16pt; align-items: flex-start;">
+  <div style="width: 220pt;">
+    <h3 class="c-blue">Memory to run a model</h3>
+    <div class="cav mt2" style="font-size: 19pt; line-height: 1.1;">7B params &times; 2 bytes = &nbsp;<span class="circ" data-c="blue">14 GB</span></div>
+    <div class="tiny c-grey" style="margin-top: 4pt;">(FP16 / BF16, at least: KV cache etc. on top) &rarr; cut it with <span class="hl" data-h="b">quantization</span></div>
+    <div class="small mt8">Budget chain: performance needs <b>model size + data</b> &rarr; both need <b>compute</b> &rarr; compute costs <b>money</b>.</div>
+  </div>
+  <div style="flex: 1;">
+    <h3 class="c-blue">Data size: count tokens, not samples</h3> <span class="tiny c-grey">(a "sample" can be a sentence or a book)</span>
+    <div class="row mt2" style="gap: 10pt; align-items: flex-start;">
+      <svg class="ill" width="118pt" height="52pt" viewBox="0 0 118 52">
+        <g class="hand" stroke-linecap="round">
+          <path d="M40 2 V50" stroke="#1d2742" stroke-width="1" fill="none"/>
+          <rect x="42" y="4" width="7" height="11" fill="rgba(110,190,255,.55)" stroke="#2350a8" stroke-width="1"/>
+          <rect x="42" y="19" width="10" height="11" fill="rgba(110,190,255,.55)" stroke="#2350a8" stroke-width="1"/>
+          <rect x="42" y="34" width="72" height="11" fill="rgba(110,190,255,.55)" stroke="#2350a8" stroke-width="1"/>
+        </g>
+        <g font-size="8.5"><text x="36" y="13" text-anchor="end">Llama 1</text><text x="36" y="28" text-anchor="end">Llama 2</text><text x="36" y="43" text-anchor="end">Llama 3</text>
+        <text x="53" y="13">1.4T</text><text x="56" y="28">2T</text><text x="78" y="43" text-anchor="middle" fill="#2350a8">15T</text></g>
+      </svg>
+      <ul class="d tiny" style="flex: 1;">
+        <li>too little data &rarr; a big model loses ("I like pineapples")</li>
+        <li>GPT-3: 175B on 300B tokens; <b>Chinchilla</b>: 70B on <b>1.4T</b></li>
+        <li>big models: usually <b>1 epoch</b></li>
+        <li>goals: <b>quantity, quality, diversity</b></li>
+      </ul>
     </div>
   </div>
-  <div class="row mt4" style="gap: 12pt; align-items: center;">
-    <svg class="ill" width="150pt" height="60pt" viewBox="0 0 150 60">
+</div>
+
+<!-- C: receipt + utilization + inverse -->
+<div class="sec row" style="gap: 16pt; align-items: flex-start;">
+  <div class="receipt" style="width: 262pt;">
+    <div class="cav c-red center" style="font-size: 15pt; font-weight: 700;">Bill: training GPT-3</div>
+    <hr>
+    <table style="width:100%; border-collapse: collapse;">
+      <tr><td>compute needed</td><td style="text-align:right">3.14 &times; 10<sup>23</sup> FLOPs</td></tr>
+      <tr><td>256 &times; H100 @ 60 TFLOP/s</td><td style="text-align:right">5.2 &times; 10<sup>18</sup> / day each</td></tr>
+      <tr><td>time at 100% util</td><td style="text-align:right"><b>&asymp; 236 days</b> (7.8 months)</td></tr>
+      <tr><td colspan="2"><hr></td></tr>
+      <tr><td colspan="2">$2/h &times; 256 GPUs &times; 24 h &times; 236 days &divide; 0.7</td></tr>
+      <tr style="font-size: 12pt;"><td>TOTAL at 70% util</td><td style="text-align:right"><b class="c-red">&asymp; $4.1 million</b></td></tr>
+    </table>
+  </div>
+  <div style="flex: 1;">
+    <div class="small"><b>Utilization</b> = share of peak compute you really use: <b>50%</b> okay, <b>&gt; 70%</b> great.</div>
+    <div class="sticky pink small mt8"><b class="c-red">Inverse scaling</b>: bigger is not <i>always</i> better. More alignment training gave stronger political views + "don't shut me down" (Anthropic). Inverse Scaling Prize: big models sometimes worse at memorization / strong-prior tasks, but no real-world failure &rarr; no top prize.</div>
+  </div>
+</div>
+
+<!-- D: scaling law -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 200pt;">
+    <h2 class="c-green ul" data-u="green">Scaling law (Chinchilla)</h2>
+    <svg class="ill" width="200pt" height="112pt" viewBox="0 0 200 112">
       <g class="hand" fill="none" stroke-linecap="round">
-        <path d="M14 2 V50 H146" stroke="#1d2742" stroke-width="1.1"/>
-        <path d="M16 46 Q50 10 92 10 Q118 10 140 30" stroke="#2350a8" stroke-width="1.6"/>
-        <path d="M92 4 V50" stroke="#c2352b" stroke-width="1" stroke-dasharray="2 2"/>
+        <path d="M22 4 V96 H198" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M30 20 Q58 88 92 28" stroke="#b9a3dd" stroke-width="1.4"/>
+        <path d="M46 26 Q88 112 132 30" stroke="#8f96a6" stroke-width="1.4"/>
+        <path d="M68 30 Q130 132 192 34" stroke="#2c7a4b" stroke-width="1.7"/>
+        <path d="M59 54 L89 69 L130 81" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 2"/>
       </g>
-      <text x="92" y="58" font-size="8" text-anchor="middle" fill="#c2352b">~400</text>
-      <text x="140" y="58" font-size="7.5" text-anchor="end"># samples</text>
-      <text x="8" y="28" font-size="7.5" transform="rotate(-90 8 28)" text-anchor="middle">solved</text>
+      <circle cx="59" cy="54" r="3" fill="#c2352b"/><circle cx="89" cy="69" r="3" fill="#c2352b"/><circle cx="130" cy="81" r="3.4" fill="#c2352b"/>
+      <text x="14" y="54" font-size="9" transform="rotate(-90 14 54)" text-anchor="middle">loss</text>
+      <text x="110" y="108" font-size="9" text-anchor="middle">model size &rarr;</text>
+      <text x="92" y="20" font-size="8" fill="#6b7080" text-anchor="middle">small budget</text>
+      <text x="190" y="26" font-size="8" fill="#2c7a4b" text-anchor="end">big budget</text>
+      <text x="26" y="91" font-size="10" class="cv" fill="#c2352b">best size per budget</text>
     </svg>
-    <ul class="d small" style="flex: 1;">
-      <li><b>OpenAI</b>: accuracy rose up to ~400 samples, then fell: more samples &rarr; more <span class="hl" data-h="p">outputs that fool the verifier</span></li>
-      <li>a verifier helped like a <b>~30&times; bigger model</b>; <b>DeepMind</b>: scaling test-time compute can beat scaling parameters</li>
-      <li>raise temperature for variety; cost: <b>more calls = more $ + latency</b></li>
+  </div>
+  <div style="flex: 1;">
+    <div class="box" data-box="green" data-fill="rgba(120,222,130,.15)">
+      <div class="cav c-green" style="font-size: 17pt; font-weight: 700;">training tokens &asymp; 20 &times; parameters</div>
+      <div class="small">3B model &rarr; ~60B tokens. <b>Double the model &rarr; double the tokens.</b> Start from a <b>compute budget</b>, find the compute-optimal model.</div>
+    </div>
+    <ul class="d small mt4">
+      <li>U-shape: too small can't use the compute; too big gets too few tokens</li>
+      <li>assumes data is cheap vs compute, <b>dense</b> models, human data (MoE + synthetic: open questions)</li>
+      <li>in practice: <span class="hl">smaller models, more tokens</span> (Llama): cheaper + faster to serve</li>
+      <li>same quality gets cheaper, but <b>each gain costs more</b>: 3% &rarr; 2% error &asymp; <b>10&times;</b> data / compute</li>
+      <li>LM loss 3.4 &rarr; 2.8 nats needs <b>10&times; data</b>, and users <i>notice</i> that small drop</li>
     </ul>
   </div>
 </div>
 
-<!-- B: structured outputs -->
-<div class="sec">
-  <h2 class="c-purple ul" data-u="purple">Structured outputs</h2> <span class="small">&nbsp; when a <b>program</b> reads the output: <b>text-to-SQL</b>, <b>agents' tool calls</b> (JSON), <b>classification</b></span>
-  <div class="row mt4" style="gap: 8pt; align-items: stretch;">
-    <div id="m1" class="box small" data-box="purple" style="flex: 1;"><b class="c-purple">Prompting</b><br>ask for the format + examples; optional <b>AI judge</b> validates<br><span class="tiny c-grey">easy, not guaranteed</span></div>
-    <div id="m2" class="box small" data-box="purple" style="flex: 1;"><b class="c-purple">Post-processing</b><br><b>scripts</b> fix common slips (missing bracket)<br><span class="tiny c-grey">LinkedIn YAML: 90% &rarr; 99.99%</span></div>
-    <div id="m3" class="box small" data-box="purple" style="flex: 1.25;"><b class="c-purple">Constrained sampling</b><br>mask logits so only <b>valid</b> tokens can be picked
-      <div class="mt2"><span class="chip" data-box="green">{</span><span class="chip" data-box="green">"name"</span><span class="chip strike">Sure!</span><span class="chip strike">Here</span></div></div>
-    <div id="m4" class="box small" data-box="purple" style="flex: 1;"><b class="c-purple">Finetuning</b><br>train on the format, or add a <b>classifier head</b> (feature-based transfer)<br><span class="tiny c-grey">most reliable</span></div>
-  </div>
-  <div class="row" style="margin-top: 3pt;"><div class="cav c-red" style="flex: 1; font-size: 12.5pt; border-top: 1.3pt solid var(--red); padding-top: 1pt;">more reliable &rarr; &nbsp;&nbsp;&nbsp;<span class="c-grey" style="font-size: 11pt;">tools: JSON mode, Outlines, Guidance, Instructor</span></div></div>
+<!-- E: hyperparameters -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <table class="h" style="width: 300pt;">
+    <tr><th class="c-blue">parameters</th><th class="c-orange">hyperparameters</th></tr>
+    <tr><td><b>learned</b> (weights)</td><td><b>set</b> by you. Model: layers, model dim, vocab. Learning: batch size, epochs, learning rate</td></tr>
+  </table>
+  <div class="small" style="flex: 1;"><b>Scaling extrapolation</b>: one shot at a giant model &rarr; study small ones, extrapolate (40M &rarr; 6.7B worked). Hard: 10 hyperparams = 1,024 combos + <b>emergent abilities</b>.</div>
 </div>
 
-<!-- C: inconsistency + hallucination -->
+<!-- F: bottlenecks -->
 <div class="sec">
-  <h2 class="c-red ul" data-u="red">Outputs are sampled &rarr; 2 problems</h2>
-  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
-    <div style="width: 178pt;">
-      <h3 class="c-orange">1. Inconsistency</h3>
-      <svg class="ill mt2" width="178pt" height="50pt" viewBox="0 0 178 50">
-        <g class="hand" fill="none" stroke-linecap="round">
-          <rect x="2" y="15" width="52" height="20" rx="4" stroke="#1d2742" stroke-width="1.2"/>
-          <path d="M54 25 L84 10 M54 25 L84 40" stroke="#1d2742" stroke-width="1.1"/>
-          <rect x="86" y="1" width="88" height="17" rx="4" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.25)"/>
-          <rect x="86" y="32" width="88" height="17" rx="4" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.25)"/>
-        </g>
-        <text x="28" y="29" text-anchor="middle" font-size="8.5">"rate this"</text>
-        <text x="130" y="13" text-anchor="middle" font-size="8.5">"8 / 10"</text>
-        <text x="130" y="44" text-anchor="middle" font-size="8.5">"5 / 10"</text>
-      </svg>
-      <div class="tiny mt2">same input &rarr; different outputs; tiny change (one capital letter) &rarr; very different output</div>
-      <div class="small mt4"><b>Fix</b>: cache answers, fix temperature / top-p / <b>seed</b>, detailed prompts, give <b>memory / context</b> (RAG). Never 100%.</div>
-    </div>
-    <div style="flex: 1;">
-      <h3 class="c-red">2. Hallucination</h3> <span class="small">confident output not grounded in fact</span>
-      <div class="row mt2" style="gap: 8pt; align-items: center;">
-        <svg class="ill" width="118pt" height="58pt" viewBox="0 0 118 58">
-          <g class="hand" fill="none" stroke-linecap="round">
-            <path d="M2 53 Q60 56 116 44" stroke="#6b7080" stroke-width="1.1"/>
-            <circle cx="10" cy="47" r="4" stroke="#c2352b" stroke-width="1.2"/>
-            <circle cx="42" cy="44" r="7" stroke="#c2352b" stroke-width="1.2"/>
-            <circle cx="88" cy="28" r="14" stroke="#c2352b" stroke-width="1.5" fill="rgba(255,140,185,.25)"/>
-            <path d="M18 40 Q26 34 32 38 M52 34 Q62 26 72 28" stroke="#c2352b" stroke-width="1" stroke-dasharray="2 2"/>
-          </g>
-          <text x="88" y="31" text-anchor="middle" font-size="7.5" fill="#c2352b">"milk"</text>
-          <text x="2" y="10" font-size="9" class="cv" fill="#6b7080">snowball: one wrong</text>
-          <text x="2" y="21" font-size="9" class="cv" fill="#6b7080">token, then built on</text>
-        </svg>
-        <div class="tiny" style="flex: 1;">e.g. the model mistakes a <b>shampoo</b> bottle for <b>milk</b>, then keeps describing milk.</div>
-      </div>
-      <table class="h mt2">
-        <tr><th class="c-red">why?</th><th>idea</th><th>fix</th></tr>
-        <tr><td><b>Self-delusion</b><br><span class="tiny c-grey">DeepMind</span></td><td>can't tell <b>given</b> data from its <b>own</b> output</td><td>RL: prompt = observation, tokens = actions; factual + counterfactual data</td></tr>
-        <tr><td><b>Knowledge mismatch</b><br><span class="tiny c-grey">Schulman, OpenAI</span></td><td>in <b>SFT</b> it copies labelers who know more &rarr; learns to make things up</td><td>verify / cite sources; reward that punishes making things up</td></tr>
-      </table>
-    </div>
-  </div>
-  <div class="small mt6">RLHF made hallucination <b>worse</b> than SFT (InstructGPT), but people still preferred it. Prompt tip: <i>"if unsure, say I don't know"</i>, keep answers short. Real defense: <span class="hl">evaluation</span> &rarr; <b>Ch 3</b>.</div>
-</div>
-
-<!-- D: must remember -->
-<div class="sticky green" style="margin-top: 18pt;" >
-  <div class="note c-green" style="font-size: 16pt; font-weight: 700;">Must remember for Ch 2</div>
-  <div class="grid small mt2" style="grid-template-columns: 1fr 1fr; gap: 2pt 16pt;">
-    <div>1. Data decides weak spots: low-resource languages cost more tokens.</div>
-    <div>2. Attention = softmax(QK<sup>T</sup>/&radic;d)V; prefill parallel, decode serial.</div>
-    <div>3. MoE: few experts per token, saves compute not memory.</div>
-    <div>4. Memory &asymp; params &times; bytes (7B &times; 2 = 14 GB).</div>
-    <div>5. Chinchilla: <b>~20 tokens per parameter</b>.</div>
-    <div>6. Pre-train &rarr; SFT &rarr; RLHF (reward model + PPO) or DPO.</div>
-    <div>7. Temperature, top-k, top-p control creativity.</div>
-    <div>8. Hallucination: self-delusion + knowledge mismatch.</div>
+  <h2 class="c-red ul" data-u="red">Scaling bottlenecks</h2> <span class="small">&nbsp; GPT-1 117M &rarr; GPT-2 1.5B &rarr; GPT-3 175B: 1,000&times; in 3 years. How much further?</span>
+  <div class="row mt2" style="gap: 10pt; align-items: stretch;">
+    <div class="box small" data-box="red" data-dash style="flex: 1.35;"><b class="c-red">1. Data</b>: datasets grow faster than people write. What you post will likely be trained on (and can be planted: prompt injection). Web filling with AI text &rarr; risk of models <b>forgetting original patterns</b> (model collapse). Next: <b>proprietary data</b> (books, contracts, medical records) is the edge: OpenAI signs publisher deals, Reddit + Stack Overflow block scrapers, ~45% of C4 now restricted.</div>
+    <div class="box small" data-box="red" data-dash style="flex: 1;"><b class="c-red">2. Electricity</b>: data centers &asymp; 1&ndash;2% of world power, maybe 4&ndash;20% by 2030. Without new energy they can grow at most <b>~50&times;</b> (&lt; 2 orders of magnitude) &rarr; power shortage, pricier electricity.</div>
   </div>
 </div>
 

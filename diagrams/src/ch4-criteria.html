@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 660pt 274pt; margin: 0 }
+.ex { margin-top: 9pt; display: flex; align-items: center; gap: 8pt; font-size: 8pt; }
+.ex .doc { border: 0.8pt solid var(--line); border-radius: 3pt; padding: 3pt 8pt; background: #fff; font-weight: 600; }
+.ex .q { font-family: "Roboto Serif"; font-style: italic; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9pt; margin-top: 9pt; }
+.c { border-radius: 6pt; overflow: hidden; border: 0.8pt solid; display: flex; flex-direction: column; }
+.c .top { padding: 5pt 7pt; color: #fff; }
+.c .top .n { font-size: 6.8pt; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.c .top .t { font-weight: 600; font-size: 9pt; }
+.c .body { padding: 6pt 7pt 4pt; font-family: "Roboto Serif"; font-size: 7.4pt; line-height: 1.3; }
+.c .body b { font-family: "Lexend"; font-weight: 600; }
+.c .how { margin: 2pt 7pt 6pt; border-radius: 4pt; padding: 4pt 6pt; font-size: 7.1pt; line-height: 1.28; flex: 1; }
+.c .how .lab { display: block; font-weight: 600; } .c .how b { font-weight: 600; }
+.c .leg { margin: 0 7pt 7pt; font-size: 7.1pt; line-height: 1.25; border-top: 0.6pt dashed; padding-top: 4pt; }
+.c .leg i { font-family: "Roboto Serif"; }
+.k1 { border-color: var(--teal-m); background: var(--teal-xl); } .k1 .top { background: var(--teal-d); } .k1 .how { background: var(--teal-l); color: var(--teal-d); } .k1 .leg { color: var(--teal-d); border-color: var(--teal-m); }
+.k2 { border-color: var(--plum-m); background: var(--plum-xl); } .k2 .top { background: var(--plum-d); } .k2 .how { background: var(--plum-l); color: var(--plum-d); } .k2 .leg { color: var(--plum-d); border-color: var(--plum-m); }
+.k3 { border-color: var(--ochre-m); background: var(--ochre-xl); } .k3 .top { background: var(--ochre-d); } .k3 .how { background: var(--ochre-l); color: var(--ochre-d); } .k3 .leg { color: var(--ochre-d); border-color: var(--ochre-m); }
+.k4 { border-color: var(--rose-m); background: var(--rose-xl); } .k4 .top { background: var(--rose-d); } .k4 .how { background: var(--rose-l); color: var(--rose-d); } .k4 .leg { color: var(--rose-d); border-color: var(--rose-m); }
+.foot { margin-top: 9pt; font-family: "Roboto Serif"; font-size: 7.4pt; color: var(--muted); border-left: 1.6pt solid var(--rule); padding-left: 6pt; }
+.foot b { font-family: "Lexend"; color: var(--ink); font-weight: 600; }
+</style></head>
+<body><div class="frame">
+  <div class="title">Four buckets of evaluation criteria</div>
+  <div class="subtitle">Start every AI application with a list of criteria specific to it (evaluation-driven development).</div>
+
+  <div class="ex"><span class="doc">Example task: summarize a legal contract</span><span class="q">each bucket asks a different question about the same summary</span></div>
+
+  <div class="cols">
+    <div class="c k1">
+      <div class="top"><div class="n">Bucket 1</div><div class="t">Domain-specific capability</div></div>
+      <div class="body">Does the model <b>know the domain</b>? Limited by its size, architecture and training data.</div>
+      <div class="how"><span class="lab">Measured with</span>Exact evaluation: functional correctness (code), efficiency, multiple-choice benchmarks (MMLU)</div>
+      <div class="leg"><i>Does it understand legal contracts?</i></div>
+    </div>
+    <div class="c k2">
+      <div class="top"><div class="n">Bucket 2</div><div class="t">Generation capability</div></div>
+      <div class="body">Is the open-ended output <b>good text</b>, true to the facts and safe?</div>
+      <div class="how"><span class="lab">Measured with</span>Fluency, coherence, faithfulness, relevance; <b>factual consistency</b>; <b>safety</b> (AI judges, classifiers)</div>
+      <div class="leg"><i>Is the summary coherent and faithful?</i></div>
+    </div>
+    <div class="c k3">
+      <div class="top"><div class="n">Bucket 3</div><div class="t">Instruction-following</div></div>
+      <div class="body">Does it do <b>what you asked</b>, in the form you asked?</div>
+      <div class="how"><span class="lab">Measured with</span>IFEval (auto-checked formats), INFOBench (yes/no criteria), roleplay benchmarks, your own instructions</div>
+      <div class="leg"><i>Right format and length limit?</i></div>
+    </div>
+    <div class="c k4">
+      <div class="top"><div class="n">Bucket 4</div><div class="t">Cost and latency</div></div>
+      <div class="body">Is it <b>cheap and fast enough</b> to be useful?</div>
+      <div class="how"><span class="lab">Measured with</span>Cost per token, tokens per minute, time to first token, time per query (P90)</div>
+      <div class="leg"><i>What does a summary cost, and how long is the wait?</i></div>
+    </div>
+  </div>
+
+  <div class="foot"><b>Pareto optimization.</b> You can't maximize everything. Fix what you can't compromise on (e.g. latency), filter out models that fail it, then pick the best of the rest.</div>
+</div></body></html>

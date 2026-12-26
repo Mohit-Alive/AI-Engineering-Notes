@@ -84,7 +84,7 @@ table.dims td:first-child { font-family: "Lexend"; }
         <div class="s hi">Concat heads<small>then × W<sub>O</sub></small></div>
       </div>
       <div class="formula">Attention(Q, K, V) = softmax( Q K<sup>T</sup> / √d ) V
-        <div class="sub">Query: what this token is looking for. Key: what each token offers. Value: the content passed on.</div></div>
+        <div class="sub">Query: the reader looking for information. Key: a page number (one per previous token). Value: that page's content.</div></div>
 
       <div class="grid2">
         <div class="mini m1"><b>Prefill</b>All prompt tokens are processed in parallel; their K and V vectors are computed once and cached (the KV cache).</div>

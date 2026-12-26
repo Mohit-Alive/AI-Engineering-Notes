@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 13pt; }
+.card { background: #fff; padding: 5pt 7pt; box-shadow: 1.2pt 1.6pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 8.4pt; line-height: 1.25; }
+.card .q { color: var(--grey); }
+</style></head>
+<body><div class="page" data-tag="Ch 3 / page 4 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 3</span> &nbsp;continued: AI as a judge</h1>
+
+<!-- A: what + why -->
+<div class="sec row" style="gap: 12pt; align-items: flex-start;">
+  <div style="width: 248pt;">
+    <h2 class="c-orange ul" data-u="orange">4. AI as a judge</h2>
+    <div class="small">Use an AI model to grade AI outputs (= <b>LLM as a judge</b>). Practical since ~2020 (GPT-3); now one of the most common methods in production. LangChain 2023: <b>58%</b> of evals on its platform were AI judges.</div>
+    <svg class="ill mt4" width="248pt" height="78pt" viewBox="0 0 248 78">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="12" width="62" height="44" rx="4" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M64 34 H80 M74 29 L81 34 L74 39" stroke="#1d2742" stroke-width="1.2"/>
+        <rect x="84" y="4" width="92" height="62" rx="5" stroke="#c9701c" stroke-width="1.6" fill="rgba(255,176,90,.2)"/>
+        <rect x="92" y="22" width="36" height="36" rx="3" stroke="#c9701c" stroke-width="1" fill="#fff"/>
+        <rect x="134" y="22" width="34" height="36" rx="3" stroke="#c9701c" stroke-width="1" fill="rgba(255,176,90,.45)"/>
+        <path d="M176 34 H192 M186 29 L193 34 L186 39" stroke="#1d2742" stroke-width="1.2"/>
+        <rect x="196" y="16" width="48" height="36" rx="4" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.3)"/>
+      </g>
+      <text x="33" y="28" text-anchor="middle" font-size="8">question</text>
+      <text x="33" y="39" text-anchor="middle" font-size="8">+ answer</text>
+      <text x="33" y="50" text-anchor="middle" font-size="7" style="fill:#6b7080">(+ reference)</text>
+      <text x="130" y="16" text-anchor="middle" font-size="8.5" style="fill:#c9701c">AI judge</text>
+      <text x="110" y="38" text-anchor="middle" font-size="8">prompt</text>
+      <text x="151" y="38" text-anchor="middle" font-size="8">model</text>
+      <text x="151" y="49" text-anchor="middle" font-size="6.5" style="fill:#6b7080">+ temp</text>
+      <text x="220" y="32" text-anchor="middle" font-size="11" style="fill:#2c7a4b">2 / 5</text>
+      <text x="220" y="45" text-anchor="middle" font-size="7.5" style="fill:#2c7a4b">+ reason</text>
+      <text x="124" y="76" text-anchor="middle" font-size="9.5" class="cv" style="fill:#c2352b">change model, prompt or sampling = a different judge</text>
+    </svg>
+  </div>
+  <div style="flex: 1;">
+    <h3 class="c-orange">Why use it?</h3>
+    <ul class="d s small mt2">
+      <li><b>fast, easy, cheap</b> vs human evaluators</li>
+      <li><b>no reference data needed</b> &rarr; works in production</li>
+      <li><b>any criterion</b>: correctness, toxicity, hallucination, "does this sound like <b>Gandalf</b>?"</li>
+      <li><b>agrees with humans</b>: GPT-4 vs humans on MT-Bench <span class="hl">85%</span>, humans vs humans only <b>81%</b>. AlpacaEval judges: <b>0.98</b> correlation with Chatbot Arena</li>
+      <li><b>explains</b> its score &rarr; easy to audit</li>
+    </ul>
+    <div class="tiny c-grey mt4">Even if not as good as humans, often good enough to get a project off the ground.</div>
+  </div>
+</div>
+
+<!-- B: three ways -->
+<div class="sec">
+  <h3 class="c-orange">3 ways to ask</h3>
+  <div class="row mt4" style="gap: 10pt; align-items: stretch;">
+    <div class="card" style="flex: 1; transform: rotate(-0.6deg);"><b class="c-orange">1. Grade one response</b><br><span class="q">Given the question and answer, score the answer from 1 (very bad) to 5 (very good).</span><br>&rarr; <b>1 to 5</b></div>
+    <div class="card" style="flex: 1; transform: rotate(0.5deg);"><b class="c-orange">2. Compare with a reference</b><br><span class="q">Is the generated answer the same as the reference answer?</span><br>&rarr; <b>True / False</b> <span class="tiny">(replaces hand-made similarity)</span></div>
+    <div class="card" style="flex: 1; transform: rotate(-0.4deg);"><b class="c-orange">3. Pick the better of two</b><br><span class="q">Which answer is better / will users prefer?</span><br>&rarr; <b>A or B</b> <span class="tiny">(preference data, test-time compute, ranking)</span></div>
+  </div>
+</div>
+
+<!-- C: prompt + tips -->
+<div class="sec row" style="gap: 12pt; align-items: flex-start;">
+  <div style="width: 236pt;">
+    <h3 class="c-orange">A good judge prompt says</h3>
+    <div class="row mt4" style="gap: 5pt; align-items: stretch;">
+      <div class="box tiny center" data-box="orange" style="flex: 1;"><b style="font-size: 9pt;">1. Task</b><br>score relevance of answer to question</div>
+      <div class="box tiny center" data-box="orange" style="flex: 1;"><b style="font-size: 9pt;">2. Criteria</b><br>enough info, per the ground truth? (more detail = better)</div>
+      <div class="box tiny center" data-box="orange" style="flex: 1;"><b style="font-size: 9pt;">3. Scoring</b><br>classes, or <span style="white-space:nowrap">1&ndash;5</span>, or <span style="white-space:nowrap">0&ndash;1</span></div>
+    </div>
+    <div class="small mt6">+ <b>examples</b> of each score and <b>why</b> (e.g. Azure's relevance prompt: answer contradicts ground truth &rarr; 1 to 2).</div>
+  </div>
+  <div class="sticky small" style="flex: 1;">
+    <b class="c-orange" style="font-size: 10.5pt;">Scoring tips</b>
+    <ul class="d mt2">
+      <li>LMs are better with <b>text than numbers</b> &rarr; <span class="hl" data-h="g">classification</span> works best</li>
+      <li><b>discrete</b> &gt; continuous; <b>the wider the range, the worse</b> &rarr; typical 1&ndash;5</li>
+      <li>criteria aren't standard: Azure's "relevance" &ne; MLflow's</li>
+    </ul>
+  </div>
+</div>
+
+<!-- D: limitations -->
+<div class="sec">
+  <h2 class="c-red ul" data-u="red">Limitations</h2>
+  <table class="h">
+    <tr><td style="width: 92pt;"><b class="c-red">Inconsistency</b></td><td>probabilistic: same input, different score (reworded prompt, or just a re-run). Examples in prompt: GPT-4 consistency <b>65% &rarr; 77.5%</b>, but cost <b>&times;4</b>, and consistent &ne; accurate</td></tr>
+    <tr><td><b class="c-red">Criteria ambiguity</b></td><td>"faithfulness": MLflow <span class="chip" data-box="red">1&ndash;5</span> Ragas <span class="chip" data-box="red">0 / 1</span> LlamaIndex <span class="chip" data-box="red">YES / NO</span> &rarr; not comparable. Coherence 90% &rarr; 92%: better app, or someone <b>edited the judge</b>? <span class="hl" data-h="p">Don't trust a judge whose model + prompt you can't see.</span></td></tr>
+    <tr><td><b class="c-red">Cost + latency</b></td><td>GPT-4 generates + judges = <b>2&times;</b> calls; 3 criteria = <b>4&times;</b>. Judging before replying adds latency. Fix: weaker judges, <b>spot-check</b> a sample. Still far cheaper than humans</td></tr>
+    <tr><td><b class="c-red">Privacy + IP</b></td><td>a proprietary judge sees your data; unknown training data &rarr; commercially safe?</td></tr>
+  </table>
+</div>
+
+<!-- E: biases -->
+<div class="sec">
+  <h3 class="c-red">Biases</h3>
+  <div class="row mt2" style="gap: 10pt; align-items: stretch;">
+    <div class="box small" data-box="red" style="flex: 1;">
+      <svg class="ill" width="100pt" height="30pt" viewBox="0 0 100 30">
+        <g class="hand" fill="none" stroke-linecap="round"><circle cx="16" cy="15" r="11" stroke="#c2352b" stroke-width="1.2"/><circle cx="84" cy="15" r="11" stroke="#6b7080" stroke-width="1"/><path d="M30 15 H70" stroke="#6b7080" stroke-width="0.8" stroke-dasharray="3 2"/></g>
+        <text x="16" y="18" text-anchor="middle" font-size="8" style="fill:#c2352b">me</text><text x="84" y="18" text-anchor="middle" font-size="8">other</text><text x="50" y="11" text-anchor="middle" font-size="8" style="fill:#c2352b">&gt;</text>
+      </svg>
+      <b class="c-red">Self-bias</b>: favors its own answers. Win rate boost: GPT-4 <b>+10%</b>, Claude-v1 <b>+25%</b></div>
+    <div class="box small" data-box="red" style="flex: 1;">
+      <svg class="ill" width="100pt" height="30pt" viewBox="0 0 100 30">
+        <g class="hand" fill="none" stroke-linecap="round"><rect x="4" y="4" width="40" height="22" rx="3" stroke="#c2352b" stroke-width="1.4" fill="rgba(255,140,185,.3)"/><rect x="56" y="4" width="40" height="22" rx="3" stroke="#6b7080" stroke-width="1"/></g>
+        <text x="24" y="19" text-anchor="middle" font-size="8">1st &#10003;</text><text x="76" y="19" text-anchor="middle" font-size="8">2nd</text>
+      </svg>
+      <b class="c-red">First-position</b>: favors the first option. Humans: the <b>opposite</b> (recency). Fix: re-run with orders swapped</div>
+    <div class="box small" data-box="red" style="flex: 1;">
+      <svg class="ill" width="100pt" height="30pt" viewBox="0 0 100 30">
+        <g class="hand" fill="none" stroke-linecap="round"><path d="M4 6 H60 M4 12 H60 M4 18 H60 M4 24 H40" stroke="#c2352b" stroke-width="1.3"/><path d="M72 10 H96 M72 16 H88" stroke="#2c7a4b" stroke-width="1.3"/></g>
+      </svg>
+      <b class="c-red">Verbosity</b>: likes long answers. GPT-4 and Claude-1 picked <b>~100 words with errors</b> over ~50 correct. GPT-4 &lt; GPT-3.5, may fade</div>
+  </div>
+  <div class="tiny mt4">&rArr; back AI judges up with <b>exact evaluation</b> and/or <b>human evaluation</b>.</div>
+</div>
+
+<!-- F: who judges + specialized -->
+<div class="sec row" style="gap: 12pt; align-items: flex-start;">
+  <div style="width: 250pt;">
+    <h3 class="c-orange">Who can be the judge?</h3>
+    <table class="h mt2">
+      <tr><td><b class="c-green">Stronger</b></td><td>cheap model answers, <b>GPT-4 judges 1%</b>; or fast model answers while a slow strong one checks in the background. But: who judges the strongest?</td></tr>
+      <tr><td><b class="c-blue">Same model</b><br><span class="tiny">self-critique</span></td><td>sanity check, can make it revise: <span class="mono">10+3? &rarr; 30 &rarr; "correct?" &rarr; No, 13</span>. Beware self-bias</td></tr>
+      <tr><td><b class="c-purple">Weaker</b></td><td>judging may be easier than creating (rate a song vs write one). Open question; stronger judges match humans better</td></tr>
+    </table>
+  </div>
+  <div style="flex: 1;">
+    <h3 class="c-orange">Specialized judges</h3> <span class="tiny">small, trained for one judgment</span>
+    <div class="box small mt4" data-box="orange" data-fill="rgba(255,176,90,.12)"><b>Reward model</b>: (prompt, response) &rarr; score. Google <b>Cappy</b>: 360M params, 0 to 1</div>
+    <div class="box small mt4" data-box="orange" data-fill="rgba(255,176,90,.12)"><b>Reference-based</b>: vs reference(s). <b>BLEURT</b> (similarity, &asymp; &minus;2.5 to 1), <b>Prometheus</b> (+ rubric &rarr; 1 to 5)</div>
+    <div class="box small mt4" data-box="orange" data-fill="rgba(255,176,90,.12)"><b>Preference model</b>: (prompt, resp 1, resp 2) &rarr; which is better. <b>PandaLM</b>, <b>JudgeLM</b></div>
+  </div>
+</div>
+
+</div></body></html>

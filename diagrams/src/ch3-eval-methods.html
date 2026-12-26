@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 660pt 362pt; margin: 0 }
+.axis { display: grid; grid-template-columns: 1.2fr 2.05fr 1.2fr 1.2fr; column-gap: 10pt; margin-top: 12pt; font-size: 6.8pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.axis div { border-bottom: 1.4pt solid; padding-bottom: 2pt; }
+.cols { display: grid; grid-template-columns: 1.2fr 2.05fr 1.2fr 1.2fr; column-gap: 10pt; margin-top: 6pt; align-items: stretch; }
+.col { border-radius: 6pt; border: 0.8pt solid; overflow: hidden; display: flex; flex-direction: column; }
+.col .top { padding: 5pt 8pt; color: #fff; }
+.col .top .t { font-weight: 600; font-size: 9.4pt; }
+.col .top .q { font-family: "Roboto Serif"; font-style: italic; font-size: 7.2pt; opacity: .92; margin-top: 1pt; }
+.col .body { padding: 6pt 8pt; font-family: "Roboto Serif"; font-size: 7.3pt; line-height: 1.32; flex: 1; display: flex; flex-direction: column; gap: 5pt; }
+.col .body b { font-family: "Lexend"; font-weight: 600; }
+.sub2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 7pt; flex: 1; }
+.box { border-radius: 4pt; padding: 5pt 6pt; }
+.box .bt { font-family: "Lexend"; font-weight: 600; font-size: 7.8pt; margin-bottom: 2pt; }
+.tag { display: inline-block; border-radius: 3pt; padding: 0.5pt 4pt; font-family: "Lexend"; font-size: 6.8pt; font-weight: 600; margin: 1pt 1pt 0 0; }
+.c1 { border-color: var(--slate-m); background: var(--slate-xl); } .c1 .top { background: var(--slate-d); } .c1 .tag { background: var(--slate-l); color: var(--slate-d); }
+.c2 { border-color: var(--teal-m); background: var(--teal-xl); } .c2 .top { background: var(--teal-d); } .c2 .box { background: var(--teal-l); } .c2 .bt { color: var(--teal-d); } .c2 .tag { background: #fff; color: var(--teal-d); }
+.c3 { border-color: var(--ochre-m); background: var(--ochre-xl); } .c3 .top { background: var(--ochre-d); } .c3 .tag { background: var(--ochre-l); color: var(--ochre-d); }
+.c4 { border-color: var(--plum-m); background: var(--plum-xl); } .c4 .top { background: var(--plum-d); } .c4 .tag { background: var(--plum-l); color: var(--plum-d); }
+.foot { margin-top: 10pt; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; }
+.foot div { font-family: "Roboto Serif"; font-size: 7.3pt; line-height: 1.3; color: var(--muted); border-left: 1.6pt solid var(--rule); padding-left: 6pt; }
+.foot b { font-family: "Lexend"; color: var(--ink); font-weight: 600; }
+.muted2 { color: var(--muted); font-size: 6.9pt; }
+</style></head>
+<body><div class="frame">
+  <div class="title">The evaluation toolbox for open-ended models</div>
+  <div class="subtitle">Exact methods give the same verdict every time. Subjective methods depend on who judges: for an AI judge, the model and the prompt.</div>
+
+  <div class="axis">
+    <div style="border-color: var(--slate-m); color: var(--slate-d)">Proxy</div>
+    <div style="border-color: var(--teal-m); color: var(--teal-d)">Exact evaluation</div>
+    <div style="border-color: var(--ochre-m); color: var(--ochre-d)">Subjective evaluation</div>
+    <div style="border-color: var(--plum-m); color: var(--plum-d)">Ranking models</div>
+  </div>
+
+  <div class="cols">
+    <div class="col c1">
+      <div class="top"><div class="t">Language modeling metrics</div><div class="q">How well does the model predict text?</div></div>
+      <div class="body">
+        <div><span class="tag">cross entropy</span><span class="tag">perplexity</span><span class="tag">BPC</span><span class="tag">BPB</span></div>
+        <div>Lower = better prediction; a rough proxy for downstream skill.</div>
+        <div>Also spots <b>data contamination</b>, helps deduplicate data, flags odd text.</div>
+        <div class="muted2">Needs logprobs; weaker proxy after post-training.</div>
+      </div>
+    </div>
+
+    <div class="col c2">
+      <div class="top"><div class="t">Exact evaluation</div><div class="q">Is there one unambiguous verdict?</div></div>
+      <div class="body">
+        <div class="sub2">
+          <div class="box">
+            <div class="bt">Functional correctness</div>
+            Does it do what it should? Run code against unit tests; check a game bot's score.
+            <div style="margin-top:3pt"><span class="tag">pass@k</span><span class="tag">HumanEval</span><span class="tag">MBPP</span><span class="tag">Spider</span></div>
+          </div>
+          <div class="box">
+            <div class="bt">Similarity to reference data</div>
+            Compare the output with known good answers (input, reference responses).
+            <div style="margin-top:3pt"><b>Exact match</b>: identical? (binary)<br><b>Lexical</b>: do the words overlap? BLEU, ROUGE, edit distance<br><b>Semantic</b>: same meaning? cosine of embeddings, BERTScore</div>
+          </div>
+        </div>
+        <div class="muted2">Functional correctness is the ultimate metric, but few tasks can be checked automatically.</div>
+      </div>
+    </div>
+
+    <div class="col c3">
+      <div class="top"><div class="t">AI as a judge</div><div class="q">Ask a model to grade the output</div></div>
+      <div class="body">
+        <div>Grade one response, compare it with a reference, or pick the better of two.</div>
+        <div><span class="tag">fast</span><span class="tag">cheap vs humans</span><span class="tag">no reference needed</span><span class="tag">explains itself</span></div>
+        <div>GPT-4 agreed with humans <b>85%</b> on MT-Bench; humans agreed with each other 81%.</div>
+        <div>Watch for <b>inconsistency</b>, <b>non-standard criteria</b>, extra <b>cost and latency</b>, and <b>biases</b> (self, position, length).</div>
+      </div>
+    </div>
+
+    <div class="col c4">
+      <div class="top"><div class="t">Comparative evaluation</div><div class="q">Which of two models is better?</div></div>
+      <div class="body">
+        <div>Show two answers side by side, collect votes, turn win rates into a ranking.</div>
+        <div><span class="tag">Elo</span><span class="tag">Bradley&ndash;Terry</span><span class="tag">TrueSkill</span></div>
+        <div>Powers LMSYS Chatbot Arena. Not A/B testing: there a user sees one model's output at a time.</div>
+        <div>Hard to game and never saturates, but tells you <b>which is better, not how good</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><b>Why it is hard.</b> Smarter models are harder to grade, open-ended tasks have no single right answer, models are black boxes, and public benchmarks saturate fast.</div>
+    <div><b>Humans still matter.</b> Human evaluation is slow and costly, so the goal is to automate; keep humans in the loop for sanity checks.</div>
+    <div><b>Combine methods.</b> AI judges should be backed up by exact evaluation, human evaluation, or both.</div>
+  </div>
+</div></body></html>

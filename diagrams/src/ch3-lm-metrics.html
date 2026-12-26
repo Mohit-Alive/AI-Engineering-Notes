@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 660pt 366pt; margin: 0 }
+.top3 { display: grid; grid-template-columns: 1.05fr 1fr 1.35fr; gap: 10pt; margin-top: 12pt; align-items: stretch; }
+.panel { border-radius: 6pt; border: 0.8pt solid; padding: 7pt 9pt; }
+.panel .ph { font-weight: 600; font-size: 9pt; }
+.panel .pq { font-family: "Roboto Serif"; font-style: italic; font-size: 7.2pt; color: var(--muted); margin-top: 1pt; }
+.panel .txt { font-family: "Roboto Serif"; font-size: 7.3pt; line-height: 1.32; margin-top: 5pt; }
+.panel .txt b { font-family: "Lexend"; font-weight: 600; }
+.p1 { border-color: var(--slate-m); background: var(--slate-xl); } .p1 .ph { color: var(--slate-d); }
+.p2 { border-color: var(--teal-m); background: var(--teal-xl); } .p2 .ph { color: var(--teal-d); }
+.p3 { border-color: var(--ochre-m); background: var(--ochre-xl); } .p3 .ph { color: var(--ochre-d); }
+.eq { font-family: "Roboto Serif"; font-size: 10pt; text-align: center; margin: 7pt 0 3pt; }
+.eq .lbl { display: block; font-family: "Lexend"; font-size: 6.6pt; color: var(--muted); margin-top: 1pt; }
+.chain { display: grid; grid-template-columns: 1fr 34pt 1fr 34pt 1fr; align-items: center; margin-top: 7pt; }
+.node { border-radius: 4pt; background: #fff; border: 0.7pt solid var(--ochre-m); padding: 4pt 5pt; text-align: center; }
+.node .v { font-weight: 600; font-size: 11pt; color: var(--ochre-d); }
+.node .u { font-size: 6.6pt; color: var(--muted); }
+.op { text-align: center; font-size: 6.4pt; color: var(--ochre-d); font-weight: 600; line-height: 1.1; }
+table.k { width: 100%; border-collapse: collapse; margin-top: 11pt; font-size: 7.4pt; }
+table.k th { text-align: left; font-weight: 600; border-bottom: 0.8pt solid var(--rule); padding: 2.5pt 5pt; }
+table.k td { padding: 2.5pt 5pt; border-bottom: 0.5pt solid #e2dfd8; font-family: "Roboto Serif"; vertical-align: top; }
+table.k td:first-child { font-family: "Lexend"; font-weight: 600; white-space: nowrap; }
+.dn { color: var(--teal-d); font-family: "Lexend"; font-weight: 600; } .up { color: var(--rose-d); font-family: "Lexend"; font-weight: 600; }
+</style></head>
+<body><div class="frame">
+  <div class="title">Language modeling metrics: four views of the same number</div>
+  <div class="subtitle">Cross entropy, perplexity, BPC and BPB all measure how well a model predicts text; know one and you can compute the others.</div>
+
+  <div class="top3">
+    <div class="panel p1">
+      <div class="ph">Entropy: information per token</div>
+      <div class="pq">Two "languages" for a position in a square</div>
+      <svg width="180pt" height="82pt" viewBox="0 0 180 82" style="margin-top:6pt">
+        <g font-family="Lexend" font-size="7.4" text-anchor="middle">
+          <rect x="6" y="4" width="54" height="27" fill="#e1e7ee" stroke="#6f8399" stroke-width="0.8"/>
+          <rect x="6" y="31" width="54" height="27" fill="#f2f5f8" stroke="#6f8399" stroke-width="0.8"/>
+          <text x="33" y="20" fill="#33465a">upper</text><text x="33" y="47" fill="#33465a">lower</text>
+          <text x="33" y="70" fill="#1d1d22" font-weight="600">(a) 2 tokens</text>
+          <text x="33" y="79" fill="#5d5d66" font-size="6.6">1 bit &middot; perplexity 2</text>
+          <rect x="110" y="4" width="27" height="27" fill="#e1e7ee" stroke="#6f8399" stroke-width="0.8"/>
+          <rect x="137" y="4" width="27" height="27" fill="#f2f5f8" stroke="#6f8399" stroke-width="0.8"/>
+          <rect x="110" y="31" width="27" height="27" fill="#f2f5f8" stroke="#6f8399" stroke-width="0.8"/>
+          <rect x="137" y="31" width="27" height="27" fill="#e1e7ee" stroke="#6f8399" stroke-width="0.8"/>
+          <text x="123.5" y="20" fill="#33465a" font-size="6.4">00</text><text x="150.5" y="20" fill="#33465a" font-size="6.4">01</text>
+          <text x="123.5" y="47" fill="#33465a" font-size="6.4">10</text><text x="150.5" y="47" fill="#33465a" font-size="6.4">11</text>
+          <text x="137" y="70" fill="#1d1d22" font-weight="600">(b) 4 tokens</text>
+          <text x="137" y="79" fill="#5d5d66" font-size="6.6">2 bits &middot; perplexity 4</text>
+          <path d="M68 31 H100" stroke="#3c3c3c" stroke-width="0.9"/><path d="M98 28 L103 31 L98 34 Z" fill="#3c3c3c"/>
+          <text x="85" y="25" fill="#5d5d66" font-size="6.2">more info</text>
+          <text x="85" y="42" fill="#5d5d66" font-size="6.2">harder to</text><text x="85" y="50" fill="#5d5d66" font-size="6.2">predict</text>
+        </g>
+      </svg>
+      <div class="txt">Higher entropy = each token carries more information, needs more bits, and is <b>harder to predict</b>.</div>
+    </div>
+
+    <div class="panel p2">
+      <div class="ph">Cross entropy and perplexity</div>
+      <div class="pq">P = true data distribution, Q = what the model learned</div>
+      <div class="eq">H(P, Q) = H(P) + D<sub>KL</sub>(P &#8214; Q)<span class="lbl">data's own unpredictability + how far the model is from it</span></div>
+      <div class="eq">PPL = 2<sup>H(P, Q)</sup> &nbsp;or&nbsp; e<sup>H(P, Q)</sup><span class="lbl">bits (base 2) &middot; nats (base e, used by PyTorch and TensorFlow)</span></div>
+      <div class="txt">Perfect learning: D<sub>KL</sub> = 0, so cross entropy = the data's entropy. Perplexity 3 &asymp; choosing among <b>3 equally likely tokens</b> each step.</div>
+    </div>
+
+    <div class="panel p3">
+      <div class="ph">From bits per token to bits per byte</div>
+      <div class="pq">Tokenizers differ, so bits per token can't be compared across models</div>
+      <div class="chain">
+        <div class="node"><div class="v">6</div><div class="u">bits per token</div></div>
+        <div class="op">&divide; 2<br>chars per<br>token</div>
+        <div class="node"><div class="v">3</div><div class="u">bits per char (BPC)</div></div>
+        <div class="op">&divide; &#8541;<br>byte per<br>char</div>
+        <div class="node"><div class="v">3.43</div><div class="u">bits per byte (BPB)</div></div>
+      </div>
+      <div class="txt">BPC depends on the character encoding (ASCII 7 bits, UTF-8 8 to 32 bits), so <b>BPB</b> is the standard one. (ASCII: 7 bits = &#8541; byte per char.) BPB 3.43 means each 8-bit byte is stored in 3.43 bits: the model can <b>compress text to less than half</b> its size.</div>
+      <div class="txt" style="border-top: 0.6pt solid var(--ochre-m); padding-top: 4pt;"><b>Perplexity of a text</b> x<sub>1</sub>&hellip;x<sub>n</sub> = (1 / P(x<sub>1</sub>, &hellip;, x<sub>n</sub>))<sup>1/n</sup>, built from the probability of each token given the ones before it. You need the model's <b>logprobs</b>, which many APIs hide.</div>
+    </div>
+  </div>
+
+  <table class="k">
+    <tr><th>What changes perplexity</th><th>Effect</th><th>Why, with the book's example</th></tr>
+    <tr><td>More structured data</td><td><span class="dn">lower</span></td><td>HTML is more predictable than everyday text: after &lt;head&gt; you expect &lt;/head&gt;</td></tr>
+    <tr><td>Bigger vocabulary</td><td><span class="up">higher</span></td><td>More options per step: lower on a children's book than on <i>War and Peace</i>; lower per character than per word</td></tr>
+    <tr><td>Longer context</td><td><span class="dn">lower</span></td><td>More context, less uncertainty. Shannon (1951) used up to 10 previous tokens; today 500 to 10,000+</td></tr>
+    <tr><td>Post-training (SFT, RLHF)</td><td><span class="up">usually higher</span></td><td>The model learns to do tasks, not to predict the next token ("post-training collapses entropy"). Quantization can also shift perplexity unpredictably</td></tr>
+  </table>
+</div></body></html>

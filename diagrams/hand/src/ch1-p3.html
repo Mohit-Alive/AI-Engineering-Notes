@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 8pt; }
+table.h td:first-child { white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 / page 3 of 4">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 1</span> &nbsp;continued: use cases &amp; planning an AI app</h1>
+
+<!-- A: use cases mind map -->
+<div class="sec row" style="gap: 10pt; align-items: center;">
+  <svg class="ill" width="286pt" height="122pt" viewBox="0 0 330 128">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <ellipse cx="165" cy="64" rx="44" ry="20" stroke="#c9701c" stroke-width="1.5" fill="rgba(255,176,90,.25)"/>
+      <path d="M128 54 L78 22 M122 64 L64 64 M128 74 L78 106 M165 44 L165 22 M202 54 L252 22 M208 64 L266 64 M202 74 L252 106 M165 84 L165 106" stroke="#6b7080" stroke-width="1"/>
+    </g>
+    <text x="165" y="68" text-anchor="middle" font-size="13" class="cv" fill="#c9701c" font-weight="700">8 USE CASES</text>
+    <g font-size="10.5">
+      <text x="72" y="18" text-anchor="end">coding</text>
+      <text x="58" y="68" text-anchor="end">writing</text>
+      <text x="72" y="116" text-anchor="end">education</text>
+      <text x="165" y="16" text-anchor="middle">image &amp; video</text>
+      <text x="258" y="18">chatbots</text>
+      <text x="272" y="62">info</text><text x="272" y="73">aggregation</text>
+      <text x="258" y="116">workflow automation</text>
+      <text x="165" y="120" text-anchor="middle">data organization</text>
+    </g>
+  </svg>
+  <table class="h" style="flex: 1;">
+    <tr><td><b>coding</b></td><td>#1 use case. 2&times; faster docs, 25&ndash;50% code gen; little gain on complex tasks</td></tr>
+    <tr><td><b>writing</b></td><td>MIT: time <b>&minus;40%</b>, quality <b>+18%</b></td></tr>
+    <tr><td><b>info agg.</b></td><td>summaries, talk-to-your-docs</td></tr>
+    <tr><td><b>workflow</b></td><td>AI that <b>plans + uses tools</b> = <span class="hl" data-h="o">agent</span></td></tr>
+  </table>
+</div>
+<div class="row mt4" style="gap: 12pt; align-items: flex-start;">
+  <div class="sticky pink small" style="width: 280pt;">Enterprises start with <b>low-risk, internal</b> apps (knowledge management) before external ones (support bots): privacy, compliance, failures. Many apps stay <b>close-ended</b> (classification) since they're <span class="hl" data-h="y">easier to evaluate</span>.</div>
+  <div class="small" style="flex: 1;"><b>Exposed</b> task = AI cuts its time by <b>&ge; 50%</b>. High: translators, writers, tax preparers. None: cooks, athletes.</div>
+</div>
+
+<!-- B: planning road -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Planning an AI app: 4 steps</h2> <span class="small c-grey">&nbsp;cool demo = easy; profitable product = hard</span>
+  <div class="row mt2" style="gap: 13pt; align-items: stretch;">
+    <div id="p1" class="box step small" data-box="purple" data-fill="#f3ecfb" style="width: 124pt;">
+      <b class="c-purple">1. Use-case eval</b><br>Why build it? (riskiest first)
+      <ul class="d tiny mt2"><li>rivals with AI make you <b>obsolete</b></li><li>miss <b>profit / productivity</b></li><li>don't want to be <b>left behind</b></li></ul>
+    </div>
+    <div id="p2" class="box step small" data-box="purple" data-fill="#f3ecfb" style="width: 118pt;">
+      <b class="c-purple">2. Set expectations</b><br><b>business metric</b> (% tickets automated) &rarr; <b>AI metric</b>. Set a <span class="hl" data-h="p">usefulness threshold</span>.
+    </div>
+    <div id="p3" class="box step small" data-box="purple" data-fill="#f3ecfb" style="width: 112pt;">
+      <b class="c-purple">3. Milestones</b><br><b>Evaluate</b> existing models first; plan for <b>the last mile</b>.
+    </div>
+    <div id="p4" class="box step small" data-box="purple" data-fill="#f3ecfb" style="flex: 1;">
+      <b class="c-purple">4. Maintenance</b><br>Models, prices, rules change fast: keep checking <b>cost vs benefit</b>.
+    </div>
+  </div>
+  <i class="arr" data-from="p1" data-to="p2" data-pad="2"></i><i class="arr" data-from="p2" data-to="p3" data-pad="2"></i><i class="arr" data-from="p3" data-to="p4" data-pad="2"></i>
+  <div class="small mt4"><b>Build or buy?</b> Existential threat &rarr; build <b>in-house</b>. Profit / productivity &rarr; buying may be cheaper and better.</div>
+</div>
+
+<!-- C: role of AI and humans -->
+<div class="sec row" style="gap: 12pt; align-items: flex-start;">
+  <div style="width: 290pt;">
+    <h3 class="c-orange">Role of AI in the product</h3>
+    <table class="h">
+      <tr><td><b class="c-orange">critical</b> / complementary</td><td>Face ID vs Smart Compose. More critical &rarr; must be more <b>accurate</b></td></tr>
+      <tr><td><b class="c-orange">reactive</b> / proactive</td><td>chatbot vs traffic alerts. Reactive &rarr; <b>fast</b>; proactive &rarr; <b>higher quality bar</b></td></tr>
+      <tr><td><b class="c-orange">dynamic</b> / static</td><td>updated with user feedback (per-user model, memory) vs on app upgrades</td></tr>
+    </table>
+  </div>
+  <div class="box small" data-box="orange" style="flex: 1;">
+    <h3 class="c-orange">Role of humans</h3>
+    <ul class="d mt2 tiny">
+      <li>AI <b>suggests</b>, humans reply</li>
+      <li>AI answers <b>simple</b> ones, routes the rest</li>
+      <li>AI answers <b>everything</b></li>
+    </ul>
+    <div class="mt4"><b>Human-in-the-loop.</b> Microsoft's</div>
+    <div class="row mt2" style="gap: 14pt;"><span id="c1" class="chip" data-box="orange">Crawl</span><span id="c2" class="chip" data-box="orange">Walk</span><span id="c3" class="chip" data-box="orange" data-fill="hl-o">Run</span></div>
+    <div class="tiny mt2">humans must approve &rarr; AI talks to staff &rarr; AI talks to customers. Move up when e.g. <b>95%</b> of suggestions are used as-is.</div>
+  </div>
+</div>
+<i class="arr" data-from="c1" data-to="c2" data-pad="2" data-c="orange"></i><i class="arr" data-from="c2" data-to="c3" data-pad="2" data-c="orange"></i>
+
+<!-- D: defensibility -->
+<div class="sec row" style="gap: 12pt; align-items: center;">
+  <div style="width: 196pt;">
+    <h2 class="c-red ul" data-u="red">Moats: is it defensible?</h2>
+    <div class="small">Easy for you to build = easy for rivals. Better base models can <b>swallow your layer</b> (a PDF-parsing app once models parse PDFs).</div>
+  </div>
+  <svg class="ill" width="124pt" height="76pt" viewBox="0 0 150 92">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="75" cy="50" rx="70" ry="36" stroke="#2350a8" stroke-width="1.4" fill="rgba(110,190,255,.18)"/>
+      <ellipse cx="75" cy="50" rx="40" ry="18" stroke="#1d2742" stroke-width="1.2" fill="#fdfbf4"/>
+      <path d="M60 46 V36 H66 V40 H72 V36 H78 V40 H84 V36 H90 V46" stroke="#1d2742" stroke-width="1.1"/>
+    </g>
+    <text x="75" y="60" text-anchor="middle" font-size="9">your product</text>
+    <text x="75" y="28" text-anchor="middle" font-size="11" class="cv" fill="#2350a8">moat</text>
+  </svg>
+  <table class="h" style="flex: 1;">
+    <tr><td><b>technology</b></td><td>same for most (same models)</td></tr>
+    <tr><td><b>distribution</b></td><td>big companies win</td></tr>
+    <tr><td><b class="c-red">data</b></td><td>ship first, gather <span class="hl" data-h="p">usage data</span>, keep improving</td></tr>
+  </table>
+</div>
+
+<!-- E: metrics + latency -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 286pt;">
+    <h3 class="c-blue">Usefulness threshold: metrics</h3> <span class="small"><b>quality</b>, <b>latency</b>, <b>cost</b> per request, interpretability, fairness</span>
+    <svg class="ill mt4" width="286pt" height="76pt" viewBox="0 0 286 76">
+      <g class="hand" fill="none" stroke-linecap="round">
+        <path d="M8 28 Q126 -22 244 28" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 3"/>
+        <path d="M6 36 H276 M270 31 L277 36 L270 41" stroke="#1d2742" stroke-width="1.3"/>
+        <path d="M8 28 V44" stroke="#1d2742" stroke-width="1.6"/>
+        <path d="M96 28 V44 M124 28 V44 M152 28 V44 M180 28 V44 M208 28 V44" stroke="#2350a8" stroke-width="1.6"/>
+        <path d="M244 26 V46" stroke="#c2352b" stroke-width="1.8"/>
+        <path d="M8 56 V60 H96 V56" stroke="#c9701c" stroke-width="1.2"/>
+        <path d="M124 56 V60 H152 V56" stroke="#2c7a4b" stroke-width="1.2"/>
+      </g>
+      <text x="126" y="18" font-size="10.5" text-anchor="middle" fill="#c2352b">total latency</text>
+      <text x="8" y="53" font-size="8.5" text-anchor="middle">send</text>
+      <text x="96" y="53" font-size="8.5" text-anchor="middle" fill="#2350a8">1st token</text>
+      <text x="244" y="55" font-size="8.5" text-anchor="middle" fill="#c2352b">done</text>
+      <text x="52" y="72" font-size="10.5" text-anchor="middle" fill="#c9701c">TTFT</text>
+      <text x="138" y="72" font-size="10.5" text-anchor="middle" fill="#2c7a4b">TPOT</text>
+    </svg>
+    <div class="tiny c-grey">TTFT = time to first token &nbsp;&nbsp; TPOT = time per output token</div>
+  </div>
+  <div class="sticky blue small" style="flex: 1;">
+    <b>Business metrics first</b> (support bot): % of messages automated, more messages handled, faster replies, labor saved. Also track <b>customer satisfaction</b>.<br>
+    <span class="tiny">"Fast enough" depends: if humans take a median of 1 hour, anything faster may do.</span>
+  </div>
+</div>
+
+<!-- F: milestones / last mile -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 236pt;">
+    <h2 class="c-green ul" data-u="green">Milestones &amp; the last mile</h2>
+    <ul class="d small">
+      <li><b>Evaluate off-the-shelf models first</b>: goal 60% of tickets, model already does 30% &rarr; less work.</li>
+      <li>Goals can change: cost to reach the threshold &gt; return &rarr; <b>drop it</b>.</li>
+      <li>Demo = a weekend; product = months or years. "<b>0 &rarr; 60 is easy, 60 &rarr; 100 is exceedingly hard</b>" (UltraChat).</li>
+    </ul>
+  </div>
+  <svg class="ill" width="250pt" height="104pt" viewBox="0 0 270 112">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 98 H262 M256 93 L263 98 L256 103" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M24 98 V6 M19 12 L24 5 L29 12" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M24 96 Q44 30 70 30 Q150 26 250 16" stroke="#2c7a4b" stroke-width="1.8"/>
+      <path d="M24 30 H70 V98" stroke="#6b7080" stroke-width="0.9" stroke-dasharray="2 3"/>
+      <path d="M24 17 H246 V98" stroke="#6b7080" stroke-width="0.9" stroke-dasharray="2 3"/>
+      <path d="M74 80 H242" stroke="#c2352b" stroke-width="1.2"/>
+      <path d="M236 75 L243 80 L236 85" stroke="#c2352b" stroke-width="1.2"/>
+    </g>
+    <text x="20" y="33" text-anchor="end" font-size="8.5">80%</text>
+    <text x="20" y="20" text-anchor="end" font-size="8.5">95%</text>
+    <text x="70" y="111" text-anchor="middle" font-size="8.5">1 month</text>
+    <text x="238" y="111" text-anchor="middle" font-size="8.5">+4 months</text>
+    <text x="158" y="74" text-anchor="middle" font-size="11" class="cv" fill="#c2352b">the last mile: kinks + hallucinations</text>
+    <text x="100" y="50" font-size="10" class="cv" fill="#2c7a4b">LinkedIn (2024)</text>
+  </svg>
+</div>
+
+</div></body></html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 8pt; }
+table.sum th { font-size: 11pt; padding: 0 4pt; }
+table.sum td { font-size: 8pt; padding: 1pt 4pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 / page 5 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 3</span> &nbsp;continued: comparative evaluation</h1>
+
+<!-- A: pointwise vs comparative -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">5. Ranking models with comparative evaluation</h2> <span class="small">&nbsp; often you only need <b>which model is best</b></span>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <svg class="ill" width="250pt" height="64pt" viewBox="0 0 250 64">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="20" cy="12" r="6" stroke="#6b7080" stroke-width="1.1"/><path d="M20 18 V34 M12 24 H28 M20 34 L13 46 M20 34 L27 46" stroke="#6b7080" stroke-width="1.1"/>
+          <circle cx="62" cy="12" r="6" stroke="#6b7080" stroke-width="1.1"/><path d="M62 18 V34 M54 22 L70 28 M62 34 L55 46 M62 34 L69 46" stroke="#6b7080" stroke-width="1.1"/>
+          <path d="M92 4 V60" stroke="#c8c8d0" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle cx="140" cy="12" r="6" stroke="#6a3d9a" stroke-width="1.2"/><path d="M140 18 V34 M132 24 H148 M140 34 L133 46 M140 34 L147 46" stroke="#6a3d9a" stroke-width="1.2"/>
+          <circle cx="180" cy="12" r="6" stroke="#6a3d9a" stroke-width="1.2"/><path d="M180 18 V34 M172 22 L188 28 M180 34 L173 46 M180 34 L187 46" stroke="#6a3d9a" stroke-width="1.2"/>
+          <path d="M190 4 L195 10 L205 -2" stroke="#2c7a4b" stroke-width="1.8"/>
+        </g>
+        <text x="20" y="60" text-anchor="middle" font-size="9">7.1</text><text x="62" y="60" text-anchor="middle" font-size="9">8.4</text>
+        <text x="160" y="30" text-anchor="middle" font-size="9" style="fill:#6a3d9a">vs</text>
+        <text x="160" y="60" text-anchor="middle" font-size="8.5" style="fill:#2c7a4b">judges: "right one!"</text>
+        
+      </svg>
+      <div class="row" style="gap: 10pt;">
+        <div class="small" style="width: 92pt;"><b>Pointwise</b>: score each alone, sort. Hard part: the benchmark</div>
+        <div class="small" style="flex: 1;"><b class="c-purple">Comparative</b>: side by side, pick a winner (human or AI). Hard: collecting signals <b>and</b> ranking</div>
+      </div>
+    </div>
+    <ul class="d small" style="width: 222pt;">
+      <li>subjective quality: <b>easier to compare</b> 2 songs than to score each</li>
+      <li>first used for AI by <b>Anthropic (2021)</b>; powers <b>LMSYS Chatbot Arena</b>; ChatGPT sometimes asks you to pick</li>
+      <li>allow <b>ties</b>, so equally good / bad drafts aren't a coin flip</li>
+      <li><b>&ne; A/B testing</b>: A/B shows each user <b>one</b> model's output; comparative shows <b>several at once</b></li>
+    </ul>
+  </div>
+  <div class="sticky pink small mt4"><b class="c-red">Preference &ne; correctness.</b> "Is there a link between cell phone radiation and brain tumors?" shouldn't be settled by votes: wrong signals &rarr; misaligned model if trained on. Picking between two answers to a math question you can't solve is frustrating. Votes work when users <b>know the subject</b> (AI as intern / assistant).</div>
+</div>
+
+<!-- B: from matches to ranking -->
+<div class="sec">
+  <h3 class="c-purple">From matches to a ranking</h3>
+  <div class="row mt4" style="gap: 14pt; align-items: stretch;">
+    <div id="s1" class="box tiny" data-box="purple" style="flex: 1;"><b style="font-size: 9.5pt;">1. Matches</b><br>(A, B, winner)<br>M1 vs M2 &rarr; M1<br>M3 vs M10 &rarr; M10</div>
+    <div id="s2" class="box tiny" data-box="purple" style="flex: 1.1;"><b style="font-size: 9.5pt;">2. Win rate</b><br>% of A-vs-B matches A wins<br>M1&gt;M2 <b>90%</b>, M2&gt;M3 <b>60%</b>,<br>but M1&gt;M3 only <b>40%</b>!</div>
+    <div id="s3" class="box tiny" data-box="purple" style="flex: 1.1;"><b style="font-size: 9.5pt;">3. Rating algorithm</b><br><b>Elo</b>, <b>Bradley&ndash;Terry</b>, TrueSkill (sports, games)</div>
+    <div id="s4" class="box tiny" data-box="purple" data-fill="rgba(180,150,230,.15)" style="flex: 1;"><b style="font-size: 9.5pt;">4. Ranking</b><br>correct if higher-ranked wins <b>&gt; 50%</b> of the time</div>
+  </div>
+  <i class="arr" data-from="s1" data-to="s2" data-pad="2"></i>
+  <i class="arr" data-from="s2" data-to="s3" data-pad="2"></i>
+  <i class="arr" data-from="s3" data-to="s4" data-pad="2"></i>
+  <div class="row mt6" style="gap: 14pt;">
+    <div class="small" style="flex: 1;">Chatbot Arena switched <span class="strike">Elo</span> &rarr; <b>Bradley&ndash;Terry</b>: Elo was sensitive to the <b>order</b> of evaluators and prompts.</div>
+    <div class="small" style="flex: 1;">Ranking = a <span class="hl" data-h="b">prediction problem</span>: no ground truth; a good ranking predicts future match outcomes.</div>
+  </div>
+</div>
+
+<!-- C: challenges -->
+<div class="sec">
+  <h2 class="c-red ul" data-u="red">Challenges</h2>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <svg class="ill" width="86pt" height="84pt" viewBox="0 0 86 84">
+      <g class="hand" fill="none" stroke-linecap="round">
+        <path d="M43 8 L76 32 L64 72 L22 72 L10 32 Z M43 8 L64 72 M43 8 L22 72 M10 32 L76 32 M10 32 L64 72 M76 32 L22 72" stroke="#c2352b" stroke-width="0.8"/>
+        <circle cx="43" cy="8" r="5" fill="#fdfbf4" stroke="#6a3d9a" stroke-width="1.2"/><circle cx="76" cy="32" r="5" fill="#fdfbf4" stroke="#6a3d9a" stroke-width="1.2"/>
+        <circle cx="64" cy="72" r="5" fill="#fdfbf4" stroke="#6a3d9a" stroke-width="1.2"/><circle cx="22" cy="72" r="5" fill="#fdfbf4" stroke="#6a3d9a" stroke-width="1.2"/>
+        <circle cx="10" cy="32" r="5" fill="#fdfbf4" stroke="#6a3d9a" stroke-width="1.2"/>
+      </g>
+      <text x="43" y="83" text-anchor="middle" font-size="7.5" style="fill:#c2352b">5 models = 10 pairs</text>
+    </svg>
+    <table class="h" style="flex: 1;">
+      <tr><td style="width: 84pt;"><b class="c-red">Scalability</b></td><td>pairs grow <b>quadratically</b>. LMSYS Jan 2024: 57 models, 1,596 pairs, 244K votes &rarr; only <span class="hl" data-h="p">~153 per pair</span>. Fix: a <b>matching algorithm</b> that picks the most informative matches</td></tr>
+      <tr><td><b class="c-red">Transitivity?</b></td><td>rankers assume A&gt;B, B&gt;C &rArr; A&gt;C. Human preference isn't always transitive; pairs judged by different people on different prompts</td></tr>
+      <tr><td><b class="c-red">New / private models</b></td><td>must play existing models (reshuffles ranking); private model &rarr; own comparisons or pay for a private leaderboard</td></tr>
+    </table>
+  </div>
+  <div class="row mt6" style="gap: 12pt; align-items: flex-start;">
+    <div style="flex: 1.15;">
+      <h3 class="c-red">Quality control (crowdsourcing)</h3>
+      <ul class="d small mt2">
+        <li>anyone, any prompt, no fact-checking; some vote <b>maliciously</b> or downvote refusals you'd want</li>
+        <li>trivial prompts: <b>180 of 33K</b> Arena prompts = "hello" / "hi"; one brainteaser asked <b>44&times;</b></li>
+        <li>no RAG-style context &rarr; doesn't reflect <b>your</b> system</li>
+        <li>fixes: LMSYS ranks on <b>hard prompts</b> only; <b>trained evaluators</b> (Scale, costly); votes <b>inside your product</b>; AI evaluators</li>
+      </ul>
+    </div>
+    <div class="sticky blue small" style="flex: 1;"><b class="c-blue">Better &ne; good enough</b><br>A resolves <b>70%</b> of tickets. B beats A <b>51%</b> of the time. How many will B resolve? <b>Unknown.</b> If B costs 2&times;, is it worth it? Comparative can't say: B &gt; A also fits "both bad" or "both good".</div>
+  </div>
+</div>
+
+<!-- D: why still -->
+<div class="sec row" style="gap: 12pt; align-items: center;">
+  <div class="note c-green" style="font-size: 14pt; width: 80pt;">Why it still matters</div>
+  <div style="flex: 1;" class="small">
+    <span class="chip" data-box="green">easier than scoring</span><span class="chip" data-box="green">captures human preference</span><span class="chip" data-box="green">never saturates</span><span class="chip" data-box="green">hard to game</span><span class="chip" data-box="green">+ benchmarks offline, + A/B online</span>
+    <div class="tiny mt2">Llama 2: annotators could still compare answers beyond their own writing skill, so comparing may outlast scoring as models pass humans.</div>
+  </div>
+</div>
+
+
+<!-- F: all methods -->
+<div class="sec">
+  <h3>The whole chapter in one table</h3>
+  <table class="h sum mt2">
+    <tr><th>method</th><th>type</th><th>references?</th><th>best for</th><th>main weakness</th></tr>
+    <tr><td><b class="c-blue">LM metrics</b> (PPL)</td><td>proxy</td><td>no; needs logprobs</td><td>training, contamination</td><td>weak after post-training</td></tr>
+    <tr><td><b class="c-green">Functional correctness</b></td><td>exact</td><td>tests instead</td><td>code, SQL, measurable goals</td><td>few tasks are auto-checkable</td></tr>
+    <tr><td><b class="c-green">Similarity</b></td><td>exact</td><td><b>yes</b></td><td>translation, short answers</td><td>references incomplete or wrong</td></tr>
+    <tr><td><b class="c-orange">AI as a judge</b></td><td>subjective</td><td>optional</td><td>any criterion, production</td><td>inconsistent, biased</td></tr>
+    <tr><td><b class="c-purple">Comparative</b></td><td>subjective</td><td>no</td><td>ranking models by preference</td><td>better &ne; good enough</td></tr>
+  </table>
+</div>
+
+<!-- E: must remember -->
+<div class="sticky green" style="margin-top: 9pt; padding: 5pt 9pt;">
+  <div class="note c-green" style="font-size: 15pt; font-weight: 700;">Must remember for Ch 3</div>
+  <div class="grid small" style="grid-template-columns: 1fr 1fr; gap: 1pt 16pt;">
+    <div>1. Hard to evaluate: smart, open-ended, black box; benchmarks saturate.</div>
+    <div>2. CE = H(P) + KL(P&#8214;Q); PPL = 2<sup>CE</sup>; BPB is the standard unit.</div>
+    <div>3. Low PPL on a benchmark &rarr; contamination; PPL rises after post-training.</div>
+    <div>4. Exact: functional correctness (<b>pass@k</b>), similarity to references.</div>
+    <div>5. Exact match, lexical (BLEU), semantic (cosine of embeddings).</div>
+    <div>6. AI judge = model + prompt; classes &gt; numbers, 1&ndash;5 range.</div>
+    <div>7. Judge biases: self, first-position, verbosity; back up with exact / human.</div>
+    <div>8. Matches &rarr; win rate &rarr; Bradley&ndash;Terry; better &ne; good enough.</div>
+  </div>
+</div>
+
+</div></body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 660pt 300pt; margin: 0 }
+.wrap { display: grid; grid-template-columns: 1.62fr 1fr; gap: 16pt; margin-top: 10pt; }
+.h2 { font-weight: 600; font-size: 9pt; }
+.h2 span { font-family: "Roboto Serif"; font-style: italic; font-weight: 400; color: var(--muted); font-size: 7.6pt; }
+/* SAFE grid */
+.safe { display: grid; grid-template-columns: 76pt 8pt 1fr 1fr 40pt 1fr; column-gap: 5pt; row-gap: 4pt; margin-top: 6pt; align-items: stretch; }
+.safe .hd { font-size: 6.8pt; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--slate-d); align-self: end; line-height: 1.2; }
+.cell { border: 0.7pt solid var(--slate-m); background: #fff; border-radius: 3pt; padding: 2.5pt 4pt; font-family: "Roboto Serif"; font-size: 6.9pt; line-height: 1.22; display: flex; align-items: center; }
+.cell.same { color: var(--muted); font-style: italic; justify-content: center; }
+.cell.fix { background: var(--ochre-xl); border-color: var(--ochre-m); }
+.cell.ok { background: var(--teal-l); border-color: var(--teal-m); color: var(--teal-d); }
+.cell.bad { background: var(--rose-l); border-color: var(--rose-m); color: var(--rose-d); }
+.cell.off { background: #f1f0ec; border-color: var(--rule); color: var(--muted); }
+.mark { border-radius: 3pt; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 9pt; border: 0.7pt solid; }
+.mark.y { background: var(--teal-l); border-color: var(--teal-m); color: var(--teal-d); }
+.mark.n { background: var(--rose-l); border-color: var(--rose-m); color: var(--rose-d); }
+.resp { grid-row: 2 / 6; border: 0.8pt solid var(--slate-d); border-radius: 4pt; background: var(--slate-xl); padding: 4pt 5pt; font-family: "Roboto Serif"; font-size: 6.9pt; line-height: 1.28; }
+.resp b { font-family: "Lexend"; display: block; font-size: 6.8pt; letter-spacing: .04em; text-transform: uppercase; color: var(--slate-d); margin-bottom: 2pt; }
+.brk { grid-row: 2 / 6; display: flex; align-items: center; }
+.tally { margin-top: 7pt; display: flex; gap: 6pt; align-items: center; font-size: 7.4pt; }
+.tally .p { border-radius: 99pt; padding: 1.5pt 7pt; font-weight: 600; font-size: 7.2pt; }
+.steps { margin-top: 7pt; font-family: "Roboto Serif"; font-size: 7.1pt; color: var(--muted); line-height: 1.3; }
+.steps b { font-family: "Lexend"; color: var(--ink); font-weight: 600; }
+/* entailment */
+.nli { border-left: 0.8pt solid var(--rule); padding-left: 14pt; }
+.prem { margin-top: 7pt; border: 0.9pt solid var(--plum-d); background: var(--plum-xl); border-radius: 4pt; padding: 4pt 7pt; font-size: 7.6pt; }
+.prem small { display: block; font-size: 6.6pt; letter-spacing: .06em; text-transform: uppercase; color: var(--plum-d); font-weight: 600; }
+.hyp { display: grid; grid-template-columns: 1fr 70pt; gap: 4pt 6pt; margin-top: 8pt; align-items: stretch; }
+.hyp .s { border: 0.7pt solid var(--rule); border-radius: 3pt; background: #fff; padding: 3pt 6pt; font-family: "Roboto Serif"; font-size: 7.3pt; }
+.hyp .l { border-radius: 3pt; padding: 3pt 5pt; font-size: 7pt; font-weight: 600; line-height: 1.15; }
+.hyp .l span { display: block; font-weight: 400; font-size: 6.5pt; }
+.l.e { background: var(--teal-l); color: var(--teal-d); }
+.l.c { background: var(--rose-l); color: var(--rose-d); }
+.l.u { background: var(--slate-l); color: var(--slate-d); }
+.note2 { margin-top: 9pt; font-family: "Roboto Serif"; font-size: 7.1pt; color: var(--muted); line-height: 1.3; border-left: 1.6pt solid var(--rule); padding-left: 6pt; }
+.note2 b { font-family: "Lexend"; color: var(--ink); font-weight: 600; }
+</style></head>
+<body><div class="frame">
+  <div class="title">Two ways to check factual consistency automatically</div>
+  <div class="subtitle">Search the web for each claim (knowledge-augmented), or classify the output against the given context (textual entailment).</div>
+
+  <div class="wrap">
+    <div>
+      <div class="h2">SAFE: Search-Augmented Factuality Evaluator <span>(Google DeepMind, 2024)</span></div>
+      <div class="safe">
+        <div class="hd" style="text-transform:none;letter-spacing:0;font-weight:400;font-family:'Roboto Serif';font-style:italic;color:var(--muted)">Prompt: "What is the Eiffel Tower?"</div><div></div>
+        <div class="hd">1. Split into facts</div><div class="hd">2. Make self-contained</div><div class="hd">3. On topic?</div><div class="hd">4. Check with Google Search</div>
+
+        <div class="resp"><b>Response</b>The Eiffel Tower is a tower in Paris. It opened in the 20th century. The Nile River is in Egypt.</div>
+        <div class="brk"><svg width="8" height="120" viewBox="0 0 8 120"><path d="M1 2 Q6 2 6 12 V52 Q6 60 8 60 Q6 60 6 68 V108 Q6 118 1 118" fill="none" stroke="#3c3c3c" stroke-width="0.9"/></svg></div>
+
+        <div class="cell">The Eiffel Tower is a tower.</div><div class="cell same">no change</div><div class="mark y">&#10003;</div><div class="cell ok">supported</div>
+        <div class="cell">The Eiffel Tower is in Paris.</div><div class="cell same">no change</div><div class="mark y">&#10003;</div><div class="cell ok">supported</div>
+        <div class="cell"><span><u>It</u> opened in the 20th century.</span></div><div class="cell fix"><span><b style="font-family:Lexend;font-weight:600">The Eiffel Tower</b> opened in the 20th century.</span></div><div class="mark y">&#10003;</div><div class="cell bad">not supported</div>
+        <div class="cell">The Nile River is in Egypt.</div><div class="cell same">no change</div><div class="mark n">&#10007;</div><div class="cell off">skipped: off-topic</div>
+      </div>
+      <div class="tally"><b style="font-weight:600">Output:</b>
+        <span class="p" style="background:var(--teal-l);color:var(--teal-d)">supported 2</span>
+        <span class="p" style="background:var(--rose-l);color:var(--rose-d)">not supported 1</span>
+        <span class="p" style="background:#ecebe6;color:var(--muted)">irrelevant 1</span>
+      </div>
+      <div class="steps"><b>Steps:</b> an AI model splits the response into statements, rewrites each to stand alone, proposes fact-checking queries for a search API, then judges each statement against the results.</div>
+    </div>
+
+    <div class="nli">
+      <div class="h2">Textual entailment (NLI) <span>premise vs hypothesis</span></div>
+      <div class="prem"><small>Premise (the context)</small>"Mary likes all fruits."</div>
+      <div class="hyp">
+        <div class="s">"Mary likes apples."</div><div class="l e">Entailment<span>&rarr; consistent</span></div>
+        <div class="s">"Mary hates oranges."</div><div class="l c">Contradiction<span>&rarr; inconsistent</span></div>
+        <div class="s">"Mary likes chickens."</div><div class="l u">Neutral<span>&rarr; can't tell</span></div>
+      </div>
+      <div class="note2"><b>Specialized scorer.</b> Train a small classifier on (premise, hypothesis) pairs, e.g. DeBERTa-v3-base-mnli-fever-anli: 184M parameters, 764K labeled pairs. Factual consistency becomes classification.</div>
+      <div class="note2"><b>Other options.</b> Prompt a general AI judge ("does the summary contain unsupported facts?"), or SelfCheckGPT: sample N more answers; if they disagree with the original, it is likely hallucinated. Works, but needs many calls.</div>
+    </div>
+  </div>
+</div></body></html>

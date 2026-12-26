@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 9pt; }
+.fx sup { font-size: 62%; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 / page 2 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 3</span> &nbsp;continued: perplexity in practice, exact evaluation</h1>
+
+<!-- A: reading perplexity -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">Reading perplexity</h2> <span class="small">&nbsp; lower = predicts better. "Good" depends on the data:</span>
+  <svg class="ill mt2" width="527pt" height="62pt" viewBox="0 0 527 62">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 30 H512 M504 25 L513 30 L504 35" stroke="#1d2742" stroke-width="1.4"/>
+      <path d="M40 25 V35 M170 25 V35 M300 25 V35 M450 25 V35" stroke="#1d2742" stroke-width="1.2"/>
+      <rect x="6" y="2" width="70" height="17" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+      <rect x="126" y="2" width="88" height="17" rx="3" stroke="#2350a8" stroke-width="1.1" fill="rgba(110,190,255,.25)"/>
+      <rect x="250" y="2" width="100" height="17" rx="3" stroke="#c9701c" stroke-width="1.1" fill="rgba(255,176,90,.3)"/>
+      <rect x="384" y="2" width="132" height="17" rx="3" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.3)"/>
+    </g>
+    <text x="41" y="14" text-anchor="middle" font-size="8.5">HTML code</text>
+    <text x="170" y="14" text-anchor="middle" font-size="8.5">children's book</text>
+    <text x="300" y="14" text-anchor="middle" font-size="8.5">War and Peace</text>
+    <text x="450" y="14" text-anchor="middle" font-size="8.5">"home cat go eye"</text>
+    <text x="41" y="47" text-anchor="middle" font-size="8" style="fill:#6b7080">&lt;head&gt; &rarr; &lt;/head&gt;</text>
+    <text x="170" y="47" text-anchor="middle" font-size="8" style="fill:#6b7080">small vocabulary</text>
+    <text x="300" y="47" text-anchor="middle" font-size="8" style="fill:#6b7080">big vocabulary</text>
+    <text x="450" y="47" text-anchor="middle" font-size="8" style="fill:#6b7080">gibberish / odd ideas</text>
+    <text x="10" y="60" font-size="10" class="cv" style="fill:#2c7a4b">low perplexity</text>
+    <text x="512" y="60" text-anchor="end" font-size="10" class="cv" style="fill:#c2352b">high perplexity</text>
+  </svg>
+  <div class="row mt6" style="gap: 8pt; align-items: stretch;">
+    <div class="box small" data-box="green" style="flex: 1;"><b class="c-green">More structured</b> data &rarr; <b>lower</b> &darr;<br><span class="tiny">HTML beats everyday text</span></div>
+    <div class="box small" data-box="red" style="flex: 1;"><b class="c-red">Bigger vocabulary</b> &rarr; <b>higher</b> &uarr;<br><span class="tiny">character-level PPL &lt; word-level PPL</span></div>
+    <div class="box small" data-box="green" style="flex: 1.2;"><b class="c-green">Longer context</b> &rarr; <b>lower</b> &darr;<br><span class="tiny">Shannon 1951: &le; 10 tokens; now 500 to 10,000+</span></div>
+  </div>
+</div>
+
+<!-- B: uses -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">What perplexity is good for</h2>
+  <div class="row" style="gap: 14pt; align-items: flex-start;">
+    <div style="width: 180pt;">
+      <h3>1. Proxy for capability</h3>
+      <svg class="ill mt2" width="180pt" height="80pt" viewBox="0 0 180 80">
+        <g class="hand" stroke-linecap="round">
+          <path d="M42 4 V68 H176" stroke="#1d2742" stroke-width="1.1" fill="none"/>
+          <rect x="44" y="8" width="105" height="11" fill="rgba(255,140,185,.5)" stroke="#c2352b" stroke-width="0.9"/>
+          <rect x="44" y="23" width="47" height="11" fill="rgba(255,176,90,.5)" stroke="#c9701c" stroke-width="0.9"/>
+          <rect x="44" y="38" width="33" height="11" fill="rgba(110,190,255,.5)" stroke="#2350a8" stroke-width="0.9"/>
+          <rect x="44" y="53" width="26" height="11" fill="rgba(120,222,130,.5)" stroke="#2c7a4b" stroke-width="0.9"/>
+        </g>
+        <text x="38" y="17" text-anchor="end" font-size="8">117M</text><text x="153" y="17" font-size="8">35.1</text>
+        <text x="38" y="32" text-anchor="end" font-size="8">345M</text><text x="95" y="32" font-size="8">15.6</text>
+        <text x="38" y="47" text-anchor="end" font-size="8">762M</text><text x="81" y="47" font-size="8">10.9</text>
+        <text x="38" y="62" text-anchor="end" font-size="8">1.5B</text><text x="74" y="62" font-size="8">8.6</text>
+        <text x="110" y="78" text-anchor="middle" font-size="7.5" class="cv" style="fill:#6b7080">GPT-2 perplexity on LAMBADA</text>
+      </svg>
+      <div class="tiny">bigger, stronger model &rarr; lower PPL. Bad at next token &rarr; likely bad downstream. (Labs now rarely publish PPL.)</div>
+    </div>
+    <div style="flex: 1;">
+      <table class="h">
+        <tr><th class="c-blue">use</th><th>signal</th><th>why</th></tr>
+        <tr><td><b>2. Data contamination</b></td><td><span class="hl" data-h="g">LOW</span> PPL on a benchmark</td><td>model likely <b>saw it in training</b> &rarr; its score there can't be trusted</td></tr>
+        <tr><td><b>3. Deduplication</b></td><td>add new data only if PPL is <span class="hl" data-h="p">HIGH</span></td><td>low PPL = the model already "knows" it</td></tr>
+        <tr><td><b>4. Abnormal text</b></td><td><span class="hl" data-h="p">HIGH</span> PPL</td><td>"my dog teaches quantum physics in his free time", "home cat go eye"</td></tr>
+      </table>
+      <div class="sticky pink small mt6"><b class="c-red">Careful!</b> PPL is a weak proxy for <b>post-trained</b> models: SFT / RLHF teach tasks, not next-token prediction, so PPL usually <b>rises</b> ("post-training collapses entropy"). <b>Quantization</b> can also shift it unpredictably.</div>
+    </div>
+  </div>
+</div>
+
+<!-- C: exact vs subjective -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">3. Exact vs subjective evaluation</h2>
+  <div class="row" style="gap: 12pt; align-items: stretch;">
+    <div class="box small" data-box="green" data-fill="rgba(120,222,130,.12)" style="flex: 1;">
+      <b class="c-green big">Exact</b>: one verdict, no ambiguity<br>
+      MCQ: answer is <span class="mono">A</span>, you picked <span class="mono">B</span> &rarr; <b class="c-red">wrong</b>. Full stop.
+      <div class="mt2"><span class="chip" data-box="green">functional correctness</span><span class="chip" data-box="green">similarity to references</span></div>
+    </div>
+    <div class="box small" data-box="orange" data-fill="rgba(255,176,90,.12)" style="flex: 1;">
+      <b class="c-orange big">Subjective</b>: depends on the judge<br>
+      Essay grading: graders disagree; same grader, another day, another score. Clear rubrics help.
+      <div class="mt2"><span class="chip" data-box="orange">AI as a judge</span> <span class="tiny">(score depends on judge model + prompt)</span></div>
+    </div>
+  </div>
+  <div class="tiny c-grey mt4">Focus here: <b>open-ended</b> outputs. Close-ended parts (intent classification, scoring) are common but already well understood.</div>
+</div>
+
+<!-- D: functional correctness -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">3.1 Functional correctness</h2> <span class="small">&nbsp; does it <b>do what it should</b>? &rarr; <span class="hl">the ultimate metric</span>, but rarely automatable</span>
+  <div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+    <div style="width: 218pt;">
+      <div class="small">Code = the classic case (<b>execution accuracy</b>): run generated code against <b>unit tests</b>.</div>
+      <div class="box mt4 mono small" data-box="ink" data-fill="rgba(29,39,66,.05)" style="padding: 4pt 8pt;">
+        gcd(15, 20) &nbsp;&rarr;&nbsp; expect <b>5</b><br>
+        returns 5 &nbsp;<span class="c-green">&#10003; pass</span> &nbsp;&nbsp; returns 3 &nbsp;<span class="c-red">&#10007; fail</span>
+      </div>
+      <table class="h mt6">
+        <tr><td><b class="c-green">Code</b></td><td>HumanEval (OpenAI), MBPP (Google)</td></tr>
+        <tr><td><b class="c-green">Text-to-SQL</b></td><td>Spider, BIRD-SQL, WikiSQL</td></tr>
+        <tr><td><b class="c-green">Other</b></td><td>game bot's score (Tetris), energy saved by a scheduler</td></tr>
+      </table>
+      <div class="tiny c-grey mt4">LeetCode, HackerRank grade the same way. Judging one step can be harder than the end result (one chess move vs win / lose).</div>
+    </div>
+    <div style="flex: 1;">
+      <h3 class="c-green">pass@k</h3>
+      <svg class="ill mt2" width="290pt" height="104pt" viewBox="0 0 290 104">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="6" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="56" y="6" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/><rect x="82" y="6" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/>
+          <rect x="30" y="28" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="56" y="28" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="82" y="28" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/>
+          <rect x="30" y="50" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/><rect x="56" y="50" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/><rect x="82" y="50" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/>
+          <rect x="30" y="72" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="56" y="72" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="82" y="72" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/>
+        </g>
+        <text x="22" y="18" text-anchor="end" font-size="8.5">P1</text><text x="22" y="40" text-anchor="end" font-size="8.5">P2</text>
+        <text x="22" y="62" text-anchor="end" font-size="8.5">P3</text><text x="22" y="84" text-anchor="end" font-size="8.5">P4</text>
+        <text x="67" y="100" text-anchor="middle" font-size="8" style="fill:#6b7080">k = 3 samples each</text>
+        <text x="112" y="18" font-size="9" style="fill:#2c7a4b">&#10003; solved</text><text x="112" y="40" font-size="9" style="fill:#c2352b">&#10007; not solved</text>
+        <text x="112" y="62" font-size="9" style="fill:#2c7a4b">&#10003; solved</text><text x="112" y="84" font-size="9" style="fill:#2c7a4b">&#10003; solved</text>
+        <text x="178" y="34" font-size="10" class="cv" style="fill:#1d2742">solved = ANY sample</text>
+        <text x="178" y="46" font-size="10" class="cv" style="fill:#1d2742">passes ALL tests</text>
+        <text x="178" y="72" font-size="11" class="cv" style="fill:#2c7a4b">pass@3 here = 3/4</text>
+      </svg>
+      <div class="small mt2"><b>pass@k</b> = solved problems &divide; all problems.<br>Book: 10 problems, 5 solved with k = 3: &nbsp;&nbsp;<span class="circ" data-c="green">pass@3 = 50%</span></div>
+      <div class="small mt6">More samples, more chances: in expectation <b>pass@1 &le; pass@3 &le; pass@10</b>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- E: similarity -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">3.2 Similarity to reference data</h2> <span class="small">&nbsp; can't test function? compare with <b>known good answers</b></span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <ul class="d small" style="width: 200pt;">
+      <li>each example = <b>(input, reference responses)</b>; references = ground truths / canonical responses; one input can have <b>several</b></li>
+      <li><b>reference-based</b> metrics need them, <b>reference-free</b> don't</li>
+      <li>made by humans (= gold standard, slow, costly) or <b>AI + human review</b> (much less work)</li>
+    </ul>
+    <div style="flex: 1;">
+      <div class="row" style="gap: 6pt; align-items: stretch;">
+        <div class="box tiny center" data-box="orange" style="flex: 1;"><b class="c-orange" style="font-size: 9pt;">Evaluator</b><br>human / AI says "same?"</div>
+        <div class="box tiny center" data-box="green" style="flex: 1;"><b class="c-green" style="font-size: 9pt;">Exact match</b><br>identical? <b>binary</b></div>
+        <div class="box tiny center" data-box="blue" style="flex: 1;"><b class="c-blue" style="font-size: 9pt;">Lexical</b><br><b>looks</b> alike? 0&ndash;1</div>
+        <div class="box tiny center" data-box="purple" style="flex: 1;"><b class="c-purple" style="font-size: 9pt;">Semantic</b><br><b>means</b> it? &minus;1 to 1</div>
+      </div>
+      <div class="tiny mt6"><b>Similarity is everywhere:</b> retrieval / search, ranking, clustering, anomaly detection, deduplication</div>
+    </div>
+  </div>
+  <div class="row mt4" style="gap: 12pt; align-items: flex-start;">
+    <div style="flex: 1;" class="small"><b class="c-green">Exact match</b> works for short exact answers: <i>"What's 2 + 3?"</i>, <i>"First woman to win a Nobel Prize?"</i>, trivia.<br>
+      <b>"Contains the reference"</b> variant ("The answer is 5") can go wrong: <i>Anne Frank's birth year?</i> (1929) &rarr; <span class="hl" data-h="p">"September 12, 1929"</span> contains 1929 but she was born <b>June</b> 12.</div>
+    <div class="sticky blue small" style="width: 200pt;"><b>Fails beyond simple tasks.</b> "Comment &ccedil;a va?" refs: How are you? / How is everything? / How are you doing? &rarr; correct <span class="c-red"><b>"How is it going?"</b> marked wrong</span>.</div>
+  </div>
+</div>
+
+</div></body></html>

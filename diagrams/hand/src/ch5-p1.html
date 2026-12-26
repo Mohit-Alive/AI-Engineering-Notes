@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 9pt; }
+.code { font-family: "Patrick Hand"; font-size: 8.2pt; line-height: 1.3; background: #fff; padding: 4pt 6pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); }
+.code .s { color: var(--green); }
+.code .u { color: var(--purple); }
+</style></head>
+<body><div class="page" data-tag="Ch 5 / page 1 of 5">
+
+<h1><span class="ch">Ch 5</span> &nbsp;Prompt Engineering</h1>
+<div class="sub">AI Engineering, Chip Huyen &nbsp;&mdash;&nbsp; revision notes &nbsp;&middot;&nbsp; intro &rarr; best practices &rarr; defense</div>
+
+<!-- A: what it is -->
+<div class="sec row" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="blue" data-fill="rgba(110,190,255,.14)" style="flex: 1.4;">
+    <b class="c-blue big">Prompt engineering</b> = crafting the instruction that gets a model to the output you want.
+    <ul class="d mt2">
+      <li><span class="hl">no weight changes</span> (finetuning changes weights)</li>
+      <li>easiest + most common way to adapt a model &rarr; <b>max it out before finetuning</b></li>
+      <li>easy to write a prompt, hard to write a good one: run prompt changes like <b>ML experiments</b> (systematic + evaluated)</li>
+    </ul>
+  </div>
+  <div class="sticky pink small" style="flex: 1;">"The problem is not with prompt engineering... The problem is when prompt engineering is the <b>only thing</b> people know."<br><span class="tiny c-grey">OpenAI research manager</span><br><span class="tiny">production also needs stats, evaluation, experiment tracking, dataset curation</span></div>
+</div>
+
+<!-- B: anatomy -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">1. Anatomy of a prompt</h2>
+  <div class="row" style="gap: 14pt; align-items: flex-start;">
+    <svg class="ill" width="214pt" height="120pt" viewBox="0 0 214 120">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3 H190 L208 21 V117 H3 Z" stroke="#1d2742" stroke-width="1.3" fill="#ffffff"/>
+        <path d="M190 3 V21 H208" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="10" y="9" width="174" height="32" rx="3" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.22)"/>
+        <rect x="10" y="47" width="190" height="34" rx="3" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.22)"/>
+        <rect x="10" y="87" width="190" height="24" rx="3" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.22)"/>
+      </g>
+      <text x="16" y="21" font-size="9" fill="#2c7a4b">TASK DESCRIPTION</text><text x="104" y="21" font-size="7.5" fill="#2c7a4b">role + output format</text>
+      <text x="16" y="34" font-size="8.5">"You're an NER system. Label people + places."</text>
+      <text x="16" y="59" font-size="9" fill="#c9701c">EXAMPLES</text><text x="66" y="59" font-size="7.5" fill="#c9701c">(each one = a "shot")</text>
+      <text x="16" y="73" font-size="8.5">"Ana flew to Rome" &#8594; Ana: person, Rome: place</text>
+      <text x="16" y="98" font-size="9" fill="#6a3d9a">THE TASK</text>
+      <text x="16" y="107" font-size="8.5">"Raj met Lea in Delhi" &#8594;</text>
+    </svg>
+    <div style="flex: 1;">
+      <ul class="d small">
+        <li>Model must <b>follow instructions</b>, or no prompt helps <span class="c-grey">(evaluating that: Ch 4)</span></li>
+        <li><b>Robustness to perturbation</b>: does <span class="mono">"5"</span> vs <span class="mono">"five"</span>, a new line, or caps change the answer? Less robust &rarr; more fiddling. Test by randomly perturbing prompts.</li>
+        <li><span class="hl" data-h="g">stronger model = more robust</span> = less time wasted fiddling</li>
+        <li><b>Position</b>: GPT-4 + most models do best with the task description <b>first</b>; Llama 3 seems to prefer it <b>last</b>. Experiment!</li>
+      </ul>
+      <div class="sticky green tiny mt6" style="width: 230pt; margin-left: 12pt;">Old hacks like <span class="mono">"Q:"</span> instead of <span class="mono">"Question:"</span> or a <b>"$300 tip"</b> go stale as models get more robust. Prefer general practices (p.2).</div>
+    </div>
+  </div>
+</div>
+
+<!-- C: ICL -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">2. In-context learning</h2> <span class="note c-red">&nbsp; learn from the prompt, no weight updates</span>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 236pt;">
+      <div class="small">From the <b>GPT-3 paper</b> (Brown et al., 2020): trained only for next-token prediction, yet it did translation, reading comprehension, math, SAT questions from examples in context.</div>
+      <div class="row mt4" style="gap: 6pt;">
+        <div id="z0" class="box tiny center" data-box="ink" style="flex: 1;"><b class="cav" style="font-size: 12pt;">zero-shot</b><br>instruction only</div>
+        <div id="z1" class="box tiny center" data-box="orange" data-fill="hl-o" style="flex: 1;"><b class="cav" style="font-size: 12pt;">few-shot</b><br>+ a few examples<br>(5 = 5-shot)</div>
+      </div>
+      <ul class="d small mt4">
+        <li>more shots usually better, but capped by <b>context length</b>; longer prompt = <b>more cost</b></li>
+        <li>GPT-3: few-shot &gt;&gt; zero-shot. GPT-4: only a <b>small</b> gain (Microsoft, 2023)</li>
+        <li>still big for rare <b>domain</b> stuff (e.g. Ibis dataframe API)</li>
+      </ul>
+    </div>
+    <div style="flex: 1;">
+      <svg class="ill" width="100%" height="76pt" viewBox="0 0 250 76">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 64 H246" stroke="#1d2742" stroke-width="1.4"/>
+          <rect x="66" y="22" width="26" height="42" rx="2" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.25)"/>
+          <rect x="96" y="14" width="26" height="50" rx="2" stroke="#c2352b" stroke-width="1.8" fill="rgba(255,140,185,.38)"/>
+          <rect x="126" y="26" width="26" height="38" rx="2" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.25)"/>
+          <rect x="156" y="18" width="26" height="46" rx="2" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.25)"/>
+          <rect x="186" y="28" width="26" height="36" rx="2" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.25)"/>
+          <rect x="216" y="20" width="26" height="44" rx="2" stroke="#6b7080" stroke-width="1.2"/>
+          <rect x="2" y="30" width="40" height="18" rx="3" stroke="#1d2742" stroke-width="1.2" fill="rgba(255,226,64,.45)"/>
+          <path d="M42 39 Q70 30 94 30" stroke="#c2352b" stroke-width="1.3"/>
+          <path d="M88 26 L95 30 L88 34" stroke="#c2352b" stroke-width="1.3"/>
+        </g>
+        <text x="22" y="42" text-anchor="middle" font-size="9">prompt</text>
+        <text x="79" y="46" text-anchor="middle" font-size="6.5" transform="rotate(-90 79 46)">haiku</text>
+        <text x="109" y="42" text-anchor="middle" font-size="6.5" transform="rotate(-90 109 42)" fill="#c2352b">limerick</text>
+        <text x="139" y="48" text-anchor="middle" font-size="6.5" transform="rotate(-90 139 48)">SQL</text>
+        <text x="169" y="44" text-anchor="middle" font-size="6.5" transform="rotate(-90 169 44)">translate</text>
+        <text x="199" y="48" text-anchor="middle" font-size="6.5" transform="rotate(-90 199 48)">summary</text>
+        <text x="229" y="44" text-anchor="middle" font-size="6.5" transform="rotate(-90 229 44)">...</text>
+        <text x="60" y="75" font-size="9" class="cv" fill="#6b7080">Chollet: a model = library of programs; a prompt picks one</text>
+      </svg>
+      <div class="sticky blue tiny mt6"><b>Continual learning:</b> model trained on old JavaScript docs? Put the <b>new</b> changes in the context and it answers past its cut-off date.</div>
+      <div class="tiny mt6"><b class="c-red">Prompt vs context</b> (book's usage): <b>prompt</b> = the whole input; <b>context</b> = the info the model needs for the task.</div>
+    </div>
+  </div>
+</div>
+
+<!-- D: system vs user -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">3. System prompt vs user prompt</h2>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 250pt;">
+      <div class="row" style="gap: 8pt; align-items: stretch;">
+        <div id="sp" class="box tiny" data-box="green" data-fill="rgba(120,222,130,.18)" style="flex: 1;"><b class="c-green" style="font-size: 9.6pt;">System prompt</b><br>= task description<br>written by the <span class="hl">app developer</span><br><i>"You're an experienced real estate agent..."</i></div>
+        <div id="up" class="box tiny" data-box="purple" data-fill="rgba(180,150,230,.18)" style="flex: 1;"><b class="c-purple" style="font-size: 9.6pt;">User prompt</b><br>= the task<br>written by the <span class="hl" data-h="p">end user</span><br><i>"[disclosure.pdf] Any noise complaints?"</i></div>
+      </div>
+      <div class="row" style="justify-content: center; margin-top: 16pt;">
+        <div id="ct" class="box small center" data-box="red" data-fill="hl-p" style="width: 190pt;"><b>chat template</b> joins them &rarr; <b>one</b> input<br><span class="tiny">defined by the <b>model's</b> developers</span></div>
+      </div>
+      <i class="arr" data-from="sp" data-to="ct" data-fs="b" data-ts="t" data-pad="2" data-dx2="-40"></i>
+      <i class="arr" data-from="up" data-to="ct" data-fs="b" data-ts="t" data-pad="2" data-dx2="40"></i>
+      <div class="small mt8"><b>Why can a system prompt work better?</b> The model reads one blob, so it's only because:<br>&nbsp;&#9312; it comes <b>first</b>; &nbsp;&#9313; the model may be <b>post-trained to prioritize it</b> (instruction hierarchy, also a defense &rarr; p.4)</div>
+    </div>
+    <div style="flex: 1;">
+      <div class="code"><span class="cav c-red" style="font-size: 11pt; font-weight: 700;">Llama 2 chat</span><br><span class="t">&lt;s&gt;[INST] &lt;&lt;SYS&gt;&gt;</span> <span class="s">{system}</span> <span class="t">&lt;&lt;/SYS&gt;&gt;</span> <span class="u">{user}</span> <span class="t">[/INST]</span></div>
+      <div class="code mt6"><span class="cav c-red" style="font-size: 11pt; font-weight: 700;">Llama 3 chat</span><br><span class="t">&lt;|begin_of_text|&gt;&lt;|start_header_id|&gt;</span>system<span class="t">&lt;|end_header_id|&gt;</span> <span class="s">{system}</span><span class="t">&lt;|eot_id|&gt;&lt;|start_header_id|&gt;</span>user<span class="t">&lt;|end_header_id|&gt;</span> <span class="u">{user}</span><span class="t">&lt;|eot_id|&gt;</span> ...assistant</div>
+      <div class="tiny mt4 c-grey">each <span class="mono">&lt;|...|&gt;</span> = one token; templates change between versions</div>
+      <div class="sticky small mt8"><b class="c-red">Silent failures!</b> wrong template or an extra new line &rarr; behavior changes, output still looks fine.<br><b>Fix:</b> follow it exactly, check 3rd-party tools, <span class="hl">print the final prompt</span>.<br><span class="tiny">chat template (model dev) &ne; prompt template (your slots to fill)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- E: context length -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">4. Context length + context efficiency</h2>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <svg class="ill" width="176pt" height="92pt" viewBox="0 0 176 92">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 4 V74 H172" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="22" y="69" width="22" height="5" fill="rgba(110,190,255,.6)" stroke="#2350a8" stroke-width="1"/>
+        <rect x="132" y="10" width="22" height="64" fill="rgba(255,140,185,.5)" stroke="#c2352b" stroke-width="1.2"/>
+        <path d="M48 64 Q90 46 126 16" stroke="#c2352b" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M118 16 L127 15 L124 24" stroke="#c2352b" stroke-width="1.2"/>
+      </g>
+      <text x="33" y="64" text-anchor="middle" font-size="8.5">1K</text>
+      <text x="143" y="7" text-anchor="middle" font-size="8.5" fill="#c2352b">2M</text>
+      <text x="33" y="84" text-anchor="middle" font-size="7.5">GPT-2 '19</text>
+      <text x="143" y="84" text-anchor="middle" font-size="7.5">Gemini 1.5 Pro '24</text>
+      <text x="62" y="66" font-size="12" class="cv" fill="#c2352b" transform="rotate(-24 62 66)">2,000x in 5 yrs</text>
+    </svg>
+    <div style="width: 118pt;">
+      <ul class="d tiny">
+        <li>early GPTs: 1K&ndash;4K = barely a college essay</li>
+        <li>100K &asymp; a moderate book (this book &asymp; 160K tokens)</li>
+        <li>2M &asymp; 2,000 Wikipedia pages, or the PyTorch codebase</li>
+      </ul>
+    </div>
+    <div style="flex: 1;">
+      <svg class="ill" width="100%" height="54pt" viewBox="0 0 200 54">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4 V44 H196" stroke="#1d2742" stroke-width="1"/>
+          <path d="M14 8 Q100 70 190 10" stroke="#2c7a4b" stroke-width="1.8"/>
+          <path d="M96 22 L104 30 M104 22 L96 30" stroke="#c2352b" stroke-width="1.4"/>
+        </g>
+        <text x="12" y="52" font-size="7.5">start of prompt</text>
+        <text x="100" y="52" text-anchor="middle" font-size="7.5" fill="#c2352b">middle</text>
+        <text x="194" y="52" text-anchor="end" font-size="7.5">end</text>
+        <text x="20" y="6" font-size="7" fill="#2c7a4b">needle found</text>
+      </svg>
+      <div class="small mt2"><span class="hl" data-h="p">Start + end beat the middle</span> (Liu et al., 2023).</div>
+      <ul class="d tiny mt2">
+        <li><b>Needle in a haystack</b>: hide a fact at different positions, ask for it. Use <b>private</b> data (e.g. a doctor-visit transcript) so the model can't answer from training data</li>
+        <li>also <b>RULER</b>. Worse with length? &rarr; <b>shorten prompts</b></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div></body></html>

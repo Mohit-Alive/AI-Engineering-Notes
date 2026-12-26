@@ -1,150 +1,131 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
 <style>
-.sec { margin-top: 10pt; }
-.receipt { background: #fff; padding: 8pt 10pt; transform: rotate(0.4deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 9pt; line-height: 1.35; }
-.receipt .line { display: flex; justify-content: space-between; gap: 8pt; }
-.receipt td { vertical-align: baseline; padding: 0.5pt 0; }
-.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+.sec { margin-top: 15pt; }
+table.h.llama td { padding: 1pt 5pt; }
+table.h.llama th { font-size: 11pt; }
 </style></head>
-<body><div class="page" data-tag="Ch 2 / page 2 of 3">
+<body><div class="page" data-tag="Ch 2 / page 2 of 5">
 
-<h1 style="font-size: 22pt;"><span class="ch">Ch 2</span> &nbsp;continued: size, scaling, post-training, sampling</h1>
+<h1 style="font-size: 22pt;"><span class="ch">Ch 2</span> &nbsp;continued: inside the transformer, other architectures</h1>
 
-<!-- A: three numbers -->
-<div class="sec">
-  <h2 class="c-purple ul" data-u="purple">Model size: 3 numbers</h2>
-  <div class="row" style="gap: 10pt; align-items: stretch;">
-    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple big">Parameters</b><br>= learning <b>capacity</b><br><span class="tiny c-grey">Llama 2-7B: 7 billion</span></div>
-    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple big">Training tokens</b><br>= how much it <b>learned</b><br><span class="tiny c-grey">dataset tokens &times; epochs (1B &times; 2 = 2B)</span></div>
-    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple big">FLOPs</b><br>= training <b>cost</b><br><span class="tiny c-grey">GPT-3-175B: 3.14 &times; 10<sup>23</sup></span></div>
-    <div class="sticky small" style="width: 128pt;"><b class="c-red">FLOPs &ne; FLOP/s</b><br>FLOPs = total count of operations. FLOP/s = hardware speed.</div>
-  </div>
-</div>
-
-<!-- B: memory + receipt -->
-<div class="sec row" style="gap: 16pt; align-items: flex-start;">
-  <div style="width: 262pt;">
-    <h3 class="c-blue">Memory to run a model</h3>
-    <div class="cav mt2" style="font-size: 20pt; line-height: 1.1;">7B params &times; 2 bytes = &nbsp;<span class="circ" data-c="blue">14 GB</span></div>
-    <div class="tiny c-grey" style="margin-top: 4pt;">(FP16 / BF16, weights only; KV cache comes on top)</div>
-    <ul class="d small mt4">
-      <li>cut memory with <span class="hl" data-h="b">quantization</span> (8-bit, 4-bit)</li>
-      <li><b>sparse</b> = many zero weights: 7B at 90% sparse &rarr; 700M non-zero</li>
-      <li><b>utilization</b>: GPUs never hit 100% of peak &rarr; real time + cost are higher</li>
-    </ul>
-  </div>
-  <div class="receipt" style="flex: 1;">
-    <div class="cav c-red center" style="font-size: 15pt; font-weight: 700;">Bill: training GPT-3</div>
-    <hr>
-    <table style="width:100%; border-collapse: collapse;">
-      <tr><td>compute needed</td><td style="text-align:right">3.14 &times; 10<sup>23</sup> FLOPs</td></tr>
-      <tr><td>256 &times; H100 @ 60 TFLOP/s</td><td style="text-align:right">5.2 &times; 10<sup>18</sup> / day each</td></tr>
-      <tr><td>time at 100% util</td><td style="text-align:right"><b>&asymp; 236 days</b></td></tr>
-      <tr><td colspan="2"><hr></td></tr>
-      <tr><td colspan="2">$2/h &times; 256 GPUs &times; 24 h &times; 236 days &divide; 0.7</td></tr>
-      <tr style="font-size: 12pt;"><td>TOTAL at 70% util</td><td style="text-align:right"><b class="c-red">&asymp; $4.1 million</b></td></tr>
-    </table>
-  </div>
-</div>
-
-<!-- C: scaling law -->
+<!-- A: stack + modules -->
 <div class="sec row" style="gap: 14pt; align-items: flex-start;">
-  <div style="width: 214pt;">
-    <h2 class="c-green ul" data-u="green">Scaling law (Chinchilla)</h2>
-    <svg class="ill" width="214pt" height="118pt" viewBox="0 0 214 118">
-      <g class="hand" fill="none" stroke-linecap="round">
-        <path d="M22 4 V100 H210" stroke="#1d2742" stroke-width="1.2"/>
-        <path d="M30 20 Q60 92 96 28" stroke="#b9a3dd" stroke-width="1.4"/>
-        <path d="M48 26 Q92 118 140 30" stroke="#8f96a6" stroke-width="1.4"/>
-        <path d="M72 30 Q138 138 204 34" stroke="#2c7a4b" stroke-width="1.7"/>
-        <path d="M62 57 L94 72 L137 85" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 2"/>
-      </g>
-      <circle cx="62" cy="57" r="3" fill="#c2352b"/><circle cx="94" cy="72" r="3" fill="#c2352b"/><circle cx="137" cy="85" r="3.4" fill="#c2352b"/>
-      <text x="14" y="56" font-size="9" transform="rotate(-90 14 56)" text-anchor="middle">loss</text>
-      <text x="116" y="112" font-size="9" text-anchor="middle">model size &rarr;</text>
-      <text x="96" y="20" font-size="8" fill="#6b7080" text-anchor="middle">small budget</text>
-      <text x="196" y="26" font-size="8" fill="#2c7a4b" text-anchor="end">big budget</text>
-      <text x="26" y="95" font-size="10" class="cv" fill="#c2352b">best size per budget</text>
-    </svg>
+  <div style="width: 170pt;">
+    <h3 class="c-purple">Decoder-only, Llama-style</h3>
+    <div class="mt4" style="display: flex; flex-direction: column; gap: 13pt;">
+      <div id="t5" class="box tiny center" data-box="red">softmax &rarr; next-token probabilities</div>
+      <div id="t4" class="box tiny center" data-box="red" data-fill="hl-p">output layer = <b>unembedding</b> = <b>model head</b> &rarr; <b>logits</b></div>
+      <div id="tb" class="box tiny" data-box="purple" data-fill="#f3ecfb" style="padding: 5pt 7pt;">
+        <div class="cav c-purple" style="font-size: 12pt; font-weight: 700;">block &times; N &nbsp;<span class="tiny">(N = # layers)</span></div>
+        <div>norm &rarr; <b>multi-head attention</b> &rarr; +</div>
+        <div>norm &rarr; <b>MLP</b> (linear, act, linear) &rarr; +</div>
+        <div class="c-grey">+ = residual (skip) connection</div>
+      </div>
+      <div id="t1" class="box tiny center" data-box="orange" data-fill="hl-o">embedding + positional embedding</div>
+      <div id="t0" class="box tiny center" data-box="ink">tokens: "The quick brown"</div>
+    </div>
+    <i class="arr" data-from="t0" data-to="t1" data-fs="t" data-ts="b" data-pad="1"></i>
+    <i class="arr" data-from="t1" data-to="tb" data-fs="t" data-ts="b" data-pad="1"></i>
+    <i class="arr" data-from="tb" data-to="t4" data-fs="t" data-ts="b" data-pad="1"></i>
+    <i class="arr" data-from="t4" data-to="t5" data-fs="t" data-ts="b" data-pad="1"></i>
   </div>
   <div style="flex: 1;">
-    <div class="box" data-box="green" data-fill="rgba(120,222,130,.15)">
-      <div class="cav c-green" style="font-size: 17pt; font-weight: 700;">training tokens &asymp; 20 &times; parameters</div>
-      <div class="small">3B model &rarr; ~60B tokens. Best model for a <b>fixed compute budget</b>.</div>
+    <table class="h">
+      <tr><th class="c-purple">module</th><th>what's inside</th></tr>
+      <tr><td><b class="c-orange">Embedding</b></td><td>token &rarr; vector + position &rarr; vector. Naively <b># positions = max context</b> (2,048 &rarr; 2,048 tokens); tricks can stretch it</td></tr>
+      <tr><td><b class="c-purple">Attention</b></td><td><b>4 matrices</b>: query, key, value, output projection (each d &times; d)</td></tr>
+      <tr><td><b class="c-purple">MLP</b></td><td>linear (feedforward) layers + non-linear <b>activation</b>: <b>ReLU</b> = max(0, x), GELU. Simple is enough: it only has to break linearity</td></tr>
+      <tr><td><b class="c-red">Output layer</b></td><td>vector &rarr; logits over the vocabulary</td></tr>
+    </table>
+    <div class="sticky blue small mt8"><b>Model size is set by 4 numbers</b>: model dim &middot; # blocks &middot; feedforward dim &middot; vocab size.<br><span class="hl">Context length adds memory, not parameters.</span></div>
+    <div class="small mt8">Longer context &rarr; KV cache grows + attention cost grows <b>quadratically</b> with length.</div>
+  </div>
+</div>
+
+<!-- B: llama table -->
+<div class="sec">
+  <table class="h llama">
+    <tr><th class="c-purple">model</th><th>blocks</th><th>model dim</th><th>FF dim</th><th>vocab</th><th>context</th></tr>
+    <tr><td><b>Llama 2-7B</b></td><td>32</td><td>4,096</td><td>11,008</td><td>32K</td><td>4K</td></tr>
+    <tr><td><b>Llama 2-13B</b></td><td>40</td><td>5,120</td><td>13,824</td><td>32K</td><td>4K</td></tr>
+    <tr><td><b>Llama 2-70B</b></td><td>80</td><td>8,192</td><td>22,016</td><td>32K</td><td>4K</td></tr>
+    <tr><td><b class="c-blue">Llama 3-8B</b></td><td>32</td><td>4,096</td><td>14,336</td><td><span class="hl" data-h="b">128K</span></td><td><span class="hl" data-h="b">128K</span></td></tr>
+    <tr><td><b class="c-blue">Llama 3-70B</b></td><td>80</td><td>8,192</td><td>28,672</td><td>128K</td><td>128K</td></tr>
+    <tr><td><b class="c-blue">Llama 3-405B</b></td><td>126</td><td>16,384</td><td>53,248</td><td>128K</td><td>128K</td></tr>
+  </table>
+</div>
+
+<!-- C: other architectures -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Other architectures</h2> <span class="small">&nbsp; the transformer is <b>sticky</b>: heavily optimized since 2017</span>
+  <svg class="ill mt2" width="527pt" height="62pt" viewBox="0 0 527 62">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <path d="M20 48 H522 M515 43 L522 48 L515 53" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M30 45 V51 M110 45 V51 M230 45 V51 M270 45 V51 M310 45 V51 M470 45 V51" stroke="#1d2742" stroke-width="1"/>
+      <rect x="110" y="2" width="160" height="11" rx="3" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.35)"/>
+      <rect x="110" y="16" width="200" height="11" rx="3" stroke="#6b7080" stroke-width="1.1" fill="rgba(107,112,128,.15)"/>
+      <rect x="230" y="30" width="285" height="11" rx="3" stroke="#6a3d9a" stroke-width="1.4" fill="rgba(180,150,230,.35)"/>
+    </g>
+    <g font-size="8" fill="#6b7080" text-anchor="middle"><text x="30" y="60">2012</text><text x="110" y="60">2014</text><text x="230" y="60">2017</text><text x="270" y="60">2018</text><text x="310" y="60">2019</text><text x="470" y="60">2023</text></g>
+    <text x="30" y="40" text-anchor="middle" font-size="8">AlexNet</text>
+    <text x="190" y="11" text-anchor="middle" font-size="8" fill="#c9701c">seq2seq 2014&ndash;18</text>
+    <text x="210" y="25" text-anchor="middle" font-size="8" fill="#1d2742">GANs 2014&ndash;19</text>
+    <text x="372" y="39" text-anchor="middle" font-size="8" fill="#6a3d9a">transformer 2017 &rarr; still dominant</text>
+    <text x="330" y="12" font-size="10" class="cv" fill="#6b7080">architectures go in and out of fashion</text>
+  </svg>
+  <div class="row mt4" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 150pt;">
+      <div class="small">A replacement must win <b>at the scale</b> and <b>on the hardware</b> people care about.</div>
+      <div class="box small mt6" data-box="blue"><b class="c-blue">RWKV</b>: an RNN that trains in parallel. No context limit in theory, but that &ne; good long-context performance.</div>
     </div>
-    <ul class="d small mt6">
-      <li>U-shape: too small can't use the compute; too big gets too few tokens</li>
-      <li>In practice: <span class="hl">smaller models, more tokens</span>, because they're cheaper + faster to serve</li>
-    </ul>
-    <table class="h mt6">
-      <tr><th class="c-blue">parameters</th><th class="c-orange">hyperparameters</th></tr>
-      <tr><td><b>learned</b> (weights)</td><td><b>chosen</b> by you: layers, d_model, vocab, batch size, learning rate, epochs</td></tr>
-    </table>
-    <div class="tiny mt2"><b>Scaling extrapolation</b>: tune on small models, extrapolate to big. Hard: <b>emergent abilities</b> + too many combos.</div>
+    <div style="flex: 1;">
+      <div class="small"><b class="c-blue">SSMs</b> (state space models, 2021): promising for <b>long-range memory</b>. How a new architecture evolves:</div>
+      <div class="row mt6" style="gap: 12pt; align-items: stretch;">
+        <div id="a1" class="box tiny" data-box="blue" style="flex: 0.7;"><b class="c-blue">S4</b><br>makes SSMs efficient</div>
+        <div id="a2" class="box tiny" data-box="blue" style="flex: 0.9;"><b class="c-blue">H3</b><br>recall early tokens: attention-like, cheaper</div>
+        <div id="a3" class="box tiny" data-box="blue" data-fill="hl-b" style="flex: 1.25;"><b class="c-blue">Mamba</b> (3B)<br>beats same-size transformers, matches <b>2&times;</b> size; compute <b>linear</b> in length (vs quadratic)</div>
+        <div id="a4" class="box tiny" data-box="purple" style="flex: 1.25;"><b class="c-purple">Jamba</b><br>transformer + Mamba blocks + MoE: 52B total, <b>12B active</b>, one 80 GB GPU, 256K context</div>
+      </div>
+      <i class="arr" data-from="a1" data-to="a2" data-pad="1"></i><i class="arr" data-from="a2" data-to="a3" data-pad="1"></i><i class="arr" data-from="a3" data-to="a4" data-pad="1"></i>
+    </div>
   </div>
+  <div class="note c-red mt6">If something beats the transformer, some adaptation tricks change, but the fundamentals of AI engineering don't.</div>
 </div>
 
-<!-- D: bottlenecks -->
-<div class="sec row" style="gap: 10pt; align-items: stretch;">
-  <div class="box small" data-box="red" data-dash style="flex: 1.2;"><b class="c-red">Bottleneck 1: data</b><br>models eat the internet faster than people write it. AI-generated data &rarr; <b>model collapse</b> (forgets original patterns).</div>
-  <div class="box small" data-box="red" data-dash style="flex: 1;"><b class="c-red">Bottleneck 2: electricity</b><br>data centers &asymp; 1&ndash;2% of world power, maybe 4&ndash;20% by 2030.</div>
-</div>
-
-<!-- E: post-training -->
+<!-- D: sparse + MoE -->
 <div class="sec">
-  <h2 class="c-green ul" data-u="green">3. Post-training</h2> <span class="small">&nbsp; pre-trained model only <b>completes text</b>: "How to make pizza" &rarr; "for a family of six?"</span>
-  <div class="row mt4" style="gap: 15pt; align-items: stretch;">
-    <div id="s1" class="box small center" data-box="ink" data-fill="rgba(29,39,66,.06)" style="flex: 1;"><b>Pre-training</b><br>self-supervised<br><span class="tiny c-grey">huge, low-quality web text</span></div>
-    <div id="s2" class="box small center" data-box="green" data-fill="rgba(120,222,130,.2)" style="flex: 1;"><b class="c-green">SFT</b><br>follow instructions<br><span class="tiny c-grey">demonstrations: (prompt, response)<br>InstructGPT &asymp; 13K pairs</span></div>
-    <div id="s3" class="box small center" data-box="purple" data-fill="rgba(180,150,230,.2)" style="flex: 1;"><b class="c-purple">Reward model</b><br>scores answers<br><span class="tiny c-grey">comparisons: (prompt, winner, loser)</span></div>
-    <div id="s4" class="box small center" data-box="red" data-fill="hl-p" style="flex: 1;"><b class="c-red">RL with PPO</b><br>maximize reward<br><span class="tiny c-grey">prompts only, RM judges</span></div>
-    <div id="s5" class="box small center" data-box="orange" data-fill="hl-o" style="width: 70pt;"><b class="c-orange">Chat model</b><br>helpful, less toxic</div>
-  </div>
-  <i class="arr" data-from="s1" data-to="s2" data-pad="2"></i><i class="arr" data-from="s2" data-to="s3" data-pad="2"></i><i class="arr" data-from="s3" data-to="s4" data-pad="2"></i><i class="arr" data-from="s4" data-to="s5" data-pad="2"></i>
-  <div class="row" style="gap: 15pt; margin-top: 3pt;">
-    <div style="flex: 1;"></div><div style="flex: 1;"></div>
-    <div class="cav c-red center" style="flex: 2.1; font-size: 13pt; border-top: 1.4pt solid var(--red); padding-top: 1pt;">RLHF = reward model + RL</div>
-    <div style="width: 70pt;"></div>
-  </div>
-  <div class="grid mt6" style="grid-template-columns: 1.15fr 1fr 1fr; gap: 10pt;">
-    <div class="sticky blue small"><b class="c-purple">Reward model loss</b><br><span class="cav" style="font-size: 14pt;">&minus;log &sigma;( r(x, y<sub>w</sub>) &minus; r(x, y<sub>l</sub>) )</span><br><span class="tiny">winner scores far above loser &rarr; loss &asymp; 0</span></div>
-    <div class="sticky small"><b class="c-orange">Why compare?</b><br>People disagree on 6/10 vs 8/10, but agree on <b>which of two</b> is better.</div>
-    <div class="sticky green small"><b class="c-green">Shortcuts</b><br><b>DPO</b>: no reward model, no RL (Llama 3).<br><b>Best-of-N</b>: skip RL, RM picks the best of N.</div>
-  </div>
-</div>
-
-<!-- F: sampling -->
-<div class="sec">
-  <h2 class="c-orange ul" data-u="orange">4. Sampling: picking the next token</h2>
+  <h2 class="c-purple ul" data-u="purple">Sparse models &amp; Mixture of Experts</h2>
   <div class="row" style="gap: 12pt; align-items: flex-start;">
-    <svg class="ill" width="236pt" height="108pt" viewBox="0 0 236 108">
-      <text x="2" y="12" font-size="10">"The quick brown ___"</text>
-      <text x="2" y="26" font-size="8.5" fill="#6b7080">logits &rarr; softmax &rarr; probabilities</text>
-      <g class="hand" stroke-linecap="round">
-        <path d="M34 40 V100 H110" stroke="#1d2742" stroke-width="1" fill="none"/>
-        <rect x="36" y="44" width="70" height="12" fill="rgba(255,176,90,.6)" stroke="#c9701c" stroke-width="1"/>
-        <rect x="36" y="62" width="9" height="12" fill="rgba(255,176,90,.6)" stroke="#c9701c" stroke-width="1"/>
-        <rect x="36" y="80" width="3" height="12" fill="rgba(255,176,90,.6)" stroke="#c9701c" stroke-width="1"/>
-        <path d="M150 40 V100 H226" stroke="#1d2742" stroke-width="1" fill="none"/>
-        <rect x="152" y="44" width="34" height="12" fill="rgba(110,190,255,.6)" stroke="#2350a8" stroke-width="1"/>
-        <rect x="152" y="62" width="24" height="12" fill="rgba(110,190,255,.6)" stroke="#2350a8" stroke-width="1"/>
-        <rect x="152" y="80" width="19" height="12" fill="rgba(110,190,255,.6)" stroke="#2350a8" stroke-width="1"/>
+    <svg class="ill" width="250pt" height="112pt" viewBox="0 0 250 112">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="44" width="40" height="22" rx="4" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.35)"/>
+        <path d="M44 55 H64 M58 50 L65 55 L58 60" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M70 55 L92 36 L114 55 L92 74 Z" stroke="#6a3d9a" stroke-width="1.5" fill="rgba(180,150,230,.25)"/>
+        <g stroke="#6b7080" stroke-width="1">
+          <rect x="160" y="2" width="56" height="11" rx="2"/><rect x="160" y="16" width="56" height="11" rx="2"/>
+          <rect x="160" y="44" width="56" height="11" rx="2"/><rect x="160" y="58" width="56" height="11" rx="2"/>
+          <rect x="160" y="72" width="56" height="11" rx="2"/><rect x="160" y="86" width="56" height="11" rx="2"/>
+        </g>
+        <rect x="160" y="30" width="56" height="11" rx="2" stroke="#c2352b" stroke-width="1.6" fill="rgba(255,140,185,.4)"/>
+        <rect x="160" y="100" width="56" height="11" rx="2" stroke="#c2352b" stroke-width="1.6" fill="rgba(255,140,185,.4)"/>
+        <path d="M114 55 Q138 50 157 36 M151 33 L158 36 L153 41" stroke="#c2352b" stroke-width="1.5"/>
+        <path d="M114 55 Q138 70 157 105 M150 102 L158 106 L156 98" stroke="#c2352b" stroke-width="1.5"/>
+        <path d="M114 55 L158 8 M114 55 L158 22 M114 55 L158 50 M114 55 L158 64 M114 55 L158 78 M114 55 L158 92" stroke="#c8c8d0" stroke-width="0.7" stroke-dasharray="2 2"/>
       </g>
-      <g font-size="8.5"><text x="30" y="54" text-anchor="end">fox</text><text x="30" y="72" text-anchor="end">dog</text><text x="30" y="90" text-anchor="end">bear</text>
-      <text x="146" y="54" text-anchor="end">fox</text><text x="146" y="72" text-anchor="end">dog</text><text x="146" y="90" text-anchor="end">bear</text></g>
-      <text x="72" y="38" font-size="10" text-anchor="middle" fill="#c9701c">low T: sharp</text>
-      <text x="188" y="38" font-size="10" text-anchor="middle" fill="#2350a8">high T: flat</text>
-      <text x="118" y="70" font-size="11" class="cv" fill="#6b7080" text-anchor="middle">vs</text>
+      <text x="24" y="59" text-anchor="middle" font-size="9">token</text>
+      <text x="92" y="59" text-anchor="middle" font-size="9" fill="#6a3d9a">router</text>
+      <text x="188" y="39" text-anchor="middle" font-size="7.5" fill="#c2352b">expert 3</text>
+      <text x="188" y="109" text-anchor="middle" font-size="7.5" fill="#c2352b">expert 8</text>
+      <text x="222" y="58" font-size="10" class="cv" fill="#6b7080">8 experts,</text>
+      <text x="222" y="70" font-size="10" class="cv" fill="#6b7080">2 used</text>
+      <text x="4" y="100" font-size="10" class="cv" fill="#6a3d9a">per token, per layer</text>
     </svg>
-    <table class="h" style="flex: 1;">
-      <tr><td><b>Greedy</b></td><td>always the top token: consistent, boring</td></tr>
-      <tr><td><b class="c-orange">Temperature</b></td><td>softmax(logits / T). Low = predictable (0 &asymp; greedy), high = creative</td></tr>
-      <tr><td><b class="c-orange">Top-k</b></td><td>keep the k best logits (50&ndash;500); also saves compute</td></tr>
-      <tr><td><b class="c-orange">Top-p</b></td><td>keep tokens until probability adds up to p (0.9&ndash;0.95); adapts to confidence</td></tr>
-      <tr><td><b>Stop</b></td><td>max tokens, stop words or <b>EOS</b></td></tr>
-      <tr><td><b>Logprobs</b></td><td>logs avoid underflow (log 0.01 = &minus;2); often hidden by providers</td></tr>
-    </table>
+    <div style="flex: 1;">
+      <div class="small"><b>Sparse</b> = many zero weights: 7B at 90% sparse &rarr; only 700M non-zero &rarr; a big sparse model can need <b>less compute</b> than a small dense one.</div>
+      <div class="small mt4"><b class="c-purple">MoE</b>: parameters split into <b>experts</b>; a <b>router</b> sends each token, at each layer, to a few of them.</div>
+      <div class="sticky pink small mt6"><b>Mixtral 8x7B</b>: 8 &times; 7B = 56B, but shared parts &rarr; <b>46.7B</b> total. 2 experts per token &rarr; only <span class="hl">12.9B active</span> &rarr; speed + cost of a 12.9B model.<br><span class="tiny">Saves compute, not memory: all experts stay loaded.</span></div>
+    </div>
   </div>
 </div>
 

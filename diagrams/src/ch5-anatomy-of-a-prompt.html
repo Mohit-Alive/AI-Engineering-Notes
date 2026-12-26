@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+@page { size: 660pt 290pt; margin: 0 }
+.flow { display: grid; grid-template-columns: 1fr 16pt 1fr 16pt 1.55fr; margin-top: 12pt; align-items: stretch; }
+.colh { font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4pt; }
+.stack { display: flex; flex-direction: column; gap: 6pt; height: 100%; }
+.part { border-radius: 5pt; border: 0.8pt solid; padding: 5pt 7pt; flex: 1; }
+.part .t { font-weight: 600; font-size: 8.6pt; }
+.part .d { font-family: "Roboto Serif"; font-size: 7.1pt; color: var(--muted); line-height: 1.28; margin-top: 1pt; }
+.p1 { border-color: var(--teal-m); background: var(--teal-xl); } .p1 .t { color: var(--teal-d); }
+.p2 { border-color: var(--ochre-m); background: var(--ochre-xl); } .p2 .t { color: var(--ochre-d); }
+.p3 { border-color: var(--plum-m); background: var(--plum-xl); } .p3 .t { color: var(--plum-d); }
+.who { margin-top: 3pt; display: inline-block; border-radius: 99pt; padding: 1pt 6pt; font-size: 6.6pt; font-weight: 600; }
+.p1 .who { background: var(--teal-l); color: var(--teal-d); } .p3 .who { background: var(--plum-l); color: var(--plum-d); }
+.arr { display: flex; align-items: center; justify-content: center; }
+.code { border-radius: 5pt; border: 0.8pt solid var(--slate-m); background: var(--slate-xl); padding: 7pt 8pt; font-family: "Roboto Serif"; font-size: 7pt; line-height: 1.5; height: 100%; }
+.code .tok { background: var(--slate-l); color: var(--slate-d); border-radius: 2pt; padding: 0 2pt; font-family: "Lexend"; font-size: 6.5pt; }
+.code .sys { background: var(--teal-l); color: var(--teal-d); border-radius: 2pt; padding: 0 2pt; }
+.code .usr { background: var(--plum-l); color: var(--plum-d); border-radius: 2pt; padding: 0 2pt; }
+.code .cap { font-family: "Lexend"; font-weight: 600; font-size: 8.6pt; color: var(--slate-d); margin-bottom: 2pt; }
+.code .foot { font-family: "Lexend"; font-size: 6.8pt; color: var(--muted); margin-top: 5pt; line-height: 1.35; }
+.note { margin-top: 12pt; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; }
+.note > div { font-family: "Roboto Serif"; font-size: 7.3pt; line-height: 1.32; color: var(--muted); border-left: 1.6pt solid var(--rule); padding-left: 6pt; }
+.note b { font-family: "Lexend"; color: var(--ink); font-weight: 600; }
+.curve { display: flex; gap: 6pt; align-items: center; }
+</style></head>
+<body><div class="frame">
+  <div class="title">From prompt parts to what the model actually reads</div>
+  <div class="subtitle">You write parts; the API splits them into a system and a user prompt; the model's chat template joins them into one sequence of tokens.</div>
+
+  <div class="flow">
+    <div>
+      <div class="colh">1. Parts of a prompt</div>
+      <div class="stack" style="height: calc(100% - 14pt);">
+        <div class="part p1"><div class="t">Task description</div><div class="d">What to do, the role to play, the output format</div></div>
+        <div class="part p2"><div class="t">Examples (shots)</div><div class="d">0 = zero-shot, a few = few-shot. Can go in either prompt</div></div>
+        <div class="part p3"><div class="t">The task</div><div class="d">The concrete question, document or text to work on</div></div>
+      </div>
+    </div>
+    <div class="arr"><svg width="13" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div>
+      <div class="colh">2. API messages</div>
+      <div class="stack" style="height: calc(100% - 14pt);">
+        <div class="part p1"><div class="t">System prompt</div><div class="d">"You're an experienced real estate agent... answer succinctly and professionally."</div><span class="who">written by the app developer</span></div>
+        <div class="part p3"><div class="t">User prompt</div><div class="d">"Context: [disclosure.pdf]<br>Question: Summarize the noise complaints."</div><span class="who">written by the end user</span></div>
+      </div>
+    </div>
+    <div class="arr"><svg width="13" height="10"><path d="M1 5 H8" stroke="#3c3c3c" stroke-width="1"/><path d="M7 1.5 L11.5 5 L7 8.5 Z" fill="#3c3c3c"/></svg></div>
+    <div>
+      <div class="colh">3. Chat template (Llama 3 chat) &rarr; one input</div>
+      <div class="code" style="height: calc(100% - 14pt);">
+        <span class="tok">&lt;|begin_of_text|&gt;</span><br>
+        <span class="tok">&lt;|start_header_id|&gt;</span>system<span class="tok">&lt;|end_header_id|&gt;</span><br>
+        <span class="sys">You're an experienced real estate agent...</span><span class="tok">&lt;|eot_id|&gt;</span><br>
+        <span class="tok">&lt;|start_header_id|&gt;</span>user<span class="tok">&lt;|end_header_id|&gt;</span><br>
+        <span class="usr">Context: [disclosure.pdf] Question: ...</span><span class="tok">&lt;|eot_id|&gt;</span><br>
+        <span class="tok">&lt;|start_header_id|&gt;</span>assistant<span class="tok">&lt;|end_header_id|&gt;</span>
+        <div class="foot">Each <span class="tok">&lt;|...|&gt;</span> span is a single token. The template is set by the model's developers and changes between models and versions. Llama 2 chat used a different one:</div>
+        <div style="margin-top: 3pt;"><span class="tok">&lt;s&gt;[INST] &lt;&lt;SYS&gt;&gt;</span> <span class="sys">Translate the text below into French</span> <span class="tok">&lt;&lt;/SYS&gt;&gt;</span> <span class="usr">How are you?</span> <span class="tok">[/INST]</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div><b>Wrong template = silent failure.</b> An extra new line or the wrong format can change behavior a lot, yet the output still looks reasonable. Print the final prompt before you send it.</div>
+    <div><b>Why a system prompt can help.</b> It comes first, and the model may be post-trained to give it priority (the instruction hierarchy). Otherwise the model treats it like any other text.</div>
+    <div class="curve">
+      <svg width="62" height="40" viewBox="0 0 62 40"><path d="M3 2 V36 H60" stroke="#b9b6ae" stroke-width="0.8" fill="none"/><path d="M6 6 Q31 46 57 8" stroke="#1f5f5b" stroke-width="1.6" fill="none"/><text x="6" y="34" font-size="5.5" fill="#5d5d66" font-family="Lexend">start</text><text x="20" y="5" font-size="5.5" fill="#5d5d66" font-family="Lexend">found</text><text x="47" y="34" font-size="5.5" fill="#5d5d66" font-family="Lexend">end</text></svg>
+      <span><b>Position matters.</b> Models find information at the start and end of a long prompt much more reliably than in the middle (needle-in-a-haystack tests).</span>
+    </div>
+  </div>
+</div></body></html>

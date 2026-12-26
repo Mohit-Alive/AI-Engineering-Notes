@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 15pt; }
+table.h td:first-child { white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 / page 5 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 2</span> &nbsp;continued: test-time compute, structure &amp; hallucination</h1>
+
+<!-- A: test-time compute -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">Test-time compute</h2> <span class="small">&nbsp; generate <b>many</b> answers, keep the <b>best</b>. 2 outputs &asymp; 2&times; cost</span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 168pt;">
+      <svg class="ill" width="168pt" height="96pt" viewBox="0 0 168 96">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="36" width="40" height="22" rx="4" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.35)"/>
+          <path d="M42 47 L80 9 M42 47 L80 28 M42 47 L80 47 M42 47 L80 66 M42 47 L80 85" stroke="#6b7080" stroke-width="1"/>
+          <rect x="82" y="1" width="36" height="15" rx="3" stroke="#6b7080" stroke-width="1"/>
+          <rect x="82" y="20" width="36" height="15" rx="3" stroke="#6b7080" stroke-width="1"/>
+          <rect x="82" y="39" width="36" height="15" rx="3" stroke="#2c7a4b" stroke-width="1.8" fill="rgba(120,222,130,.35)"/>
+          <rect x="82" y="58" width="36" height="15" rx="3" stroke="#6b7080" stroke-width="1"/>
+          <rect x="82" y="77" width="36" height="15" rx="3" stroke="#6b7080" stroke-width="1"/>
+          <path d="M120 47 H140 M134 42 L141 47 L134 52" stroke="#2c7a4b" stroke-width="1.4"/>
+        </g>
+        <text x="22" y="51" text-anchor="middle" font-size="9">prompt</text>
+        <text x="100" y="12" text-anchor="middle" font-size="8">0.41</text><text x="100" y="31" text-anchor="middle" font-size="8">0.62</text>
+        <text x="100" y="50" text-anchor="middle" font-size="8" fill="#2c7a4b">0.93</text>
+        <text x="100" y="69" text-anchor="middle" font-size="8">0.55</text><text x="100" y="88" text-anchor="middle" font-size="8">0.20</text>
+        <text x="144" y="44" font-size="10" class="cv" fill="#2c7a4b">pick</text>
+        <text x="144" y="56" font-size="10" class="cv" fill="#2c7a4b">best</text>
+      </svg>
+      <div class="tiny">generate: independent (<b>best-of-N</b>) or <b>beam search</b> (keep the top few partial answers). Vary temperature for <b>diversity</b>.</div>
+    </div>
+    <table class="h" style="flex: 1;">
+      <tr><th class="c-blue">pick by</th><th>how</th></tr>
+      <tr><td><b class="c-blue">Avg logprob</b></td><td>p(I love food) = 0.2 &times; 0.1 &times; 0.3; in logs a <b>sum</b>. Average it so long answers aren't punished (OpenAI <span class="mono">best_of</span>)</td></tr>
+      <tr><td><b class="c-blue">Verifier / RM</b></td><td>score each output (Stitch Fix, Grab, Nextdoor)</td></tr>
+      <tr><td><b class="c-blue">Most common</b></td><td><b>self-consistency</b>: Gemini sampled 32 answers per MMLU question</td></tr>
+      <tr><td><b class="c-blue">Heuristics</b></td><td>shortest answer; keep going until the SQL is valid</td></tr>
+      <tr><td><b class="c-blue">First valid</b></td><td>run in parallel, show the first that finishes: cuts <b>latency</b></td></tr>
+    </table>
+  </div>
+  <div class="row mt4" style="gap: 12pt; align-items: center;">
+    <svg class="ill" width="150pt" height="60pt" viewBox="0 0 150 60">
+      <g class="hand" fill="none" stroke-linecap="round">
+        <path d="M14 2 V50 H146" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M16 46 Q50 10 92 10 Q118 10 140 30" stroke="#2350a8" stroke-width="1.6"/>
+        <path d="M92 4 V50" stroke="#c2352b" stroke-width="1" stroke-dasharray="2 2"/>
+      </g>
+      <text x="92" y="58" font-size="8" text-anchor="middle" fill="#c2352b">~400</text>
+      <text x="140" y="58" font-size="7.5" text-anchor="end"># samples</text>
+      <text x="8" y="28" font-size="7.5" transform="rotate(-90 8 28)" text-anchor="middle">solved</text>
+    </svg>
+    <ul class="d small" style="flex: 1;">
+      <li><b>OpenAI</b>: a verifier = like a <b>~30&times; bigger model</b> (100M + verifier &asymp; 3B). Gains peaked at ~400 samples: more samples, more <span class="hl" data-h="p">outputs that fool the verifier</span>. Stanford ("Monkey Business"): kept rising log-linearly to 10,000</li>
+      <li><b>DeepMind</b>: scaling test-time compute can beat scaling parameters. Nobody samples 400 in production: too costly</li>
+      <li>the <b>less robust</b> the model, the more it helps (image read 50% of the time &rarr; 3 tries fixed most)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- B: structured outputs -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Structured outputs</h2> <span class="small">&nbsp; 1) the task needs it: <b>text-to-SQL</b>, regex, <b>classification</b> &nbsp;2) a <b>program</b> reads it: JSON email, <b>agent tool calls</b></span>
+  <div class="row mt4" style="gap: 9pt; align-items: stretch;">
+    <div style="flex: 2.75; display: flex; flex-direction: column;">
+      <div class="row" style="gap: 7pt; align-items: stretch; flex: 1;">
+        <div class="box small" data-box="orange" data-dash style="flex: 0.95;"><b class="c-orange">Prompting</b><br>ask + examples; optional <b>AI judge</b> checks<br><span class="tiny c-grey">easy, not guaranteed; judge adds cost</span></div>
+        <div class="box small" data-box="orange" data-dash style="flex: 1;"><b class="c-orange">Post-processing</b><br><b>scripts</b> fix repeat slips (missing bracket)<br><span class="tiny c-grey">LinkedIn YAML: 90% &rarr; 99.99%</span></div>
+        <div class="box small" data-box="orange" data-dash style="flex: 0.8;"><b class="c-orange">Test-time</b><br>regenerate until it fits</div>
+      </div>
+      <div class="cav c-orange center" style="font-size: 12.5pt; border-top: 1.3pt solid var(--orange); margin-top: 4pt;">bandages: model is nearly there</div>
+    </div>
+    <div style="flex: 2.3; display: flex; flex-direction: column;">
+      <div class="row" style="gap: 7pt; align-items: stretch; flex: 1;">
+        <div class="box small" data-box="purple" style="flex: 1.2;"><b class="c-purple">Constrained sampling</b><br>mask logits by a <b>grammar</b>
+          <div class="mt2"><span class="chip" data-box="green">{</span><span class="chip" data-box="green">"name"</span><span class="chip strike">Sure!</span></div><span class="tiny c-grey">one grammar per format; adds latency</span></div>
+        <div class="box small" data-box="purple" style="flex: 1.1;"><b class="c-purple">Finetuning</b><br>train on the format, or a <b>classifier head</b> (feature-based transfer)<br><span class="tiny c-grey">most effective + general</span></div>
+      </div>
+      <div class="cav c-purple center" style="font-size: 12.5pt; border-top: 1.3pt solid var(--purple); margin-top: 4pt;">intensive treatment</div>
+    </div>
+  </div>
+  <div class="tiny mt2"><b>JSON mode</b> guarantees valid JSON only, not the right content, and it can still be <b>cut off</b> at max tokens. Tools: guidance, outlines, instructor, llama.cpp. LinkedIn picked YAML: fewer tokens than JSON.</div>
+</div>
+
+<!-- C: inconsistency + hallucination -->
+<div class="sec">
+  <h2 class="c-red ul" data-u="red">Probabilistic &rarr; 2 problems</h2> <span class="small">&nbsp; "best cuisine?" Vietnamese 70%, Italian 30% &rarr; answers vary. Non-zero probability = can be said</span>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div style="width: 170pt;">
+      <h3 class="c-orange">1. Inconsistency</h3>
+      <svg class="ill mt2" width="170pt" height="46pt" viewBox="0 0 170 46">
+        <g class="hand" fill="none" stroke-linecap="round">
+          <rect x="2" y="13" width="56" height="20" rx="4" stroke="#1d2742" stroke-width="1.2"/>
+          <path d="M58 23 L84 9 M58 23 L84 37" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="86" y="1" width="80" height="16" rx="4" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.25)"/>
+          <rect x="86" y="29" width="80" height="16" rx="4" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.25)"/>
+        </g>
+        <text x="30" y="27" text-anchor="middle" font-size="8.5">"score essay"</text>
+        <text x="126" y="12" text-anchor="middle" font-size="8.5">"3 / 5"</text>
+        <text x="126" y="40" text-anchor="middle" font-size="8.5">"5 / 5"</text>
+      </svg>
+      <div class="tiny mt2">same input &rarr; different outputs; one capital letter &rarr; very different output</div>
+      <div class="small mt4"><b>Fix</b>: cache, fix temperature / top-p / top-k + <b>seed</b>. Hardware still differs &rarr; never 100%. Different inputs: good prompts (Ch 5) + <b>memory</b> (Ch 6).</div>
+    </div>
+    <div style="flex: 1;">
+      <h3 class="c-red">2. Hallucination</h3> <span class="small">not grounded in fact; sampling alone can't explain it</span>
+      <table class="h mt2">
+        <tr><th class="c-red">why?</th><th>idea</th><th>fix</th></tr>
+        <tr><td><b>Self-delusion</b><br><span class="tiny c-grey">DeepMind, 2021</span></td><td>can't tell <b>given</b> data from its <b>own</b> output: "Chip Huyen is an architect." becomes a fact. <b>Snowballs</b>: shampoo seen as milk &rarr; milk ingredients</td><td>RL: prompt = observation, tokens = actions; factual + counterfactual data</td></tr>
+        <tr><td><b>Knowledge<br>mismatch</b><br><span class="tiny c-grey">Leo Gao; Schulman</span></td><td>in <b>SFT</b> it copies labelers who know more &rarr; learns to make things up</td><td>retrieve / cite sources; reward that punishes made-up answers</td></tr>
+      </table>
+      <div class="tiny mt2">self-delusion blames <b>self-supervision</b>; mismatch blames <b>supervision</b>. They complement each other.</div>
+    </div>
+  </div>
+  <div class="small mt4">InstructGPT: RLHF made hallucination <b>worse</b> than SFT, yet people preferred it. Prompt: <i>"if unsure, say 'Sorry, I don't know'"</i>; shorter answers. Detecting it: <b>Ch 4</b>; first defense: an <span class="hl">evaluation pipeline</span> (<b>Ch 3</b>).</div>
+</div>
+
+<!-- D: must remember -->
+<div class="sticky green" style="margin-top: 12pt;">
+  <div class="note c-green" style="font-size: 16pt; font-weight: 700;">Must remember for Ch 2</div>
+  <div class="grid small mt2" style="grid-template-columns: 1fr 1fr; gap: 2pt 16pt;">
+    <div>1. Data decides weak spots: low-resource languages are worse + cost more tokens.</div>
+    <div>2. Attention = softmax(QK<sup>T</sup>/&radic;d)V; prefill parallel, decode serial.</div>
+    <div>3. MoE: few experts per token, saves compute not memory.</div>
+    <div>4. Scale = params, tokens, FLOPs; 7B &times; 2 bytes = 14 GB.</div>
+    <div>5. Chinchilla: <b>~20 tokens per parameter</b>.</div>
+    <div>6. Pre-train &rarr; SFT &rarr; RLHF (reward model + PPO) or DPO.</div>
+    <div>7. Temperature, top-k, top-p trade creativity vs consistency.</div>
+    <div>8. Hallucination: self-delusion + knowledge mismatch.</div>
+  </div>
+</div>
+
+</div></body></html>

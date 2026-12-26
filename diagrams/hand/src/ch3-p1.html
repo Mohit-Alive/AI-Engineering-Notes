@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 14pt; }
+.fx sup { font-size: 62%; vertical-align: 0.55em; line-height: 0; }
+.op { width: 38pt; font-size: 7pt; line-height: 1.1; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 / page 1 of 5">
+
+<h1><span class="ch">Ch 3</span> &nbsp;Evaluation Methodology</h1>
+<div class="sub">AI Engineering, Chip Huyen &nbsp;&mdash;&nbsp; revision notes</div>
+
+<!-- A: five parts -->
+<div class="sec row" style="gap: 7pt; align-items: stretch;">
+  <div class="box small center" data-box="red" data-fill="rgba(255,140,185,.16)" style="flex: 1;"><b class="c-red big">1. Challenges</b><br>why FMs are hard to grade</div>
+  <div class="box small center" data-box="blue" data-fill="rgba(110,190,255,.18)" style="flex: 1;"><b class="c-blue big">2. LM metrics</b><br>entropy, PPL, BPB</div>
+  <div class="box small center" data-box="green" data-fill="rgba(120,222,130,.18)" style="flex: 1;"><b class="c-green big">3. Exact eval</b><br>correctness, similarity</div>
+  <div class="box small center" data-box="orange" data-fill="rgba(255,176,90,.2)" style="flex: 1;"><b class="c-orange big">4. AI as a judge</b><br>subjective</div>
+  <div class="box small center" data-box="purple" data-fill="rgba(180,150,230,.18)" style="flex: 1;"><b class="c-purple big">5. Comparative</b><br>rank by matches</div>
+</div>
+
+<!-- B: why evaluate -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div class="sticky pink small" style="width: 196pt;">
+    <b class="c-red" style="font-size: 10.5pt;">Real AI failures</b>
+    <ul class="d mt2">
+      <li>a man took his own life after a chatbot encouraged him</li>
+      <li>lawyers filed evidence an AI <b>made up</b></li>
+      <li><b>Air Canada</b> paid damages: its bot gave a passenger false info</li>
+    </ul>
+  </div>
+  <div style="flex: 1;">
+    <div class="note c-blue" style="font-size: 14pt;">Evaluation = <span class="hl">biggest hurdle</span> from demo &rarr; product</div>
+    <ul class="d small mt2">
+      <li>goal: <b>reduce risk</b> + <b>find opportunities</b></li>
+      <li>first find <b>where the system fails</b>, then design evals around it</li>
+      <li>can take <b>most of the dev effort</b></li>
+    </ul>
+    <div class="row mt4" style="gap: 10pt; align-items: center;">
+      <span class="chip strike">word of mouth</span><span class="chip strike">vibe check</span>
+      <span class="cav" style="font-size: 14pt;">&rarr;</span>
+      <span class="chip" data-box="green" data-fill="hl-g">systematic evaluation</span>
+    </div>
+  </div>
+</div>
+
+<!-- C: challenges -->
+<div class="sec">
+  <h2 class="c-red ul" data-u="red">1. Why foundation models are hard to evaluate</h2>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <table class="h" style="width: 262pt;">
+      <tr><td><b class="c-red">Smarter = harder</b></td><td>can't judge by how it <i>sounds</i>: fact-check, reason, need experts. (1st-grade math vs PhD proof; check a summary &rarr; read the book)</td></tr>
+      <tr><td><b class="c-red">Open-ended</b></td><td>many right answers, no fixed label list to compare with</td></tr>
+      <tr><td><b class="c-red">Black box</b></td><td>no architecture / data / training details &rarr; judge outputs only</td></tr>
+      <tr><td><b class="c-red">Benchmarks saturate</b></td><td>a perfect score = useless benchmark (see &rarr;)</td></tr>
+      <tr><td><b class="c-red">Wider scope</b></td><td>also <b>discover</b> new abilities, maybe beyond humans</td></tr>
+    </table>
+    <div style="flex: 1;">
+      <svg class="ill" width="214pt" height="98pt" viewBox="0 0 214 98">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 84 H210" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M8 81 V87 M36 81 V87 M64 81 V87 M92 81 V87 M120 81 V87 M148 81 V87 M176 81 V87 M204 81 V87" stroke="#1d2742" stroke-width="0.9"/>
+          <rect x="8" y="26" width="28" height="15" rx="3" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.3)"/>
+          <rect x="36" y="26" width="46" height="15" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+          <rect x="92" y="44" width="28" height="15" rx="3" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.3)"/>
+          <rect x="120" y="44" width="56" height="15" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+          <rect x="64" y="62" width="34" height="15" rx="3" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.3)"/>
+          <path d="M98 69.5 H176" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 2"/>
+          <rect x="176" y="62" width="36" height="15" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+        </g>
+        <text x="22" y="37" text-anchor="middle" font-size="7.5">GLUE</text>
+        <text x="59" y="37" text-anchor="middle" font-size="7.5">SuperGLUE</text>
+        <text x="106" y="55" text-anchor="middle" font-size="6.6">NatInst</text>
+        <text x="148" y="55" text-anchor="middle" font-size="6.8">Super-NatInst</text>
+        <text x="81" y="73" text-anchor="middle" font-size="7.5">MMLU</text>
+        <text x="194" y="73" text-anchor="middle" font-size="6.8">MMLU-Pro</text>
+        <text x="8" y="95" text-anchor="middle" font-size="7">2018</text><text x="64" y="95" text-anchor="middle" font-size="7">2020</text>
+        <text x="120" y="95" text-anchor="middle" font-size="7">2022</text><text x="176" y="95" text-anchor="middle" font-size="7">2024</text>
+        <text x="4" y="12" font-size="9.5" class="cv" style="fill:#c2352b">old benchmark (red) replaced by a harder one (green)</text>
+        <text x="86" y="37" font-size="8.5" class="cv" style="fill:#c2352b">GLUE: ~1 year!</text>
+      </svg>
+
+      <div class="tiny c-grey">saturated = models hit a perfect score, so it can't separate them</div>
+      <div class="sticky blue tiny mt6"><b>Investment lags.</b> Eval papers: ~2 &rarr; ~35 / month (H1 2023), yet few eval <b>tools</b> vs modeling, training, orchestration. Many teams just <b>eyeball</b> results or use ad hoc go-to prompts.</div>
+    </div>
+  </div>
+</div>
+
+<!-- D: LM metrics -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">2. Language modeling metrics</h2> <span class="small">&nbsp; most FMs have an <b>LM inside</b>; its quality tracks downstream performance</span>
+  <div class="row mt2" style="gap: 8pt; align-items: center;">
+    <span class="chip" data-box="blue">cross entropy</span><span class="chip" data-box="blue">perplexity</span><span class="chip" data-box="blue">BPC</span><span class="chip" data-box="blue">BPB</span>
+    <span class="note c-red" style="font-size: 13pt;">&larr; all related: know one, compute the others. Lower = better.</span>
+  </div>
+
+  <div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+    <div style="width: 236pt;">
+      <h3 class="c-blue">Entropy = info per token</h3>
+      <svg class="ill mt2" width="236pt" height="92pt" viewBox="0 0 236 92">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="4" width="64" height="30" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.3)"/>
+          <rect x="6" y="34" width="64" height="30" stroke="#2350a8" stroke-width="1.3"/>
+          <path d="M80 34 H120 M114 29 L121 34 L114 39" stroke="#1d2742" stroke-width="1.2"/>
+          <rect x="132" y="4" width="32" height="30" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.3)"/>
+          <rect x="164" y="4" width="32" height="30" stroke="#6a3d9a" stroke-width="1.3"/>
+          <rect x="132" y="34" width="32" height="30" stroke="#6a3d9a" stroke-width="1.3"/>
+          <rect x="164" y="34" width="32" height="30" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.3)"/>
+        </g>
+        <text x="38" y="23" text-anchor="middle" font-size="9">upper</text><text x="38" y="53" text-anchor="middle" font-size="9">lower</text>
+        <text x="148" y="23" text-anchor="middle" font-size="8">00</text><text x="180" y="23" text-anchor="middle" font-size="8">01</text>
+        <text x="148" y="53" text-anchor="middle" font-size="8">10</text><text x="180" y="53" text-anchor="middle" font-size="8">11</text>
+        <text x="38" y="77" text-anchor="middle" font-size="9" style="fill:#2350a8">2 tokens = 1 bit</text>
+        <text x="38" y="89" text-anchor="middle" font-size="8" style="fill:#6b7080">entropy 1</text>
+        <text x="164" y="77" text-anchor="middle" font-size="9" style="fill:#6a3d9a">4 tokens = 2 bits</text>
+        <text x="164" y="89" text-anchor="middle" font-size="8" style="fill:#6b7080">entropy 2</text>
+        <text x="100" y="26" text-anchor="middle" font-size="9" class="cv" style="fill:#c2352b">more info</text>
+        <text x="100" y="50" text-anchor="middle" font-size="9" class="cv" style="fill:#c2352b">harder to</text>
+        <text x="100" y="60" text-anchor="middle" font-size="9" class="cv" style="fill:#c2352b">predict</text>
+      </svg>
+      <div class="small mt2">Higher entropy &rarr; each token carries <b>more info</b>, needs <b>more bits</b>, is <span class="hl" data-h="p">harder to predict</span>. If I can predict exactly what you'll say, it carries no new info.</div>
+    </div>
+    <div style="flex: 1;">
+      <h3 class="c-blue">Cross entropy</h3> <span class="small">how hard it is for the model to predict the next token in <b>this</b> data</span>
+      <div class="box mt6 center" data-box="blue" data-fill="rgba(110,190,255,.12)" style="padding: 8pt 6pt;">
+        <div class="cav" style="font-size: 20pt; line-height: 1;"><span id="ce">H(P,Q)</span> = <span id="hp" class="c-green">H(P)</span> + <span id="kl" class="c-red">D<sub>KL</sub>(P&#8214;Q)</span></div>
+      </div>
+      <div class="row mt8" style="gap: 8pt;">
+        <div class="tiny" style="flex: 1;"><b class="c-green">H(P)</b> = the data's own entropy (how predictable the data is). P = true distribution</div>
+        <div class="tiny" style="flex: 1;"><b class="c-red">KL divergence</b> = how far the model's Q is from P</div>
+      </div>
+      <ul class="d small mt6">
+        <li>training <b>minimizes</b> it; perfect model &rarr; KL = 0 &rarr; CE = H(P)</li>
+        <li><b>not symmetric</b>: H(P,Q) &ne; H(Q,P)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row mt10" style="gap: 14pt; align-items: flex-start;">
+    <div style="width: 236pt;">
+      <h3 class="c-blue">Bits-per-char (BPC) &amp; bits-per-byte (BPB)</h3>
+      <div class="tiny c-grey">tokenizers differ, so "bits per token" can't be compared across models</div>
+      <div class="row mt6" style="gap: 0; align-items: center;">
+        <div class="box center tiny" data-box="ink" style="width: 50pt; padding: 3pt;"><span class="cav" style="font-size: 16pt;">6</span><br>bits / token</div>
+        <div class="op center c-red">&divide; 2<br>chars per<br>token</div>
+        <div class="box center tiny" data-box="blue" style="width: 50pt; padding: 3pt;"><span class="cav c-blue" style="font-size: 16pt;">3</span><br>BPC</div>
+        <div class="op center c-red">&divide; &#8541;<br>byte per<br>char</div>
+        <div class="box center tiny" data-box="green" data-fill="hl-g" style="width: 50pt; padding: 3pt;"><span class="cav c-green" style="font-size: 16pt;">3.43</span><br>BPB</div>
+      </div>
+      <ul class="d small mt6">
+        <li>ASCII = 7 bits = &#8541; byte per char; UTF-8 = 8 to 32 bits &rarr; BPC varies, <b>BPB is the standard</b></li>
+        <li>CE = <b>compression</b>: BPB 3.43 &rarr; each 8-bit byte fits in 3.43 bits &rarr; text shrinks to <span class="hl">&lt; half</span></li>
+      </ul>
+    </div>
+    <div style="flex: 1;">
+      <h3 class="c-blue">Perplexity (PPL)</h3> <span class="small">= exponential of cross entropy = <b>uncertainty</b></span>
+      <div class="row mt4" style="gap: 10pt; align-items: center;">
+        <div class="box center" data-box="purple" data-fill="rgba(180,150,230,.14)" style="padding: 5pt 8pt;"><div class="cav fx" style="font-size: 17pt; line-height: 1.05;">PPL = 2<sup>H(P,Q)</sup></div><div class="tiny c-grey">in bits</div></div>
+        <div class="box center" data-box="purple" style="padding: 5pt 8pt;"><div class="cav fx" style="font-size: 17pt; line-height: 1.05;">or &nbsp;e<sup>H(P,Q)</sup></div><div class="tiny c-grey">in nats (PyTorch, TF)</div></div>
+      </div>
+      <ul class="d small mt6">
+        <li>~ how many tokens it's <b>choosing among</b>: square (b), 2 bits &rarr; &nbsp;&nbsp;<span class="circ" data-c="purple">PPL 4</span></li>
+        <li>PPL 3 &asymp; 1-in-3 chance of the right token. Vocab = 10Ks to 100Ks &rarr; <b>very good</b></li>
+        <li>bits vs nats confusion &rarr; people report <b>PPL</b> instead of CE</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row mt12" style="gap: 14pt; align-items: center;">
+    <div class="box" data-box="blue" data-fill="rgba(110,190,255,.1)" style="flex: 1; padding: 6pt 10pt;">
+      <div class="small"><b class="c-blue">Perplexity of a text</b> x<sub>1</sub> &hellip; x<sub>n</sub> (from the model's token probabilities):</div>
+      <div class="cav fx mt2" style="font-size: 15.5pt; line-height: 1.15;">PPL = ( 1 / P(x<sub>1</sub>, &hellip;, x<sub>n</sub>) )<sup>1/n</sup> = ( &prod; 1 / P(x<sub>i</sub> | x<sub>1</sub> &hellip; x<sub>i&minus;1</sub>) )<sup>1/n</sup></div>
+    </div>
+    <div class="sticky small" style="width: 150pt;"><b class="c-red">Needs logprobs!</b><br>Many commercial APIs hide them (Ch 2), so you can't always compute PPL.</div>
+  </div>
+</div>
+
+</div></body></html>

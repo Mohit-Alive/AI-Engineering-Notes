@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../hand.css"><script src="../sketch.js"></script>
+<style>
+.sec { margin-top: 12pt; }
+.dlg { font-family: "Patrick Hand"; font-size: 8.2pt; line-height: 1.22; }
+table.sp td { font-size: 8.2pt; padding: 1pt 5pt; }
+table.sp th { font-size: 11.5pt; padding: 0 5pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 4 / page 5 of 5">
+
+<h1 style="font-size: 22pt;"><span class="ch">Ch 4</span> &nbsp;continued: design your evaluation pipeline</h1>
+
+<!-- step 1 -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">Step 1. Evaluate every component</h2> <span class="small">&nbsp; end-to-end <b>and</b> each intermediate output, or you can't tell where it broke</span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="width: 300pt;">
+      <svg class="ill" width="300pt" height="62pt" viewBox="0 0 300 62">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8 H26 L34 16 V40 H4 Z" stroke="#1d2742" stroke-width="1.2" fill="#fff"/>
+          <path d="M40 24 H52 M47 20 L53 24 L47 28" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="56" y="12" width="70" height="24" rx="4" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.2)"/>
+          <path d="M126 24 H138 M133 20 L139 24 L133 28" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="142" y="12" width="82" height="24" rx="4" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.2)"/>
+          <path d="M224 24 H236 M231 20 L237 24 L231 28" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="240" y="14" width="56" height="20" rx="4" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.25)"/>
+        </g>
+        <text x="19" y="30" text-anchor="middle" font-size="7.5">resume</text>
+        <text x="91" y="27" text-anchor="middle" font-size="8">PDF &rarr; text</text>
+        <text x="183" y="27" text-anchor="middle" font-size="8">text &rarr; employer</text>
+        <text x="268" y="28" text-anchor="middle" font-size="8">"Acme Corp"</text>
+        <text x="91" y="50" text-anchor="middle" font-size="9" class="cv" fill="#2350a8">similarity to the</text>
+        <text x="91" y="60" text-anchor="middle" font-size="9" class="cv" fill="#2350a8">true text</text>
+        <text x="183" y="50" text-anchor="middle" font-size="9" class="cv" fill="#2350a8">accuracy, given</text>
+        <text x="183" y="60" text-anchor="middle" font-size="9" class="cv" fill="#2350a8">correct text</text>
+      </svg>
+      <table class="h mt2">
+        <tr><td style="white-space: nowrap;"><b class="c-blue">Turn-based</b></td><td class="tiny">quality of <b>each output</b> (a turn may hold several internal steps)</td></tr>
+        <tr><td style="white-space: nowrap;"><b class="c-blue">Task-based</b></td><td class="tiny">was the <b>task done</b>, in how many turns? <span class="hl" data-h="b">matters more</span> (2 turns &ne; 20), but task boundaries in a chat are fuzzy</td></tr>
+      </table>
+    </div>
+    <div class="sticky blue" style="flex: 1;">
+      <div class="small"><b>Task-based example:</b> BIG-bench <b>twenty_questions</b>. Alice (a model) picks a concept; Bob (a model) asks yes/no questions.</div>
+      <div class="dlg mt2">Bob: Is it an animal? &nbsp;Alice: No.<br>Bob: A plant? &nbsp;Alice: Yes.<br>Bob: Grows in a tree? &nbsp;Alice: Yes.<br>Bob: Is it an apple? &nbsp;<b class="c-green">&#10003; solved</b></div>
+      <div class="tiny mt2">score = guessed it? + how many questions</div>
+    </div>
+  </div>
+</div>
+
+<!-- step 2 -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">Step 2. Write an evaluation guideline</h2> <span class="note c-red">&nbsp; the most important step</span>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <ul class="d small">
+        <li>ambiguous guideline &rarr; ambiguous, misleading scores. Define what it <b>should</b> and <b>shouldn't</b> do (support bot asked about an election?) + how to spot out-of-scope inputs</li>
+        <li><b>criteria</b>: correct &ne; good. LinkedIn: <span class="strike">"You are a terrible fit"</span> is correct but useless; good = explain the gap + how to close it</li>
+        <li>support bot: <b>relevance</b>, <b>factual consistency</b>, <b>safety</b> (LangChain users: <b>2.3</b> criteria on average)</li>
+        <li><b>rubric + examples</b>: pick a scale (0/1, 1&ndash;5, 0&ndash;1, &minus;1/0/1 for contradict/neutral/entail), show what each score looks like, <span class="hl" data-h="g">test it on humans</span>. Reuse it later to label training data</li>
+      </ul>
+    </div>
+    <div style="width: 196pt;">
+      <div class="tiny"><b class="c-green">Tie metrics to business metrics</b></div>
+      <svg class="ill" width="196pt" height="84pt" viewBox="0 0 196 84">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 4 V70 H192" stroke="#1d2742" stroke-width="1.1"/>
+          <rect x="42" y="10" width="42" height="12" fill="rgba(120,222,130,.5)" stroke="#2c7a4b" stroke-width="1"/>
+          <rect x="42" y="28" width="70" height="12" fill="rgba(120,222,130,.5)" stroke="#2c7a4b" stroke-width="1"/>
+          <rect x="42" y="46" width="126" height="12" fill="rgba(120,222,130,.5)" stroke="#2c7a4b" stroke-width="1"/>
+        </g>
+        <text x="36" y="20" text-anchor="end" font-size="8">80% FC</text>
+        <text x="36" y="38" text-anchor="end" font-size="8">90% FC</text>
+        <text x="36" y="56" text-anchor="end" font-size="8">98% FC</text>
+        <text x="88" y="20" font-size="8">30%</text><text x="116" y="38" font-size="8">50%</text><text x="172" y="56" font-size="8">90%</text>
+        <text x="116" y="81" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">support requests automated</text>
+      </svg>
+      <div class="tiny">Set a <b>usefulness threshold</b> (e.g. &lt; 50% FC = unusable). Know the business metric first: stickiness (DAU/WAU/MAU) or engagement, but over-optimizing engagement can push addictive or extreme content.</div>
+    </div>
+  </div>
+</div>
+
+<!-- step 3 -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Step 3. Choose methods + data</h2>
+  <div class="row mt2" style="gap: 12pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <ul class="d small">
+        <li><b>method per criterion</b>: toxicity &rarr; small classifier; relevance &rarr; semantic similarity; factual consistency &rarr; AI judge</li>
+        <li><b>mix</b>: cheap classifier on <b>100%</b> + costly AI judge on <b>1%</b></li>
+        <li><b>logprobs</b>: 3 classes at 30&ndash;40% each = unsure; one at 95% = confident. Also gives perplexity</li>
+        <li>automate, but <b>keep humans</b> as the North Star, even in production (LinkedIn: up to <b>500 chats/day</b>); plan for <b>user feedback</b></li>
+        <li><b>annotate</b> real production data (humans or AI); <b>slice</b> it (free vs paid, mobile vs web, length, topic) to catch bias, debug, find fixes and <span class="hl" data-h="p">Simpson's paradox</span>:</li>
+      </ul>
+      <table class="h sp mt2" style="width: 270pt; margin-left: 10pt;">
+        <tr><th></th><th>group 1</th><th>group 2</th><th>overall</th></tr>
+        <tr><td><b>model A</b></td><td><span class="hl" data-h="g">93%</span> (81/87)</td><td><span class="hl" data-h="g">73%</span> (192/263)</td><td>78%</td></tr>
+        <tr><td><b>model B</b></td><td>87% (234/270)</td><td>69% (55/80)</td><td><span class="hl" data-h="p">83%</span></td></tr>
+      </table>
+      <div class="tiny c-grey" style="margin-left: 10pt;">A wins every group, B wins overall (group sizes differ)</div>
+      <div class="small mt4">Keep <b>several eval sets</b>: one like production traffic + known failures + common user slips (typos) + out-of-scope inputs. <i>If you care about it, put a test set on it.</i></div>
+    </div>
+    <div style="width: 196pt;">
+      <div class="tiny"><b class="c-purple">How many examples?</b> <b>Bootstrap</b>: redraw 100 from your 100 <b>with replacement</b>, score, repeat</div>
+      <svg class="ill" width="196pt" height="52pt" viewBox="0 0 196 52">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="12" width="44" height="26" rx="3" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.2)"/>
+          <path d="M46 25 L74 8 M46 25 L74 25 M46 25 L74 42" stroke="#6b7080" stroke-width="0.9" stroke-dasharray="2 2"/>
+          <rect x="76" y="1" width="40" height="14" rx="3" stroke="#6b7080" stroke-width="1"/>
+          <rect x="76" y="18" width="40" height="14" rx="3" stroke="#6b7080" stroke-width="1"/>
+          <rect x="76" y="35" width="40" height="14" rx="3" stroke="#6b7080" stroke-width="1"/>
+        </g>
+        <text x="24" y="28" text-anchor="middle" font-size="8">100 ex.</text>
+        <text x="96" y="11" text-anchor="middle" font-size="7.5">90%</text>
+        <text x="96" y="28" text-anchor="middle" font-size="7.5">71%</text>
+        <text x="96" y="45" text-anchor="middle" font-size="7.5">84%</text>
+        <text x="122" y="22" font-size="10" class="cv" fill="#c2352b">swings a lot</text>
+        <text x="122" y="34" font-size="10" class="cv" fill="#c2352b">&rarr; need more data</text>
+      </svg>
+      <table class="h sp mt2">
+        <tr><th class="c-purple">gap to detect</th><th>samples (95%)</th></tr>
+        <tr><td>30%</td><td>~10</td></tr>
+        <tr><td>10%</td><td>~100</td></tr>
+        <tr><td>3%</td><td>~1,000</td></tr>
+        <tr><td>1%</td><td>~10,000</td></tr>
+      </table>
+      <div class="tiny"><span class="hl">3&times; smaller gap &rarr; 10&times; more samples</span> (OpenAI rule). lm-eval-harness median: 1,000; Inverse Scaling prize: &ge; 300, ideally 1,000.</div>
+    </div>
+  </div>
+</div>
+
+<!-- evaluate pipeline + iterate -->
+<div class="sec row" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="purple" style="flex: 1.25;">
+    <b class="c-purple">Evaluate the evaluation pipeline</b>
+    <ul class="d tiny">
+      <li><b>right signals?</b> better answers score higher? better scores &rarr; better business?</li>
+      <li><b>reliable?</b> same result twice, low variance across sets; AI judge at <b>temperature 0</b></li>
+      <li><b>metrics correlated?</b> perfectly &rarr; drop one; not at all &rarr; insight, or a broken metric</li>
+      <li><b>cost + latency added?</b> skipping evaluation to save latency is a risky bet</li>
+    </ul>
+  </div>
+  <div class="box small" data-box="orange" style="flex: 1;">
+    <b class="c-orange">Iterate</b>
+    <div class="tiny">criteria, rubric and examples change as needs and users change, but stay consistent enough to compare runs. <b>Experiment tracking</b>: log eval data, rubric, judge prompt + sampling settings.</div>
+    <div class="tiny mt4 c-grey">Evaluation keeps coming back: RAG + agents (Ch 6), memory, latency, cost (Ch 7, 9), data quality (Ch 8), user feedback (Ch 10).</div>
+  </div>
+</div>
+
+<!-- must remember -->
+<div class="sticky green" style="margin-top: 16pt;">
+  <div class="note c-green" style="font-size: 15pt; font-weight: 700;">Must remember for Ch 4</div>
+  <div class="grid tiny mt2" style="grid-template-columns: 1fr 1fr; gap: 1pt 16pt;">
+    <div>1. Define criteria <b>before</b> building (evaluation-driven development).</div>
+    <div>2. 4 buckets: domain, generation, instruction-following, cost + latency.</div>
+    <div>3. Factual consistency: local vs global; AI judge, SelfCheckGPT, SAFE, NLI.</div>
+    <div>4. IFEval = auto-checked formats; INFOBench = yes/no criteria.</div>
+    <div>5. Workflow: hard filter &rarr; public &rarr; private &rarr; monitor.</div>
+    <div>6. API vs self-host: weigh 7 axes, privacy to on-device.</div>
+    <div>7. Public benchmarks are often contaminated: they filter, not pick.</div>
+    <div>8. Pipeline: components &rarr; guideline &rarr; methods + data &rarr; iterate.</div>
+  </div>
+</div>
+<div class="note c-red center" style="margin-top: 12pt; font-size: 13pt;">No perfect evaluation method exists: a few scores can't capture a high-dimensional system.<br>Combine methods, and evaluate anyway.</div>
+
+</div></body></html>
