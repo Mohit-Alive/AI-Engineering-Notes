@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 2 of 27"><div class="content">
+
+<div class="lbl c-blue" style="font-size: 16pt;">Part 1 &middot; Evaluation criteria</div>
+<h2 class="ul" data-u="red"><span class="n">1.</span> Evaluation-driven development</h2>
+
+<p><span class="hl kw">Evaluation-driven development</span> = decide <b>how you will evaluate</b> an application <b>before</b> you spend time and money building it.</p>
+<div class="think">test-driven development in software, where you write the tests first and the code second. Here: write the criteria first, build second.</div>
+
+<div class="cols sec">
+  <div style="flex: 1.45;">
+    <p style="margin-top: 0;">Businesses still decide on <b>return on investment</b>, not hype, so an app must <b>show its value</b> before it gets deployed. That is why the most common enterprise AI apps in production are the ones with <span class="hl">clear evaluation criteria</span>:</p>
+    <table class="h mt4">
+      <tr><th>App</th><th>How success is measured</th></tr>
+      <tr><td><b class="c-blue">Recommender systems</b></td><td>more engagement or higher <b>purchase-through rate</b></td></tr>
+      <tr><td><b class="c-blue">Fraud detection</b></td><td>money saved by stopping fraud</td></tr>
+      <tr><td><b class="c-blue">Coding</b></td><td>code can be checked for <b>functional correctness</b> (does it run and pass tests?), unlike most generated text</td></tr>
+      <tr><td><b class="c-blue">Close-ended tasks</b></td><td>intent classification, sentiment analysis, next-action prediction: picking a label is far easier to score than open-ended text</td></tr>
+    </table>
+    <p class="small c-grey">Book footnote: more purchases aren't always thanks to good recommendations (promotions, new launches also help), so use <b>A/B testing</b> (compare a group with the feature vs one without) to separate the effect.</p>
+  </div>
+  <div style="flex: 1;">
+    <svg class="ill" width="100%" height="168pt" viewBox="0 0 190 168">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 150 V30 Q40 16 54 16 H70" stroke="#1d2742" stroke-width="2"/>
+        <path d="M62 16 L82 16 L77 27 H67 Z" stroke="#1d2742" stroke-width="1.4" fill="rgba(255,226,64,.6)"/>
+        <path d="M67 28 L26 140 M77 28 L118 140" stroke="#c9701c" stroke-width="0.9" stroke-dasharray="3 3"/>
+        <path d="M26 140 Q72 150 118 140" stroke="#c9701c" stroke-width="1" fill="rgba(255,226,64,.22)"/>
+        <path d="M8 150 H184" stroke="#6b7080" stroke-width="1.1"/>
+        <circle cx="70" cy="141" r="3" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M66 136 Q58 128 50 132" stroke="#1d2742" stroke-width="1"/>
+        <circle cx="160" cy="142" r="3" stroke="#2c7a4b" stroke-width="1.4"/>
+        <path d="M163 142 H172 M168 142 V145 M171 142 V144" stroke="#2c7a4b" stroke-width="1.4"/>
+        <path d="M150 98 Q160 116 160 133 M156 128 L160 135 L164 128" stroke="#2c7a4b" stroke-width="1.1"/>
+      </g>
+      <text x="90" y="12" font-size="10" class="cv" fill="#6b7080">searching under the lamppost</text>
+      <text x="72" y="112" font-size="10.5" text-anchor="middle" class="cv" fill="#c9701c">easy to measure</text>
+      <text x="72" y="123" font-size="10.5" text-anchor="middle" class="cv" fill="#c9701c">(lit area)</text>
+      <text x="124" y="84" font-size="10.5" class="cv" fill="#2c7a4b">the real key:</text>
+      <text x="124" y="95" font-size="10.5" class="cv" fill="#2c7a4b">game-changing app</text>
+    </svg>
+    <div class="sticky green mt8"><b>In one line:</b> before building, write down <span class="hl" data-h="g">how you'll know it works</span>. If you can't, the app may never prove its value.</div>
+  </div>
+</div>
+
+<div class="box mt4" data-box="orange" data-fill="rgba(255,176,90,.10)">
+  <b class="c-orange">The catch: the lamppost.</b> Only building apps whose results are easy to measure is like looking for lost keys at night <b>only under the lamppost</b>, because that's where the light is. Easier, but the keys may be elsewhere. We may miss <b>game-changing apps</b> just because there's no easy way to evaluate them.
+  <div class="mt4">The author's view: <span class="hl" data-h="o"><b>evaluation is the biggest bottleneck to AI adoption</b></span>. Reliable evaluation pipelines will unlock many new applications.</div>
+</div>
+
+<h2 class="sec ul" data-u="red"><span class="n">2.</span> The four buckets of criteria</h2>
+<p style="margin-top: 0;">Every AI app should start with a <b>list of evaluation criteria made for that app</b>. Most criteria fall into four buckets. Running example from the book: <b>a model that summarizes a legal contract</b>.</p>
+
+<div class="cols mt4" style="align-items: center; gap: 10pt;">
+  <svg class="ill" style="flex: 0 0 70pt;" width="70pt" height="96pt" viewBox="0 0 70 96">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 4 H48 L64 20 V92 H6 Z" stroke="#1d2742" stroke-width="1.3" fill="#fff"/>
+      <path d="M48 4 V20 H64" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M14 32 H56 M14 41 H56 M14 50 H46 M14 59 H54 M14 68 H40" stroke="#6b7080" stroke-width="1"/>
+      <path d="M16 82 Q22 75 27 82 T38 81 T50 80" stroke="#2350a8" stroke-width="1.1"/>
+    </g>
+    <text x="13" y="17" font-size="9">contract</text>
+  </svg>
+  <table class="h big" style="flex: 1;">
+    <tr><th>Bucket</th><th>Question it asks</th><th>For the legal summary</th></tr>
+    <tr><td><b class="c-green">Domain-specific capability</b></td><td>Does the model know this field?</td><td>Does it <b>understand legal contracts</b>?</td></tr>
+    <tr><td><b class="c-purple">Generation capability</b></td><td>Is the produced text good?</td><td>Is the summary <b>coherent</b> and <b>faithful</b>?</td></tr>
+    <tr><td><b class="c-orange">Instruction-following capability</b></td><td>Does it do what was asked?</td><td>Right <b>format</b>? Meets the <b>length</b> limit?</td></tr>
+    <tr><td><b class="c-red">Cost and latency</b></td><td>Affordable? Fast enough?</td><td>What does one summary <b>cost</b>, how long's the <b>wait</b>?</td></tr>
+  </table>
+</div>
+<p class="small c-grey mt4">A change of angle from Ch 3: there, each <i>approach</i> came first ("what can this method evaluate?"). Here each <i>criterion</i> comes first: <b>"given this criterion, which approaches can measure it?"</b></p>
+<div class="why">each bucket needs <b>its own metrics and methods</b>. A model can ace one bucket and fail another: a brilliant summary is useless if it ignores your format, or costs too much per document.</div>
+
+</div></div></body></html>

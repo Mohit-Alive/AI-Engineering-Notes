@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 20 of 26">
+<h3 style="margin-top: 0;"><span class="n">a)</span> How to pick the best output</h3>
+<p><b>Option 1: let the user choose</b> from several outputs. <b>Option 2: pick automatically</b>, using one of the methods below.</p>
+
+<div class="box mt4" data-box="blue" style="padding: 6pt 10pt;">
+  <span class="lbl c-blue">Highest probability (average logprob)</span>
+  <div class="small mt2">An output's probability = the <b>product</b> of its tokens' probabilities, each given the tokens before it.</div>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div class="small" style="flex: 1;">
+      <b>Book's example:</b> p(I) = 0.2, p(love | I) = 0.1, p(food | I, love) = 0.3<br>
+      &rarr; p(I love food) = 0.2 &times; 0.1 &times; 0.3 = <b>0.006</b><br>
+      In logs, a product becomes a <b>sum</b>: logprob(I love food) = logprob(I) + logprob(love | I) + logprob(food | I, love).
+    </div>
+    <div class="small" style="width: 210pt;">
+      <b class="c-red">Catch:</b> logprobs are negative, so a sum gets lower with every extra token, <b>favouring short outputs</b>. Fix: use the <b>average logprob</b> (sum &divide; length) and pick the highest. At the time of writing, the OpenAI API does this (its <span class="mono">best_of</span> parameter, e.g. best_of = 10).
+    </div>
+  </div>
+</div>
+
+<div class="grid mt6" style="grid-template-columns: 1fr 1fr; gap: 10pt;">
+  <div class="box small" data-box="green"><span class="lbl c-green">Reward model or verifier</span><br>Score each output and keep the best. <b>Stitch Fix</b> and <b>Grab</b> do this; <b>Nextdoor</b> found a reward model was the key to improving their app (2023).</div>
+  <div class="box small" data-box="purple"><span class="lbl c-purple">App-specific heuristics</span><br>Want short answers? Pick the <b>shortest</b>. Turning English into SQL? <b>Keep generating until the SQL is valid</b>.</div>
+  <div class="box small" data-box="orange"><span class="lbl c-orange">Most common answer</span><br>For tasks with exact answers (math, multiple choice), solve many times and pick the <b>most frequent</b> answer; Wang et al. (2023) call this <span class="kw">self-consistency</span>. Google sampled <b>32 outputs</b> per question when evaluating <b>Gemini</b> on MMLU, scoring higher than with one.</div>
+  <div class="box small" data-box="red"><span class="lbl c-red">Beat latency: first valid answer</span><br>Some answers (e.g. chain-of-thought) take long. TIFIN's team generates several responses <b>in parallel</b> and shows the user the <b>first one that finishes and is valid</b>.</div>
+</div>
+
+<h3><span class="n">b)</span> How much does it help?</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <ul class="d" style="flex: 1;">
+    <li><b>OpenAI verifiers</b> for math (Cobbe et al., 2021): about the same boost as a <b>30&times; bigger model</b>. A <b>100M</b> model with a verifier matched a <b>3B</b> model without one.</li>
+    <li><b>DeepMind</b> (Snell et al., 2024): scaling test time compute can be <b>more efficient than scaling parameters</b>.</li>
+    <li><b>But not forever?</b> In OpenAI's experiment, performance rose with more samples only up to about <b>400</b>, then fell. Their guess: more samples, more chance of an <b>adversarial output that fools the verifier</b>.</li>
+    <li><b>Stanford's "Monkey Business"</b> (Brown et al., 2024) disagreed: problems solved kept rising <b>log-linearly</b> from 1 to <b>10,000</b> samples.</li>
+    <li>Reality check: nobody in production samples 400 or 10,000 outputs per input; the cost would be astronomical.</li>
+  </ul>
+  <svg class="ill" width="170pt" height="128pt" viewBox="0 0 170 128">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <path d="M18 110 H166 M18 110 V8" stroke="#6b7080" stroke-width="1"/>
+      <path d="M20 100 Q60 40 100 30 Q130 30 160 54" stroke="#c2352b" stroke-width="2"/>
+      <path d="M20 104 L160 20" stroke="#2c7a4b" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M102 30 V110" stroke="#c2352b" stroke-width="0.8" stroke-dasharray="2 3"/>
+    </g>
+    <text x="104" y="122" text-anchor="middle" font-size="9" fill="#c2352b">~400</text>
+    <text x="128" y="22" font-size="9" fill="#c2352b">OpenAI</text>
+    <text x="108" y="88" font-size="9" fill="#2c7a4b">Monkey Business</text>
+    <text x="108" y="98" font-size="9" fill="#2c7a4b">(log-linear)</text>
+    <text x="60" y="126" font-size="8.5" fill="#6b7080">samples &rarr;</text>
+    <text x="12" y="70" font-size="8.5" fill="#6b7080" transform="rotate(-90 12 70)">solved</text>
+  </svg>
+</div>
+
+<h3><span class="n">c)</span> Fragile models gain the most</h3>
+<p>A model is <span class="kw hl">robust</span> if small input changes don't change its output much. The <b>less robust</b> a model, the more sampling several outputs helps.</p>
+<div class="eg small" data-box="green" data-dash><span class="lbl">Book's project</span> &nbsp;A model had to read information from product images. For the same image it succeeded only <b>half</b> the time; otherwise it claimed the image was too blurry or the text too small. <b>Trying 3 times per image</b> got the right answer for most images. (Best fix for a brittle model, though: swap it for a better one.)</div>
+<div class="row mt6" style="gap: 12pt; align-items: stretch;">
+  <div class="why small" style="flex: 1; margin-top: 0;"><span class="lbl">Why it matters</span> &nbsp;Sampling several outputs and picking the best is one of the easiest ways to get better answers <b>from the same model</b>, without retraining. The price is more compute (and money) per query.</div>
+  <div class="sticky blue small" style="width: 190pt;"><b class="c-blue">Recall &sect;3.2:</b> "Best of N" with a reward model is exactly this, used by Stitch Fix and Grab instead of RL.</div>
+</div>
+</div></body></html>

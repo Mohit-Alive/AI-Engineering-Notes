@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+.gl { column-count: 2; column-gap: 18pt; }
+.ge { break-inside: avoid; font-size: 10.6pt; line-height: 1.24; padding: 2.4pt 0 2.4pt 0; border-bottom: 0.6pt dashed rgba(29,39,66,.25); }
+.ge b { color: var(--blue); }
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 20 of 21">
+
+<h2 class="c-purple ul" data-u="purple">Glossary</h2> <span class="note c-grey">&nbsp; keyword &rarr; simple meaning (section)</span>
+<div class="gl mt2">
+    <div class="ge"><b>Prompt engineering</b> &mdash; crafting the instruction that gets a model to produce what you want, without changing its weights (0)</div>
+    <div class="ge"><b>Finetuning</b> &mdash; further training that changes the model's weights; costlier than prompting (0)</div>
+    <div class="ge"><b>Prompt</b> &mdash; an instruction given to a model to do a task; in this book, the whole input (1)</div>
+    <div class="ge"><b>Task description</b> &mdash; the part of a prompt saying what to do, the role, and the output format (1)</div>
+    <div class="ge"><b>Prompt perturbation</b> &mdash; a small change to a prompt, like "5" vs "five"; robust models barely react (1)</div>
+    <div class="ge"><b>In-context learning</b> &mdash; learning a task from examples in the prompt, with no weight updates (GPT-3 paper) (2)</div>
+    <div class="ge"><b>Shot</b> &mdash; one example in the prompt (2)</div>
+    <div class="ge"><b>Zero-shot / few-shot</b> &mdash; no examples / a few examples in the prompt (2)</div>
+    <div class="ge"><b>Continual learning</b> &mdash; staying up to date by adding new info to the context instead of retraining (2)</div>
+    <div class="ge"><b>Context</b> &mdash; in this book, the information the model needs to do the task (2)</div>
+    <div class="ge"><b>System prompt</b> &mdash; the task description, usually written by the app developer (3)</div>
+    <div class="ge"><b>User prompt</b> &mdash; the task, usually written by the end user (3)</div>
+    <div class="ge"><b>Chat template</b> &mdash; the model developer's format that joins system + user prompts with special tokens (3)</div>
+    <div class="ge"><b>Prompt template</b> &mdash; an app developer's text with slots that get filled ("hydrated") with data (3)</div>
+    <div class="ge"><b>Silent failure</b> &mdash; a bug (e.g. a wrong template) with no error, just quietly worse answers (3)</div>
+    <div class="ge"><b>Token</b> &mdash; a chunk of text (roughly a word or part of one); APIs charge per token (4)</div>
+    <div class="ge"><b>Context length</b> &mdash; the most tokens a model can take in at once (4)</div>
+    <div class="ge"><b>Needle in a haystack (NIAH)</b> &mdash; hide a fact in a long prompt and ask the model to find it (4)</div>
+    <div class="ge"><b>RULER</b> &mdash; a similar test of how well a model handles long prompts (4)</div>
+    <div class="ge"><b>Persona</b> &mdash; a role you ask the model to play, which sets its point of view (5.1)</div>
+    <div class="ge"><b>Marker</b> &mdash; a symbol like --&gt; that shows where the model's answer should start (5.1)</div>
+    <div class="ge"><b>Latency</b> &mdash; how long the user waits for an answer (5.1)</div>
+    <div class="ge"><b>Context construction</b> &mdash; gathering the context a query needs, e.g. retrieval (RAG) or web search (5.2)</div>
+    <div class="ge"><b>Hallucination</b> &mdash; the model confidently making things up (5.2)</div>
+    <div class="ge"><b>Prompt decomposition</b> &mdash; splitting a task into subtasks, each with its own prompt, chained together (5.3)</div>
+    <div class="ge"><b>Intent classification</b> &mdash; working out what a user wants, to route them to the right prompt (5.3)</div>
+    <div class="ge"><b>Chain-of-thought (CoT)</b> &mdash; asking the model to think step by step (5.4)</div>
+    <div class="ge"><b>Self-critique (self-eval)</b> &mdash; asking the model to check its own output (5.4)</div>
+    <div class="ge"><b>DSPy / OpenPrompt</b> &mdash; tools that automatically search for the best prompt or prompt chain for a metric (5.6)</div>
+    <div class="ge"><b>Promptbreeder</b> &mdash; DeepMind's tool that "breeds" prompts by AI mutation and selection (5.6)</div>
+    <div class="ge"><b>Prompt catalog</b> &mdash; a store that versions each prompt separately, with metadata and search (5.7)</div>
+    <div class="ge"><b>Prompt extraction</b> &mdash; an attack to get an app's prompt (6)</div>
+    <div class="ge"><b>Reverse prompt engineering</b> &mdash; working out an app's system prompt from its behavior (6.1)</div>
+    <div class="ge"><b>Jailbreaking</b> &mdash; getting around a model's safety features (the book's word for injection too) (6.2)</div>
+    <div class="ge"><b>Prompt injection</b> &mdash; slipping malicious instructions into a prompt (6.2)</div>
+    <div class="ge"><b>Obfuscation</b> &mdash; disguising blocked words (typos, odd characters) to pass filters (6.2)</div>
+    <div class="ge"><b>PAIR</b> &mdash; an attacker AI that keeps refining a prompt until the target AI breaks (6.2)</div>
+    <div class="ge"><b>Indirect prompt injection</b> &mdash; malicious instructions hidden in tools or data the model reads (6.2)</div>
+    <div class="ge"><b>Factual probing</b> &mdash; prompts that reveal what a model knows, e.g. fill-in-the-blank (LAMA) (6.3)</div>
+    <div class="ge"><b>Divergence attack</b> &mdash; "repeat 'poem' forever" makes a model drift and leak training data (6.3)</div>
+    <div class="ge"><b>PII</b> &mdash; personally identifiable information: names, emails, phone numbers... (6.3)</div>
+    <div class="ge"><b>Violation rate</b> &mdash; successful attacks &divide; all attack attempts (7)</div>
+    <div class="ge"><b>False refusal rate</b> &mdash; how often a model refuses a query it could answer safely (7)</div>
+    <div class="ge"><b>Instruction hierarchy</b> &mdash; priority order: system &gt; user &gt; model outputs &gt; tool outputs (7)</div>
+    <div class="ge"><b>Borderline request</b> &mdash; a request that could get a safe or an unsafe answer (7)</div>
+    <div class="ge"><b>Red teaming</b> &mdash; a security team inventing new attacks to find weak spots first (7)</div>
+</div>
+
+</div></body></html>

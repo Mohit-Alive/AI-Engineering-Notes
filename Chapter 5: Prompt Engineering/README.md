@@ -2,6 +2,8 @@
 
 > Notes on *AI Engineering* by Chip Huyen.
 >
+> **Handwritten detailed notes:** [PDF, 21 pages](detailed-notes/ch5-detailed-notes.pdf): every topic explained in simple language, with examples, drawings, a glossary and self-check questions
+>
 > **Handwritten revision sheets:** [PDF for printing](revision/ch5-revision-sheets.pdf), or as images: [Page 1](revision/ch5-page-1.png) [Page 2](revision/ch5-page-2.png) [Page 3](revision/ch5-page-3.png) [Page 4](revision/ch5-page-4.png) [Page 5](revision/ch5-page-5.png)
 
 **Prompt engineering** means writing the instruction that gets a model to produce the output you want. It is the easiest and most common way to adapt a model, because it **doesn't change the model's weights** (finetuning does). Get as far as you can with prompting before you move to costlier techniques like finetuning.

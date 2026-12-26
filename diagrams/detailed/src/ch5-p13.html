@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 13 of 21">
+
+<h2 class="c-red ul" data-u="red">6. Defensive prompt engineering: the attacks</h2>
+<p>Once your app is public, it's used by <b>real users</b> and also by <b>attackers</b> trying to exploit it. <span class="kw hl">Defensive prompt engineering</span> = designing your prompts and system so these attacks fail.</p>
+
+<div class="sec">
+  <h3 class="c-red">6.0 The three main types of prompt attack</h3>
+  <div class="row mt4" style="gap: 10pt; align-items: stretch;">
+    <div class="box" data-box="purple" data-fill="rgba(180,150,230,.14)" style="flex: 1;">
+      <b class="cav c-purple" style="font-size: 16pt;">&#9312; Prompt extraction</b><br>
+      <span class="small">Get the app's <b>prompt</b> (including the <b>system prompt</b>), to copy the app or exploit it.</span>
+      <div class="tiny mt2 c-grey">section 6.1</div>
+    </div>
+    <div class="box" data-box="red" data-fill="rgba(255,140,185,.14)" style="flex: 1;">
+      <b class="cav c-red" style="font-size: 16pt;">&#9313; Jailbreaking + prompt injection</b><br>
+      <span class="small">Get the model to <b>do bad things</b>.</span>
+      <div class="tiny mt2 c-grey">section 6.2</div>
+    </div>
+    <div class="box" data-box="orange" data-fill="rgba(255,176,90,.14)" style="flex: 1;">
+      <b class="cav c-orange" style="font-size: 16pt;">&#9314; Information extraction</b><br>
+      <span class="small">Get the model to reveal its <b>training data</b> or the information in its <b>context</b>.</span>
+      <div class="tiny mt2 c-grey">section 6.3</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: center;">
+  <div style="flex: 1;">
+    <h3 class="c-red">Why are prompt attacks even possible?</h3>
+    <ul class="d small">
+      <li><span class="hl" data-h="p">Because models are trained to follow instructions.</span> The better a model follows instructions, the better it follows <b>malicious</b> ones too.</li>
+      <li>It's hard for a model to tell the <b>system prompt</b> (which may say "act responsibly") from a <b>user prompt</b> (which may say "act irresponsibly"): remember, they're joined into one text.</li>
+      <li>As AI is used for work with <b>high economic value</b>, attackers have more reason to try.</li>
+      <li>AI safety is a <b>cat-and-mouse game</b>, like all of cybersecurity: developers block known attacks, attackers invent new ones.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="178pt" height="122pt" viewBox="0 0 178 122">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="54" y="44" width="70" height="44" rx="8" stroke="#1d2742" stroke-width="1.4" fill="rgba(255,226,64,.35)"/>
+      <circle cx="74" cy="62" r="4" stroke="#1d2742" stroke-width="1.2"/>
+      <circle cx="104" cy="62" r="4" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M80 77 H98" stroke="#1d2742" stroke-width="1.2"/>
+      <rect x="2" y="4" width="76" height="28" rx="4" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.25)"/>
+      <rect x="100" y="4" width="76" height="28" rx="4" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.25)"/>
+      <path d="M40 32 L68 44 M138 32 L110 44" stroke="#6b7080" stroke-width="1.1"/>
+    </g>
+    <text x="40" y="16" text-anchor="middle" font-size="8" fill="#2c7a4b">developer:</text>
+    <text x="40" y="27" text-anchor="middle" font-size="8">"be safe"</text>
+    <text x="138" y="16" text-anchor="middle" font-size="8" fill="#c2352b">attacker:</text>
+    <text x="138" y="27" text-anchor="middle" font-size="8">"ignore that"</text>
+    <text x="89" y="104" text-anchor="middle" font-size="12" class="cv">"I follow instructions..."</text>
+    <text x="89" y="118" text-anchor="middle" font-size="12" class="cv" fill="#c2352b">"...but whose?"</text>
+  </svg>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">What can go wrong? The risks</h3>
+  <table class="h mt2">
+    <tr><th style="width: 118pt;">Risk</th><th>What it looks like</th></tr>
+    <tr><td><b>Remote code or tool execution</b></td><td>If your app has powerful tools, attackers can trigger <b>unauthorized</b> code or tool use: an SQL query that dumps all users' sensitive data, or emails sent to your customers. Or, if AI writes and runs experiment code on your computer, it can be tricked into writing <b>malicious code</b>. (Such a remote code execution risk was found in <b>LangChain</b> in 2023.)</td></tr>
+    <tr><td><b>Data leaks</b></td><td>private information about your <b>system</b> and your <b>users</b> gets out</td></tr>
+    <tr><td><b>Social harms</b></td><td>the model teaches dangerous or criminal things: making weapons, evading taxes, stealing personal information</td></tr>
+    <tr><td><b>Misinformation</b></td><td>attackers make the model push false information that supports their agenda</td></tr>
+    <tr><td><b>Service interruption and subversion</b></td><td>giving access to someone who shouldn't have it, giving high scores to bad submissions, rejecting a loan that should be approved; or an injected instruction to <b>refuse every question</b>, which stops the service</td></tr>
+    <tr><td><b>Brand risk</b></td><td>toxic or offensive output next to your logo &rarr; a PR crisis. E.g. <b>Google AI search</b> telling users to <b>eat rocks</b> (2024); Microsoft's chatbot <b>Tay</b> posting racist comments (2016). People may blame your carelessness or incompetence, even if you never meant it.</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">Map: where attacks get in (and what comes out)</h3>
+  <svg class="ill mt2" width="525pt" height="118pt" viewBox="0 0 525 118">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="120" height="40" rx="5" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.18)"/>
+      <rect x="2" y="66" width="120" height="46" rx="5" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.18)"/>
+      <path d="M124 26 Q170 30 200 50 M190 44 L201 51 L189 54" stroke="#c2352b" stroke-width="1.3"/>
+      <path d="M124 88 Q170 84 200 68 M188 66 L201 67 L193 77" stroke="#c9701c" stroke-width="1.3"/>
+      <rect x="204" y="30" width="118" height="58" rx="8" stroke="#1d2742" stroke-width="1.4" fill="rgba(255,226,64,.3)"/>
+      <path d="M324 46 Q360 26 392 22 M381 17 L393 22 L382 28" stroke="#6a3d9a" stroke-width="1.3"/>
+      <path d="M324 72 Q360 92 392 96 M382 90 L393 96 L381 101" stroke="#c2352b" stroke-width="1.3"/>
+      <rect x="396" y="4" width="126" height="40" rx="5" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.18)"/>
+      <rect x="396" y="74" width="126" height="40" rx="5" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.18)"/>
+    </g>
+    <text x="62" y="22" text-anchor="middle" font-size="9" fill="#c2352b">attacker types a prompt</text>
+    <text x="62" y="36" text-anchor="middle" font-size="8">direct jailbreaks (6.2 A, B)</text>
+    <text x="62" y="82" text-anchor="middle" font-size="9" fill="#c9701c">attacker plants text in</text>
+    <text x="62" y="94" text-anchor="middle" font-size="8">web pages, emails, repos, DBs</text>
+    <text x="62" y="106" text-anchor="middle" font-size="8">indirect injection (6.2 C)</text>
+    <text x="263" y="52" text-anchor="middle" font-size="10">your AI app</text>
+    <text x="263" y="66" text-anchor="middle" font-size="8">system prompt + context</text>
+    <text x="263" y="78" text-anchor="middle" font-size="8">+ tools + training data</text>
+    <text x="459" y="20" text-anchor="middle" font-size="9" fill="#6a3d9a">secrets come out</text>
+    <text x="459" y="34" text-anchor="middle" font-size="8">prompts (6.1), data (6.3)</text>
+    <text x="459" y="90" text-anchor="middle" font-size="9" fill="#c2352b">bad actions happen</text>
+    <text x="459" y="104" text-anchor="middle" font-size="8">harmful text, tool misuse</text>
+  </svg>
+</div>
+
+<div class="sec box small" data-box="green" data-fill="rgba(120,222,130,.12)">
+  <span class="lbl why">Why it matters</span> &nbsp;As AI gets more capable and is given more tools and data, these risks get more serious. Security has to be designed in from the start, not added after an incident.
+</div>
+
+</div></body></html>

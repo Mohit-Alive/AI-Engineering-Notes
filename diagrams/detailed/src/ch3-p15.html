@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.chip { white-space: nowrap; }
+.dr td { font-size: 10.6pt; padding: 2.5pt 5pt; }
+.chat { font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.35; }
+.chat div { padding: 1.5pt 7pt; margin-top: 2.5pt; display: inline-block; border-radius: 6pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 15 of 20">
+
+<h3 class="c-orange" style="font-size: 15pt;">4.4 Which models can act as judges?</h3>
+<div class="small mt2">The judge can be <b>stronger</b> than, <b>the same as</b>, or <b>weaker</b> than the model being judged. Each has pros and cons.</div>
+
+<table class="h dr mt4">
+  <tr><th class="c-orange" style="width: 96pt;">judge is&hellip;</th><th>why it can work</th><th>catches</th></tr>
+  <tr><td><b class="c-green">stronger</b></td>
+      <td>An exam grader should know more than the student. Better judgments, and it can <b>guide a weaker model</b>. Why not let it answer everything? <b>Cost and latency</b>: a cheap in-house model answers and <b>GPT-4 judges 1%</b>; or a fast model answers while a slow strong one checks <b>in the background</b> and fixes bad answers. (Strong answers + weak checks is common too.)</td>
+      <td>The <b>strongest</b> model has no eligible judge. And you need another method to find out which model is strongest.</td></tr>
+  <tr><td><b class="c-orange">the same</b><br><span class="tiny">self-evaluation, self-critique, self-ask</span></td>
+      <td>Sounds like cheating, but a great <b>sanity check</b>: a model that thinks its own answer is wrong may not be reliable. Self-critique can also nudge it to <b>revise and improve</b> (Press et al., 2022; Gou et al., 2023; Valmeekam et al., 2023).</td>
+      <td><b>Self-bias</b></td></tr>
+  <tr><td><b class="c-red">weaker</b></td>
+      <td>Judging may be <b>easier than generating</b>: anyone can say whether a song is good; few can write one.</td>
+      <td>An <b>open question</b>. Zheng et al. (2023) found <b>stronger judges agree better with humans</b>, so people pick the strongest they can afford, but that study covered only general-purpose judges.</td></tr>
+</table>
+
+<div class="row mt8" style="gap: 14pt; align-items: center;">
+  <div class="chat" style="flex: 1;">
+    <div data-fill="rgba(110,190,255,.3)"><b>User:</b> What's 10 + 3?</div><br>
+    <div data-fill="rgba(255,140,185,.3)"><b>AI (first answer):</b> 30</div><br>
+    <div data-fill="rgba(255,226,64,.4)"><b>AI (self-critique):</b> Is this answer correct?</div><br>
+    <div data-fill="rgba(120,222,130,.35)"><b>AI (final answer):</b> No, it isn't. The correct answer is 13.</div>
+  </div>
+  <div class="think" style="width: 200pt;">Self-critique in action: the model checks its own work, spots the slip and fixes it, like re-reading your exam answer before handing it in.</div>
+</div>
+
+<!-- specialized -->
+<div class="sec">
+  <h3 class="c-orange" style="font-size: 15pt;">4.5 Specialized judges</h3>
+  <div class="small mt2">Instead of a big general-purpose judge, train a <b>small judge</b> for one specific judgment, with specific criteria and a specific scoring system. For that one job, a small <b>specialized judge</b> can be <b>more reliable</b> than a large general one, <span class="think" style="font-size: 14pt;">like a diamond appraiser vs a famous general professor.</span></div>
+  
+  <svg class="ill mt4" width="517pt" height="106pt" viewBox="0 0 517 118">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="160" height="28" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+      <rect x="2" y="44" width="160" height="28" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+      <rect x="2" y="84" width="160" height="28" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M162 18 H196 M190 13 L197 18 L190 23 M162 58 H196 M190 53 L197 58 L190 63 M162 98 H196 M190 93 L197 98 L190 103" stroke="#1d2742" stroke-width="1.1"/>
+      <rect x="200" y="4" width="130" height="28" rx="6" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.25)"/>
+      <rect x="200" y="44" width="130" height="28" rx="6" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.25)"/>
+      <rect x="200" y="84" width="130" height="28" rx="6" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.25)"/>
+      <path d="M330 18 H364 M358 13 L365 18 L358 23 M330 58 H364 M358 53 L365 58 L358 63 M330 98 H364 M358 93 L365 98 L358 103" stroke="#1d2742" stroke-width="1.1"/>
+    </g>
+    <text x="82" y="22" text-anchor="middle" font-size="9.5">(prompt, response)</text>
+    <text x="82" y="62" text-anchor="middle" font-size="9.5">(response, reference)</text>
+    <text x="82" y="102" text-anchor="middle" font-size="9.5">(prompt, response 1, response 2)</text>
+    <text x="265" y="22" text-anchor="middle" font-size="10">reward model</text>
+    <text x="265" y="62" text-anchor="middle" font-size="10">reference-based judge</text>
+    <text x="265" y="102" text-anchor="middle" font-size="10">preference model</text>
+    <text x="370" y="22" font-size="10" fill="#c2352b">a score (how good?)</text>
+    <text x="370" y="62" font-size="10" fill="#c2352b">similarity or quality score</text>
+    <text x="370" y="102" font-size="10" fill="#c2352b">which one is better</text>
+  </svg>
+  <table class="h dr mt4">
+    <tr><td style="width: 120pt;"><b class="c-orange">Reward model</b></td><td>scores how good a response is for a prompt; long used in <b>RLHF</b>. Google's <b>Cappy</b> (2023): a lightweight <b>360M</b>-parameter scorer giving <b>0 to 1</b> for how correct the response is.</td></tr>
+    <tr><td><b class="c-orange">Reference-based judge</b></td><td>compares a response with one or more references. <b>BLEURT</b> (Sellam et al., 2020): (candidate, reference) &rarr; a similarity score in an odd range of about <b>&minus;2.5 to 1.0</b> (an example of criteria ambiguity). <b>Prometheus</b> (Kim et al., 2023): (prompt, response, reference, scoring rubric) &rarr; quality <b>1 to 5</b>, treating the reference as a 5.</td></tr>
+    <tr><td><b class="c-orange">Preference model</b></td><td>predicts which of two responses users prefer. Perhaps the most exciting: preference data is essential for <b>aligning</b> models but <b>hard and expensive</b> to collect. Examples: <b>PandaLM</b> (Wang et al., 2023), which also explains its choice, and <b>JudgeLM</b> (Zhu et al., 2023).</td></tr>
+  </table>
+  
+</div>
+
+</div></body></html>

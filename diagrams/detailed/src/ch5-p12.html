@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 12 of 21">
+
+<h2 class="c-orange ul" data-u="orange">5.7 Organize and version prompts</h2>
+
+<div class="sub-sec">
+  <h3 class="c-red">(a) Separate prompts from code</h3>
+  <p class="small">Keep prompts in their own file (e.g. <span class="mono">prompts.py</span>) and import them where you call the model.</p>
+  <div class="row mt4" style="gap: 12pt; align-items: stretch;">
+    <div id="pf" class="code" style="width: 190pt;">
+      <span class="cav c-orange" style="font-size: 12.5pt; font-weight: 700;">file: prompts.py</span><br>
+      <span class="b">GPT4o_ENTITY_EXTRACTION_PROMPT</span> =<br>&nbsp;&nbsp;<span class="s">"[YOUR PROMPT]"</span>
+    </div>
+    <div id="af" class="code" style="flex: 1;">
+      <span class="cav c-orange" style="font-size: 12.5pt; font-weight: 700;">file: application.py</span><br>
+      <span class="r">from</span> prompts <span class="r">import</span> <span class="b">GPT4o_ENTITY_EXTRACTION_PROMPT</span><br>
+      <span class="r">def</span> query_openai(model_name, user_prompt):<br>
+      &nbsp;&nbsp;messages = [{"role": "system", "content": <span class="b">GPT4o_ENTITY_EXTRACTION_PROMPT</span>},<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{"role": "user", "content": user_prompt}]<br>
+      &nbsp;&nbsp;<span class="t"># ...send messages to the chat completions API</span>
+    </div>
+  </div>
+  <i class="arr" data-from="pf" data-to="af" data-pad="2" data-c="orange"></i>
+  <table class="h mt4">
+    <tr><th style="width: 92pt;">Benefit</th><th>Why</th></tr>
+    <tr><td><b>Reusability</b></td><td>several applications can reuse the same prompt</td></tr>
+    <tr><td><b>Testing</b></td><td>code and prompts can be tested separately (e.g. test the code with different prompts)</td></tr>
+    <tr><td><b>Readability</b></td><td>both the code and the prompts are easier to read</td></tr>
+    <tr><td><b>Collaboration</b></td><td><b>subject matter experts</b> (people who know the domain, not the code) can help write prompts without wading through code</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">(b) Give each prompt metadata</h3>
+  <p class="small"><b>Metadata</b> = data about the prompt: which model, which app, who wrote it, when. With many prompts across many apps, it tells you what each is for and lets you <b>search</b> by model, app, etc. One way: wrap each prompt in a Python object.</p>
+  <div class="row mt4" style="gap: 12pt; align-items: flex-start;">
+    <div class="code" style="width: 200pt;">
+      <span class="r">from</span> pydantic <span class="r">import</span> BaseModel<br>
+      <span class="r">class</span> <span class="b">Prompt</span>(BaseModel):<br>
+      &nbsp;&nbsp;model_name: str<br>
+      &nbsp;&nbsp;date_created: datetime<br>
+      &nbsp;&nbsp;prompt_text: str<br>
+      &nbsp;&nbsp;application: str<br>
+      &nbsp;&nbsp;creator: str
+    </div>
+    <div style="flex: 1;">
+      <p class="small">A prompt template might also record how the prompt <b>should be used</b>:</p>
+      <ul class="d small">
+        <li>the <b>model endpoint URL</b></li>
+        <li>the ideal <b>sampling parameters</b>, like <b>temperature</b> or <b>top-p</b> (settings for how random the output is)</li>
+        <li>the <b>input schema</b> (what data goes in)</li>
+        <li>the expected <b>output schema</b>, for structured outputs</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">(c) Special .prompt file formats</h3>
+  <div class="row" style="gap: 12pt; align-items: center;">
+    <div style="flex: 1;">
+      <p class="small">Some tools define <b>.prompt files</b> that keep the model, input schema and output schema in a header, with the prompt text below: Google Firebase's <span class="kw">Dotprompt</span>, <b>Humanloop</b>, <b>Continue Dev</b>, <b>Promptfile</b>.</p>
+      <p class="tiny c-grey mt2">(The example on the right is my own, in the Dotprompt style.)</p>
+    </div>
+    <div class="code" style="width: 238pt;">
+      <span class="t">---</span><br>
+      model: vertexai/gemini-1.5-flash<br>
+      input: &nbsp;schema: { city: string }<br>
+      output: format: json<br>
+      &nbsp;&nbsp;schema: { name: string, price: integer }<br>
+      <span class="t">---</span><br>
+      <span class="s">Suggest a souvenir sold in {{city}}.</span>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">(d) Versioning: git vs a prompt catalog</h3>
+  <div class="row mt2" style="gap: 12pt; align-items: stretch;">
+    <div class="box small" data-box="grey" style="flex: 1;">
+      <b>Prompts in your git repo</b> get versioned with the code. <b class="c-red">Downside:</b> if several apps share one prompt and it's updated, <b>every app is forced onto the new version</b>. A team can't easily stay on an older version.
+    </div>
+    <div class="box small" data-box="green" data-fill="rgba(120,222,130,.14)" style="flex: 1.15;">
+      A <span class="kw">prompt catalog</span> versions <b>each prompt separately</b>, so different apps can use <b>different versions</b>. It also stores metadata and supports <b>search</b>. A good one tracks <b>which apps depend on a prompt</b> and <b>notifies their owners</b> of new versions.
+    </div>
+  </div>
+  <div class="row mt4" style="gap: 14pt; align-items: center;">
+    <svg class="ill" width="232pt" height="70pt" viewBox="0 0 232 70">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="80" y="4" width="70" height="62" rx="5" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.15)"/>
+        <rect x="88" y="20" width="54" height="13" rx="2" stroke="#2c7a4b" stroke-width="1" fill="#fff"/>
+        <rect x="88" y="40" width="54" height="13" rx="2" stroke="#2c7a4b" stroke-width="1" fill="#fff"/>
+        <rect x="2" y="18" width="54" height="16" rx="3" stroke="#2350a8" stroke-width="1.1" fill="rgba(110,190,255,.2)"/>
+        <rect x="176" y="38" width="54" height="16" rx="3" stroke="#c9701c" stroke-width="1.1" fill="rgba(255,176,90,.2)"/>
+        <path d="M58 26 H86 M80 22 L87 26 L80 30" stroke="#2350a8" stroke-width="1.1"/>
+        <path d="M174 46 H146 M152 42 L145 46 L152 50" stroke="#c9701c" stroke-width="1.1"/>
+      </g>
+      <text x="115" y="15" text-anchor="middle" font-size="7.5" fill="#2c7a4b">prompt catalog</text>
+      <text x="115" y="30" text-anchor="middle" font-size="7.5">summarize v1</text>
+      <text x="115" y="50" text-anchor="middle" font-size="7.5">summarize v2</text>
+      <text x="29" y="29" text-anchor="middle" font-size="8">App A</text>
+      <text x="203" y="49" text-anchor="middle" font-size="8">App B</text>
+      <text x="29" y="48" text-anchor="middle" font-size="7" fill="#6b7080">stays on v1</text>
+      <text x="203" y="66" text-anchor="middle" font-size="7" fill="#6b7080">moved to v2</text>
+    </svg>
+    <p class="small" style="flex: 1;"><span class="lbl think">Think of it like&hellip;</span> software libraries: each app <b>pins</b> the version it tested with, and upgrades when it's ready.<br><span class="lbl why">Why it matters</span> Prompts are part of your product. Treat them like code: keep them tidy, labeled and versioned.</p>
+  </div>
+</div>
+
+</div></body></html>

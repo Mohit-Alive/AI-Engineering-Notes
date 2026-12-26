@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 8 of 21">
+
+<h3 class="c-red" style="font-size: 14pt;">(d) Pick example formats that use fewer tokens</h3>
+<p class="small">Every token in your prompt costs money on <b>every call</b>. If two formats work <b>equally well</b>, use the shorter one. <span class="c-grey">(&#8629; = line break)</span></p>
+<div class="row mt4" style="gap: 12pt; align-items: stretch;">
+  <div class="code" style="flex: 1;">
+    <span class="t">Label the following item as edible or inedible.</span><br>
+    Input: chickpea <span class="t">&#8629;</span> Output: edible<br>Input: box <span class="t">&#8629;</span> Output: inedible<br>Input: pizza <span class="t">&#8629;</span> Output:
+    <div class="cav c-red" style="font-size: 15pt; font-weight: 700; text-align: right;">38 tokens (GPT-4)</div>
+  </div>
+  <div class="code" style="flex: 1;">
+    <span class="t">Label the following item as edible or inedible.</span><br>
+    chickpea --&gt; edible<br>box --&gt; inedible<br>pizza --&gt;
+    <div class="cav c-green" style="font-size: 15pt; font-weight: 700; text-align: right; ">27 tokens &#10003; prefer this</div>
+  </div>
+</div>
+
+<div class="sec">
+  <h3 class="c-red" style="font-size: 14pt;">(e) Specify the output format</h3>
+  <ul class="d small">
+    <li><b>Want it short? Say so.</b> Long outputs <b>cost more</b> (APIs charge per token) and <b>take longer</b> (higher <b>latency</b> = waiting time).</li>
+    <li>If it starts with a <b>preamble</b> like "Based on the content of this essay, I'd give it a score of&hellip;", say plainly that you <b>don't want preambles</b>.</li>
+    <li>When another program reads the output (<b>downstream applications</b>), the format must be exact. For <b>JSON</b>, name the <b>keys</b>, and give an example if needed: e.g. <span class="mono">{"score": 4, "reason": "..."}</span>.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h3 class="c-red" style="font-size: 14pt;">(f) Use markers to show where the output starts</h3>
+  <p class="small">For structured tasks like classification, end the prompt with a <span class="kw">marker</span> (like <span class="mono">--&gt;</span>) so the model knows its answer should start there. Without it, the model may just <b>keep writing the input</b>:</p>
+  <table class="h mt2">
+    <tr><th>Prompt ends with&hellip;</th><th>Model's output</th><th></th></tr>
+    <tr><td class="mono">pineapple pizza --&gt; edible<br>cardboard --&gt; inedible<br>chicken</td><td class="mono">tacos --&gt; edible</td><td class="c-red"><b>&#10007;</b> it continued the input, turning "chicken" into "chicken tacos"</td></tr>
+    <tr><td class="mono"><span class="c-grey">(same two examples)</span><br>chicken --&gt;</td><td class="mono">edible</td><td class="c-green"><b>&#10003;</b> the marker says "your answer goes here"</td></tr>
+  </table>
+  <p class="small mt2"><span class="lbl warn">Pitfall</span> pick markers that are <b>unlikely to appear in your inputs</b>, or the model gets confused.</p>
+</div>
+
+<div class="sec">
+  <h2 class="c-orange" style="font-size: 18pt;">5.2 Provide sufficient context</h2>
+  <div class="row" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <p class="small"><span class="lbl think">Think of it like&hellip;</span> an <b>open-book exam</b>. Students do better with reference texts; models do better with the right <b>context</b>. Asking about a paper? Put the paper in the prompt.</p>
+      <ul class="d small mt2">
+        <li>Context also <span class="hl" data-h="g">reduces hallucinations</span>. (<i>Hallucination</i> = the model confidently making things up.) Without the facts, it falls back on its <b>internal knowledge</b>, which may be wrong.</li>
+        <li><b>Give</b> the model the context, or give it <b>tools to gather it</b>. <span class="kw">Context construction</span> = gathering the context a query needs, e.g. <b>retrieval</b> in a <b>RAG</b> pipeline, or <b>web search</b> (Chapter 6).</li>
+      </ul>
+    </div>
+    <svg class="ill" width="150pt" height="110pt" viewBox="0 0 150 110">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 30 Q38 20 68 30 V96 Q38 86 8 96 Z" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.22)"/>
+        <path d="M68 30 Q98 20 128 30 V96 Q98 86 68 96" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.22)"/>
+        <path d="M18 44 H58 M18 54 H58 M18 64 H50 M78 44 H118 M78 54 H118 M78 64 H110" stroke="#2350a8" stroke-width="0.9"/>
+        <circle cx="128" cy="14" r="10" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.3)"/>
+        <path d="M123 14 L127 18 L134 9" stroke="#2c7a4b" stroke-width="1.4"/>
+      </g>
+      <text x="68" y="108" text-anchor="middle" font-size="8.5">context = the open book</text>
+      <text x="10" y="14" font-size="11" class="cv" fill="#2c7a4b">fewer made-up answers</text>
+    </svg>
+  </div>
+</div>
+
+<div class="sec box" data-box="purple" data-fill="rgba(180,150,230,.08)">
+  <span class="lbl ex">Special case: restrict the model to ONLY its context</span>
+  <p class="small mt2">Common in <b>roleplay</b> and simulations. A character in the game <b>Skyrim</b> should only know the Skyrim world. Asked "What's your favorite Starbucks item?", it shouldn't know. This is <b>tricky</b>:</p>
+  <table class="h mt2">
+    <tr><th>Option</th><th>How</th><th>The catch</th></tr>
+    <tr><td style="width: 74pt;"><b>Prompting</b></td><td>"Answer using only the provided context"; add examples of questions it <b>shouldn't</b> answer; ask it to <b>quote</b> where in the provided text each answer comes from</td><td>No guarantee the model obeys every instruction</td></tr>
+    <tr><td><b>Finetuning</b></td><td>finetune the model on your own corpus</td><td>knowledge from <b>pre-training</b> can still leak into answers</td></tr>
+    <tr><td><b>Train from scratch</b></td><td>train a model <b>only</b> on the permitted corpus</td><td>safest, but usually <b>not feasible</b>, and the corpus may be too small for a good model</td></tr>
+  </table>
+</div>
+
+</div></body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 2 of 21">
+
+<h2 class="c-blue ul" data-u="blue">1. Introduction to prompting</h2>
+
+<div class="sub-sec">
+  <h3 class="c-red">1.1 What is a prompt?</h3>
+  <p>A <span class="kw hl">prompt</span> is an instruction given to a model to do a task. The task can be tiny ("Who invented the number zero?") or big (research my competitors, build a website from scratch, analyze my data).</p>
+  <p class="mt4">A prompt is usually made of <b>one or more</b> of these three parts:</p>
+  <div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+    <table class="h" style="flex: 1;">
+      <tr><th>Part</th><th>What goes in it</th></tr>
+      <tr><td style="width: 96pt;"><b class="c-green">Task description</b></td><td>What you want done, the <b>role</b> the model should play, and the <b>output format</b></td></tr>
+      <tr><td><b class="c-orange">Example(s)</b></td><td>Demonstrations of the task done right. For toxicity detection: a few toxic and non-toxic samples</td></tr>
+      <tr><td><b class="c-purple">The task</b></td><td>The concrete job: the question to answer, the book to summarize</td></tr>
+    </table>
+    <svg class="ill" width="232pt" height="142pt" viewBox="0 0 232 142">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3 H208 L228 23 V139 H3 Z" stroke="#1d2742" stroke-width="1.3" fill="#ffffff"/>
+        <path d="M208 3 V23 H228" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="10" y="10" width="192" height="40" rx="3" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.22)"/>
+        <rect x="10" y="56" width="210" height="42" rx="3" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.22)"/>
+        <rect x="10" y="104" width="210" height="28" rx="3" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.22)"/>
+      </g>
+      <text x="16" y="23" font-size="9" fill="#2c7a4b">TASK DESCRIPTION</text>
+      <text x="16" y="36" font-size="8.6">You are a named-entity recognition (NER)</text>
+      <text x="16" y="46" font-size="8.6">system. List the people and places.</text>
+      <text x="16" y="69" font-size="9" fill="#c9701c">EXAMPLE</text>
+      <text x="16" y="82" font-size="8.6">"Ana flew to Rome."</text>
+      <text x="16" y="93" font-size="8.6">&#8594; people: Ana | places: Rome</text>
+      <text x="16" y="117" font-size="9" fill="#6a3d9a">THE TASK</text>
+      <text x="16" y="128" font-size="8.6">"Raj met Lea in Delhi." &#8594;</text>
+    </svg>
+  </div>
+  <p class="small mt4"><b>NER</b> (<i>named-entity recognition</i>) = finding names of things in text: people, places, companies. The book's first example prompt is a simple NER prompt like the one above.</p>
+  <p class="mt4"><span class="lbl think">Think of it like&hellip;</span> a note to a house painter: <b>what</b> to do and how to report back (task description), a <b>photo</b> of a room they painted well before (example), and <b>this</b> room's address (the task). You don't always need all three: a quick question is just "the task".</p>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">1.2 The model must be able to follow instructions</h3>
+  <p>Prompting only works if the model is good at <span class="kw">instruction following</span>. If it isn't, even a perfect prompt won't help. (How to test instruction following is covered in Chapter 4.)</p>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">1.3 Robustness to prompt perturbation</h3>
+  <p><span class="kw hl">Prompt perturbation</span> = a small change to a prompt that shouldn't change its meaning. <b>Robustness</b> = how little the answer changes when you make one.</p>
+  <div class="row mt4" style="gap: 14pt; align-items: center;">
+    <svg class="ill" width="250pt" height="104pt" viewBox="0 0 250 104">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="6" width="98" height="24" rx="4" stroke="#1d2742" stroke-width="1.1" fill="#fff"/>
+        <rect x="2" y="40" width="98" height="24" rx="4" stroke="#1d2742" stroke-width="1.1" fill="#fff"/>
+        <rect x="2" y="74" width="98" height="24" rx="4" stroke="#1d2742" stroke-width="1.1" fill="#fff"/>
+        <path d="M102 18 L138 46 M102 52 L138 52 M102 86 L138 58" stroke="#6b7080" stroke-width="1"/>
+        <rect x="140" y="36" width="44" height="32" rx="6" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.35)"/>
+        <path d="M186 44 L208 24 M186 60 L208 80" stroke="#6b7080" stroke-width="1"/>
+        <rect x="210" y="12" width="38" height="22" rx="4" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.3)"/>
+        <rect x="210" y="70" width="38" height="22" rx="4" stroke="#c2352b" stroke-width="1.3" fill="rgba(255,140,185,.3)"/>
+      </g>
+      <text x="51" y="22" text-anchor="middle" font-size="8.5">"Give me 5 tips"</text>
+      <text x="51" y="56" text-anchor="middle" font-size="8.5">"Give me five tips"</text>
+      <text x="51" y="90" text-anchor="middle" font-size="8.5">"give me 5 TIPS"</text>
+      <text x="162" y="56" text-anchor="middle" font-size="9">model</text>
+      <text x="229" y="27" text-anchor="middle" font-size="7.5" fill="#2c7a4b">same</text>
+      <text x="229" y="85" text-anchor="middle" font-size="7.5" fill="#c2352b">different!</text>
+      <text x="208" y="8" font-size="7" fill="#2c7a4b">robust</text>
+      <text x="203" y="102" font-size="7" fill="#c2352b">not robust</text>
+    </svg>
+    <div style="flex: 1;">
+      <p class="small"><b>Examples of perturbations:</b> writing "5" instead of "five", adding a new line, changing capitalization.</p>
+      <p class="small mt4"><b>Less robust model &rarr; more fiddling</b> needed to get good answers.</p>
+      <p class="small mt4"><b>How to measure it:</b> randomly perturb your prompts and see how much the outputs change.</p>
+    </div>
+  </div>
+  <ul class="d mt4">
+    <li>Robustness goes hand in hand with overall <b>capability</b>, just like instruction following. <span class="hl" data-h="g">Stronger models are more robust</span>: a smart model knows "5" and "five" mean the same thing.</li>
+    <li>So <b>working with a stronger model</b> can save you headaches and time spent fiddling.</li>
+    <li class="small c-grey">Side note from the book: in late 2023, Stanford dropped robustness from its HELM Lite benchmark.</li>
+  </ul>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: stretch;">
+  <div class="box" data-box="orange" data-fill="rgba(255,176,90,.12)" style="flex: 1.3;">
+    <span class="lbl warn">Tip: where does the task description go?</span>
+    <ul class="d small mt2">
+      <li><b>GPT-4</b> and most models do better with the task description at the <b>start</b> of the prompt.</li>
+      <li>Some, like <b>Llama 3</b>, seem to do better with it at the <b>end</b>.</li>
+      <li>So: <b>experiment</b> with different prompt structures.</li>
+    </ul>
+  </div>
+  <div class="box" style="flex: 1;" data-box="grey" data-dash>
+    <span class="lbl think">Think of it like&hellip;</span>
+    <p class="small">giving directions to two drivers. An experienced one gets you there whether you say "turn left at 5th" or "turn left at Fifth". A nervous new one needs the exact words every time. Stronger models are the experienced driver.</p>
+  </div>
+</div>
+
+<div class="sec box small" data-box="green" data-fill="rgba(120,222,130,.12)">
+  <span class="lbl why">Why it matters</span> &nbsp;Before you spend hours polishing wording, check two things: can the model follow instructions at all, and how sensitive is it to small changes? Those decide how much prompt work you'll need.
+</div>
+
+</div></body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 6 of 21">
+
+<h2 class="c-blue ul" data-u="blue">4. Context length and context efficiency</h2>
+<p><span class="kw hl">Context length</span> = the most tokens a model can take in at once (prompt included). It limits how much you can put in a prompt. <span class="small c-grey">(A <b>token</b> is a chunk of text, roughly a word or part of a word.)</span></p>
+
+<div class="sec">
+  <h3 class="c-red">4.1 It grew very fast</h3>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <svg class="ill" width="250pt" height="140pt" viewBox="0 0 250 140">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 V112 H246" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="30" y="108" width="24" height="4" fill="rgba(110,190,255,.7)" stroke="#2350a8" stroke-width="1"/>
+        <rect x="196" y="16" width="30" height="96" fill="rgba(255,140,185,.5)" stroke="#c2352b" stroke-width="1.3"/>
+        <path d="M60 104 Q120 92 190 22" stroke="#c2352b" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M181 25 L191 21 L189 31" stroke="#c2352b" stroke-width="1.2"/>
+      </g>
+      <text x="42" y="102" text-anchor="middle" font-size="9">1K</text>
+      <text x="211" y="12" text-anchor="middle" font-size="9" fill="#c2352b">2M</text>
+      <text x="42" y="124" text-anchor="middle" font-size="8">GPT-2</text>
+      <text x="42" y="134" text-anchor="middle" font-size="7.5" fill="#6b7080">Feb 2019</text>
+      <text x="211" y="124" text-anchor="middle" font-size="8">Gemini 1.5 Pro</text>
+      <text x="211" y="134" text-anchor="middle" font-size="7.5" fill="#6b7080">May 2024</text>
+      <text x="80" y="80" font-size="14" class="cv" fill="#c2352b" transform="rotate(-22 80 80)">2,000&#215; in 5 years</text>
+    </svg>
+    <div style="flex: 1;">
+      <ul class="d small">
+        <li>The <b>first three GPTs</b> had <b>1K, 2K and 4K</b> context lengths: barely enough for a <b>college essay</b>, too short for most legal documents or research papers.</li>
+        <li>Then it became a <b>race</b> among model providers: from <b>GPT-2's 1K</b> to <b>Gemini 1.5 Pro's 2M</b>, about <span class="hl">2,000 times</span> more within five years.</li>
+        <li class="c-grey">Google announced experiments with <b>10M</b> in Feb 2024, but that wasn't public, so the book's chart leaves it out.</li>
+      </ul>
+    </div>
+  </div>
+  <table class="h mt4">
+    <tr><th>Context length</th><th>Roughly fits&hellip;</th></tr>
+    <tr><td style="width: 120pt;"><b>1K&ndash;4K</b> tokens</td><td>a college essay</td></tr>
+    <tr><td><b>100K</b> tokens</td><td>a moderate-sized book. (This book is about <b>120,000 words</b> = about <b>160,000 tokens</b>.)</td></tr>
+    <tr><td><b>2M</b> tokens</td><td>about <b>2,000 Wikipedia pages</b>, or a fairly complex codebase like <b>PyTorch</b></td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">4.2 Not all parts of a prompt are equal</h3>
+  <p>Models understand information at the <b>beginning</b> and the <b>end</b> of a prompt much better than in the <b>middle</b> (<b>Liu et al., 2023</b>).</p>
+  <div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <p class="small"><span class="kw">Needle in a haystack (NIAH)</span>: a test of this. Hide a random piece of information (the <b>needle</b>) at different spots in a long prompt (the <b>haystack</b>), then ask the model to find it.</p>
+      <p class="small mt4"><span class="lbl ex">Example</span> Bury <i>"The secret code is 4-blue-cactus"</i> in the middle of 50 pages of text, then ask "What is the secret code?". Repeat with the sentence near the start and near the end, and compare.</p>
+      <p class="small mt4"><b>Result in the paper:</b> every model tested found the needle much more easily near the <b>start</b> or <b>end</b> than in the <b>middle</b>.</p>
+    </div>
+    <svg class="ill" width="214pt" height="128pt" viewBox="0 0 214 128">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 6 V96 H210" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M20 14 Q112 140 204 18" stroke="#2c7a4b" stroke-width="2"/>
+        <circle cx="112" cy="77" r="4" stroke="#c2352b" stroke-width="1.4"/>
+        <path d="M20 104 H204" stroke="#6b7080" stroke-width="5" stroke-opacity=".25"/>
+        <path d="M106 99 L118 109" stroke="#c2352b" stroke-width="1.6"/>
+      </g>
+      <text x="22" y="10" font-size="8" fill="#2c7a4b">found!</text>
+      <text x="204" y="12" text-anchor="end" font-size="8" fill="#2c7a4b">found!</text>
+      <text x="112" y="68" text-anchor="middle" font-size="8" fill="#c2352b">often missed</text>
+      <text x="10" y="58" font-size="7" fill="#6b7080" transform="rotate(-90 10 58)">accuracy</text>
+      <text x="20" y="120" font-size="8">start</text>
+      <text x="112" y="120" text-anchor="middle" font-size="8" fill="#c2352b">needle in the middle</text>
+      <text x="204" y="120" text-anchor="end" font-size="8">end</text>
+    </svg>
+  </div>
+  <ul class="d small mt4">
+    <li><b>Real-data version:</b> instead of a random string, use real questions. From a long <b>doctor-visit transcript</b>, ask for the patient's <b>drug</b> or <b>blood type</b>.</li>
+    <li><span class="hl" data-h="p">Use private data</span> for this test. If the facts were in the model's training data, it might answer from memory instead of reading the context, and the test tells you nothing.</li>
+    <li><span class="kw">RULER</span> (<b>Hsieh et al., 2024</b>) is a similar test of how well a model handles long prompts.</li>
+  </ul>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: stretch;">
+  <div class="sticky green small" style="flex: 1;">
+    <span class="lbl think">Think of it like&hellip;</span> reading a long contract the night before signing: you remember the first page and the last page, and the middle blurs.
+  </div>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.12)" style="flex: 1.2;">
+    <span class="lbl why">Why it matters</span> A bigger context window doesn't mean everything in it gets used well. Put key instructions at the start or end, and if quality <b>drops as the context grows</b>, find ways to <b>shorten your prompts</b>.
+  </div>
+</div>
+
+<div class="sec box" data-box="blue" data-dash>
+  <span class="lbl ex">Recap of sections 1&ndash;4: the key components of a prompt</span>
+  <div class="row mt4" style="gap: 10pt; align-items: stretch;">
+    <div class="box small center" data-box="green" data-fill="rgba(120,222,130,.16)" style="flex: 1;"><b class="c-green">system prompt</b><br>the task description, role, rules (from the developer)</div>
+    <div class="box small center" data-box="purple" data-fill="rgba(180,150,230,.16)" style="flex: 1;"><b class="c-purple">user prompt</b><br>the actual task or question (from the user)</div>
+    <div class="box small center" data-box="orange" data-fill="rgba(255,176,90,.16)" style="flex: 1;"><b class="c-orange">examples</b><br>"shots" that show the task done right</div>
+    <div class="box small center" data-box="blue" data-fill="rgba(110,190,255,.16)" style="flex: 1;"><b class="c-blue">context</b><br>the information needed for the task</div>
+  </div>
+  <p class="small mt6">All four are joined by the chat template into <b>one input</b>, which must fit in the <b>context length</b>, and the model pays most attention to its <b>start and end</b>. Next: how to write each part well.</p>
+</div>
+
+</div></body></html>

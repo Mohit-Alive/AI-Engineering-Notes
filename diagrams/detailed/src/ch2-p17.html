@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 17 of 26">
+<ul class="d" style="margin-top: 0;">
+  <li>The reward model can be trained <b>from scratch</b> or <b>finetuned on top of</b> another model (the pre-trained or SFT model). Finetuning on top of the <b>strongest</b> foundation model seems to work best.</li>
+  <li>Must the reward model be as strong as the model it scores? Some think so, but a <b>weaker model can judge a stronger one</b>: judging is believed to be easier than generating (Ch 3).</li>
+</ul>
+
+<h3><span class="n">d)</span> Finetuning with the reward model</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>Now train the SFT model to produce answers the reward model scores <b>highest</b>. Prompts are picked at random from a set of prompts (e.g. real user prompts), the model answers, the reward model scores, and the model is updated. This is usually done with <span class="kw hl" data-h="p">PPO</span> (<b>proximal policy optimization</b>), an RL algorithm released by OpenAI in <b>2017</b>.</p>
+    <p class="think"><span class="lbl">Think of it like&hellip;</span> a dog learning tricks: try something, get a treat (high score) or not, slowly do more of what earns treats.</p>
+  </div>
+  <svg class="ill" width="196pt" height="130pt" viewBox="0 0 196 130">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="8" width="70" height="28" rx="5" stroke="#1d2742" stroke-width="1.3"/>
+      <rect x="118" y="8" width="72" height="28" rx="5" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.2)"/>
+      <rect x="118" y="92" width="72" height="28" rx="5" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.2)"/>
+      <rect x="6" y="92" width="70" height="28" rx="5" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.25)"/>
+      <path d="M78 22 H114 M108 17 L115 22 L108 27" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M154 38 V88 M149 82 L154 89 L159 82" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M116 106 H80 M86 101 L79 106 L86 111" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M41 90 V40 M36 46 L41 39 L46 46" stroke="#1d2742" stroke-width="1.2"/>
+    </g>
+    <text x="41" y="26" text-anchor="middle" font-size="10">prompt</text>
+    <text x="154" y="26" text-anchor="middle" font-size="10" fill="#2c7a4b">SFT model</text>
+    <text x="154" y="104" text-anchor="middle" font-size="9.5" fill="#6a3d9a">reward model</text>
+    <text x="154" y="115" text-anchor="middle" font-size="8.5" fill="#6a3d9a">scores answer</text>
+    <text x="41" y="104" text-anchor="middle" font-size="9.5" fill="#c9701c">PPO update</text>
+    <text x="41" y="115" text-anchor="middle" font-size="8.5" fill="#c9701c">aim: max score</text>
+    <text x="160" y="66" font-size="8.5" fill="#6b7080">answer</text>
+  </svg>
+</div>
+
+<h3><span class="n">e)</span> Alternatives and open questions</h3>
+<table class="h mt2">
+  <tr><td style="width: 118pt;"><b class="c-purple">DPO</b><br><span class="tiny c-grey">Rafailov et al., 2023</span></td><td><b>Direct Preference Optimization</b>: learns from comparison data <b>directly</b>, simpler than RLHF. Meta switched from <b>RLHF (Llama 2)</b> to <b>DPO (Llama 3)</b> to reduce complexity.</td></tr>
+  <tr><td><b class="c-green">Best of N</b><br><span class="tiny c-grey">skip RL entirely</span></td><td><b>Stitch Fix</b> and <b>Grab</b> found the reward model alone good enough: generate <b>several outputs</b> and keep the ones the reward model scores highest. This uses how models sample (&sect;4.3).</td></tr>
+  <tr><td><b>Why does it work?</b></td><td>RLHF and DPO both improve on SFT alone, but <b>why</b> is still debated. Preference finetuning will likely change a lot.</td></tr>
+  <tr><td><b>Root cause</b></td><td>SFT and preference finetuning both exist to fix <b>low-quality pre-training data</b>. With better data or training methods, we might not need them at all.</td></tr>
+</table>
+<p class="small c-grey mt4">Side note: sometimes a <i>misaligned</i> model is useful, e.g. to test how convincing AI-made fake news could be.</p>
+
+<h2 class="mt10"><span class="n">4.</span> <span class="c-orange ul" data-u="orange" data-double>Sampling</span></h2>
+<p>A model builds its output through <span class="kw hl" data-h="o">sampling</span>: choosing each next token from all the possible options. Sampling makes AI outputs <b>probabilistic</b> (a bit random), which explains behaviours like <b>inconsistency</b> and <b>hallucination</b> (&sect;4.5).</p>
+
+<h2 class="mt6" style="font-size: 19pt;"><span class="n">4.1</span> <span class="c-orange">Sampling Fundamentals</span></h2>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>A neural network first computes the <b>probability of each possible outcome</b>. A <b>spam classifier</b> has two outcomes: e.g. spam 90%, not spam 10%. With a rule like "spam if above 50%", this email is marked spam.</p>
+    <p>A language model does the same over <b>every token in its vocabulary</b> (could be 100,000 options) to pick the next token.</p>
+  </div>
+  <svg class="ill" width="200pt" height="96pt" viewBox="0 0 200 96">
+    <g class="hand" stroke-linecap="round">
+      <path d="M10 78 H196" stroke="#6b7080" stroke-width="1" fill="none"/>
+      <rect x="18" y="42" width="22" height="36" fill="rgba(255,140,185,.5)" stroke="#c2352b" stroke-width="1"/>
+      <rect x="52" y="18" width="22" height="60" fill="rgba(120,222,130,.55)" stroke="#2c7a4b" stroke-width="1"/>
+      <rect x="86" y="56" width="22" height="22" fill="rgba(180,150,230,.5)" stroke="#6a3d9a" stroke-width="1"/>
+      <rect x="120" y="66" width="22" height="12" fill="rgba(110,190,255,.5)" stroke="#2350a8" stroke-width="1"/>
+      <rect x="154" y="73" width="22" height="5" fill="rgba(255,176,90,.6)" stroke="#c9701c" stroke-width="1"/>
+    </g>
+    <text x="29" y="90" text-anchor="middle" font-size="9">red</text>
+    <text x="63" y="90" text-anchor="middle" font-size="9">green</text>
+    <text x="97" y="90" text-anchor="middle" font-size="9">purple</text>
+    <text x="131" y="90" text-anchor="middle" font-size="9">blue</text>
+    <text x="165" y="90" text-anchor="middle" font-size="9">the</text>
+    <text x="29" y="38" text-anchor="middle" font-size="8.5">30%</text>
+    <text x="63" y="14" text-anchor="middle" font-size="8.5">50%</text>
+    <text x="132" y="24" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">"My favorite color is &hellip;"</text>
+  </svg>
+</div>
+
+<h3><span class="n">a)</span> Logits and softmax</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p style="margin-top: 0;">For each input, the model outputs a <span class="kw hl" data-h="b">logit vector</span>: <b>one raw score per token</b> in the vocabulary (so its length = vocabulary size). Bigger logit = more likely, but logits are <b>not probabilities</b>: they don't add up to 1 and can be <b>negative</b>. A <span class="kw">softmax</span> layer converts them:</p>
+    <div class="center mt2"><span class="cav c-blue" style="font-size: 18pt; font-weight: 700;">p<sub>i</sub> = softmax(x<sub>i</sub>) = e<sup>x<sub>i</sub></sup> &divide; &Sigma;<sub>j</sub> e<sup>x<sub>j</sub></sup></span></div>
+  </div>
+  <div class="eg small" data-box="green" data-dash style="width: 196pt; margin-top: 0;"><span class="lbl">Worked example</span><br>logits: cat = 2, dog = 1, car = &minus;1<br>e<sup>2</sup> = 7.39, e<sup>1</sup> = 2.72, e<sup>&minus;1</sup> = 0.37; total 10.48<br>&rarr; probabilities <b>0.71, 0.26, 0.04</b><br><span class="c-grey">all positive, add up to 1 (rounded)</span></div>
+</div>
+</div></body></html>

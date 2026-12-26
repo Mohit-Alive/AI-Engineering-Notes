@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--blue); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.op { width: 64pt; font-size: 9.6pt; line-height: 1.15; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 4 of 20">
+
+<h2 class="c-blue ul" data-u="blue" style="font-size: 20pt;">2.2 Cross entropy</h2>
+<div class="mt2">A model's <span class="kwd hl" data-h="b">cross entropy</span> on a dataset = <b>how hard it is for the model to predict what comes next</b> in that dataset. Training tries to make the model learn the data's distribution, i.e. push this number down.</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <div class="small">It depends on <b>two things</b>. Let <b>P</b> = the true distribution of the training data and <b>Q</b> = the distribution the model learned:</div>
+    <ol class="small mt2" style="padding-left: 16pt;">
+      <li>how predictable the data is: the data's <b>entropy</b>, <b class="c-green">H(P)</b></li>
+      <li>how far the model's Q is from the true P: the <b>Kullback&ndash;Leibler (KL) divergence</b>, <b class="c-red">D<sub>KL</sub>(P&#8214;Q)</b></li>
+    </ol>
+    <div class="box mt6 center" data-box="blue" data-fill="rgba(110,190,255,.12)" style="padding: 7pt 6pt;">
+      <div class="cav" style="font-size: 23pt; line-height: 1;">H(P, Q) = <span class="c-green">H(P)</span> + <span class="c-red">D<sub>KL</sub>(P&#8214;Q)</span></div>
+      <div class="tiny c-grey mt2">cross entropy = data's own entropy + the model's extra "miss"</div>
+    </div>
+  </div>
+  <div class="sticky blue small" style="width: 176pt;"><b>Jargon: KL divergence</b><br>a number for how different two probability distributions are. It is <b>0</b> when they are identical and grows as they drift apart.</div>
+</div>
+
+<div class="think mt6">Think of it like&hellip; a weather forecaster. A city's weather has some built-in surprise that even a perfect forecaster can't remove (that's H(P)). A sloppy forecaster adds extra surprise on top (that's the KL part). Your total surprise is the cross entropy.</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 236pt;">
+    <div class="lab c-green">Worked example <span class="tiny c-grey" style="font-family: Kalam; font-weight: 400;">(made-up numbers)</span></div>
+    <svg class="ill mt2" width="236pt" height="92pt" viewBox="0 0 236 92">
+      <g class="hand" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70 4 V78" stroke="#1d2742" stroke-width="1" fill="none"/>
+        <rect x="70" y="8" width="120" height="16" stroke="#2c7a4b" stroke-width="1" fill="rgba(120,222,130,.45)"/>
+        <rect x="190" y="8" width="30" height="16" stroke="#c2352b" stroke-width="1" fill="rgba(255,140,185,.5)"/>
+        <rect x="70" y="32" width="120" height="16" stroke="#2c7a4b" stroke-width="1" fill="rgba(120,222,130,.45)"/>
+        <rect x="190" y="32" width="6" height="16" stroke="#c2352b" stroke-width="1" fill="rgba(255,140,185,.5)"/>
+        <rect x="70" y="56" width="120" height="16" stroke="#2c7a4b" stroke-width="1" fill="rgba(120,222,130,.45)"/>
+      </g>
+      <text x="64" y="20" text-anchor="end" font-size="9.5">model A</text>
+      <text x="64" y="44" text-anchor="end" font-size="9.5">model B</text>
+      <text x="64" y="68" text-anchor="end" font-size="9.5">perfect</text>
+      <text x="130" y="20" text-anchor="middle" font-size="8.5">H(P) = 2</text>
+      <text x="130" y="44" text-anchor="middle" font-size="8.5">H(P) = 2</text>
+      <text x="130" y="68" text-anchor="middle" font-size="8.5">H(P) = 2</text>
+      <text x="224" y="20" font-size="9" fill="#c2352b">+0.5</text>
+      <text x="200" y="44" font-size="9" fill="#c2352b">+0.1</text>
+      <text x="196" y="68" font-size="9" fill="#2c7a4b">+0</text>
+      <text x="130" y="90" text-anchor="middle" font-size="8" fill="#6b7080">bits per token</text>
+    </svg>
+  </div>
+  <div style="flex: 1;" class="small">
+    Say the data's entropy is <b>H(P) = 2 bits</b>.
+    <ul class="d mt2">
+      <li>Model A: KL = 0.5 &rarr; cross entropy <b>2.5</b></li>
+      <li>Model B: KL = 0.1 &rarr; cross entropy <b>2.1</b> &nbsp;<span class="c-green">(better)</span></li>
+      <li>A perfect model: KL = 0 &rarr; cross entropy = <b>2.0</b>, the floor. No model can go below the data's own entropy.</li>
+    </ul>
+    <div class="mt4">So cross entropy is the model's <b>estimate of the data's entropy</b>.</div>
+  </div>
+</div>
+
+<div class="row mt4" style="gap: 10pt; align-items: stretch;">
+  <div class="box small" data-box="blue" style="flex: 1;">Training <b>minimizes</b> cross entropy. If the model learns the data perfectly, KL = 0 and cross entropy equals the data's entropy.</div>
+  <div class="box small" data-box="red" style="flex: 1;">It is <b>not symmetric</b>: H(P, Q) &ne; H(Q, P). The order of P and Q matters.</div>
+</div>
+
+<!-- BPC / BPB -->
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue" style="font-size: 20pt;">2.3 Bits-per-character (BPC) and bits-per-byte (BPB)</h2>
+  <div class="small mt2">One unit for entropy and cross entropy is <b>bits</b>. Cross entropy of 6 bits = the model needs <b>6 bits per token</b>. But models <b>tokenize differently</b> (one uses words, another characters), so "bits per token" <b>can't be compared</b> across models. Fix: measure per character, or better, per byte.</div>
+  <div class="think mt4">Think of it like&hellip; comparing cars by "litres per trip" is unfair if the trips have different lengths. "Litres per km" is fair. Bits per token is "per trip"; bits per byte is "per km".</div>
+
+  <div class="row mt6" style="gap: 0; align-items: center;">
+    <div class="box center small" data-box="ink" style="width: 82pt; padding: 3pt;"><span class="cav" style="font-size: 20pt;">6</span><br>bits per token</div>
+    <div class="op center c-red">&divide; 2<br>characters<br>per token</div>
+    <div class="box center small" data-box="blue" style="width: 82pt; padding: 3pt;"><span class="cav c-blue" style="font-size: 20pt;">3</span><br>BPC</div>
+    <div class="op center c-red">&divide; &#8541;<br>byte per<br>character</div>
+    <div class="box center small" data-box="green" data-fill="hl-g" style="width: 82pt; padding: 3pt;"><span class="cav c-green" style="font-size: 20pt;">3.43</span><br>BPB</div>
+    <div class="small" style="flex: 1; padding-left: 12pt;"><b>Why &#8541;?</b> In <b>ASCII</b> each character uses 7 bits = &#8541; of a byte. In <b>UTF-8</b> a character takes 8 to 32 bits, so BPC shifts with the encoding. <b>BPB is the more standard metric.</b></div>
+  </div>
+
+  <div class="row mt8" style="gap: 12pt; align-items: flex-start;">
+    <table class="h" style="width: 282pt;">
+      <tr><th class="c-blue">metric</th><th>bits per&hellip;</th><th>comparable?</th></tr>
+      <tr><td style="white-space: nowrap;"><b>cross entropy</b></td><td>token</td><td class="c-red">no: tokenizers differ</td></tr>
+      <tr><td><b>BPC</b></td><td>character</td><td class="c-orange">varies by encoding</td></tr>
+      <tr><td><b>BPB</b></td><td>byte of raw data</td><td class="c-green">yes: the standard</td></tr>
+    </table>
+    <div class="box small" data-box="green" data-fill="rgba(120,222,130,.10)" style="flex: 1;">
+      <b class="c-green">BPB = compression.</b> BPB 3.43 means each original byte (8 bits) can be stored in 3.43 bits, so the model could squeeze text to <b>less than half</b> its size. E.g. a 1,000-byte text &rarr; 3,430 bits &asymp; 429 bytes.
+    </div>
+  </div>
+  <div class="mt8"><span class="lab c-blue">Why it matters:</span> when a paper reports BPB, you can compare models that use different tokenizers on a fair footing. A lower BPB means a better predictor, which is also a better compressor of text.</div>
+</div>
+
+</div></body></html>

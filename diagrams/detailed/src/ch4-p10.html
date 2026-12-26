@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 10 of 27"><div class="content">
+
+<h2 class="ul" data-u="orange"><span class="n">5.</span> Instruction-following capability</h2>
+<p><span class="hl kw" data-h="o">Instruction-following capability</span> = how well the model <b>does what you tell it</b>: the format, the length, the rules, the constraints. If the model follows instructions poorly, <b>it doesn't matter how good your instructions are</b>: the output will be bad.</p>
+<div class="think">a very talented chef who ignores the order. You asked for "no onions, small portion" and got a giant plate full of onions. Great cooking, wrong dish.</div>
+
+<ul class="d mt6">
+  <li>Following instructions is a <b>core requirement</b>; most foundation models are trained for it. <b>InstructGPT</b>, ChatGPT's predecessor, got its name because it was <b>finetuned to follow instructions</b>.</li>
+  <li>Stronger models usually follow instructions better: <b>GPT-4</b> beats <b>GPT-3.5</b> on most instructions, and <b>Claude-v2</b> beats <b>Claude-v1</b>.</li>
+</ul>
+
+<div class="cols sec" style="align-items: center;">
+  <div class="box" data-box="ink" data-fill="#fff" style="flex: 1.2;">
+    <span class="lbl c-orange">Example: domain skill fine, instruction-following poor</span>
+    <div class="mt2">Task: classify each tweet's sentiment, output <b>NEGATIVE</b>, <b>POSITIVE</b> or <b>NEUTRAL</b>.</div>
+    <div class="mono mt4">"Worst delivery ever" &rarr; <span class="c-red">ANGRY</span><br>"Best day!!" &rarr; <span class="c-red">HAPPY</span></div>
+    <div class="mt4">It <b>understands the sentiment</b> (domain-specific capability is fine) but ignores the allowed labels (<b>instruction-following is poor</b>).</div>
+  </div>
+  <div style="flex: 1;">
+    <ul class="d">
+      <li>Essential for <span class="kw">structured outputs</span> (e.g. <b>JSON</b>, or text matching a <b>regex</b> (regular expression, a text pattern)). Ask for A, B or C and get "That's correct" &rarr; this will likely <b>break the downstream code</b> that expects only A, B or C.</li>
+      <li>It goes <b>beyond structure</b>: "use only words of at most four characters" isn't structured, but must still be obeyed.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cols sec" style="align-items: center;">
+  <div class="sticky green" style="flex: 1;"><b>Real case: Ello</b>, a startup that helps kids read better, wants stories generated <span class="hl" data-h="g">using only words a given child can understand</span>. The model must stick to a limited pool of words.</div>
+  <div style="flex: 1.35;">
+    <h3 class="c-orange" style="margin-top: 0;">Why it's hard to measure</h3>
+    <ul class="d">
+      <li>It's easily <b>confused with</b> domain-specific or generation capability. Ask for a <b>l&#7909;c b&aacute;t</b> poem (a Vietnamese verse form) and the model fails: does it <b>not know the form</b>, or <b>not understand the task</b>?</li>
+      <li class="c-red"><b>Warning:</b> output quality also depends on the <b>quality of the instruction</b>. A poor result can mean a <b>bad model or a bad instruction</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<h3 class="c-orange sec" style="font-size: 15pt;"><span class="n">5.1</span> IFEval: can the format be checked by a program?</h3>
+<p style="margin-top: 0;">Benchmarks disagree on what instruction-following covers. The book uses two of them, <b>IFEval</b> and <b>INFOBench</b>, as ideas for building your own: which criteria, which instructions, which evaluation methods.</p>
+<p>Google's <span class="hl kw" data-h="o">IFEval</span> (<b>Instruction-Following Evaluation</b>, Zhou et al., 2023) checks whether outputs follow an <b>expected format</b>. It uses <b>25 types</b> of instructions that are <span class="kw">automatically verifiable</span>: a <b>program</b> can check them. E.g. "write a sentence using the word <i>ephemeral</i>" &rarr; a program checks the word is there.</p>
+<div class="cols mt4" style="align-items: flex-start;">
+  <table class="h" style="flex: 1.6;">
+    <tr><th style="width: 92pt;">Group</th><th>Kinds of instructions (my wording)</th></tr>
+    <tr><td><b>Keywords</b></td><td>include given keywords; a word appears N times; forbidden words; a letter appears N times</td></tr>
+    <tr><td><b>Language</b></td><td>the whole response in one stated language</td></tr>
+    <tr><td><b>Length constraints</b></td><td>N paragraphs; at least / around / at most N words or sentences; paragraph i starts with a given word</td></tr>
+    <tr><td><b>Detectable content</b></td><td>add a postscript (P.S.); include at least N [placeholders]</td></tr>
+    <tr><td><b>Detectable format</b></td><td>exactly N bullet points; a title in &laquo;double angle brackets&raquo;; answer with one of given options; highlight N sections; N marked sections; whole output in JSON</td></tr>
+  </table>
+  <div style="flex: 1;"><div class="box" data-box="orange" data-fill="rgba(255,176,90,.10)">
+    <span class="lbl c-orange">Score</span><br>
+    = instructions followed &divide; all instructions.
+    <div class="mt4 small">E.g. a prompt with 4 checkable rules: "3 bullets", "under 50 words", "include <i>budget</i>", "JSON". Output gets 3 right &rarr; <b>3/4 = 0.75</b>.</div>
+  </div>
+  <svg class="ill mt8" width="100%" height="92pt" viewBox="0 0 170 112">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="62" height="84" rx="4" stroke="#1d2742" stroke-width="1.2" fill="#fff"/>
+      <path d="M12 26 H56 M12 38 H50 M12 50 H56 M12 62 H44 M12 74 H52" stroke="#6b7080" stroke-width="1"/>
+      <path d="M68 52 H86 M81 48 L87 52 L81 56" stroke="#1d2742" stroke-width="1.1"/>
+      <rect x="90" y="30" width="34" height="44" rx="4" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.18)"/>
+      <path d="M126 52 H136" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M142 18 L146 23 L153 13 M142 40 L146 45 L153 35 M142 84 L146 89 L153 79" stroke="#2c7a4b" stroke-width="1.6"/>
+      <path d="M142 58 L152 68 M152 58 L142 68" stroke="#c2352b" stroke-width="1.6"/>
+    </g>
+    <text x="35" y="106" font-size="9" text-anchor="middle">model output</text>
+    <text x="107" y="50" font-size="9" text-anchor="middle">check</text>
+    <text x="107" y="61" font-size="9" text-anchor="middle">code</text>
+    <text x="158" y="22" font-size="8.5">bullets</text>
+    <text x="158" y="44" font-size="8.5">length</text>
+    <text x="158" y="67" font-size="8.5">keyword</text>
+    <text x="158" y="88" font-size="8.5">JSON</text>
+  </svg>
+  </div>
+</div>
+
+</div></div></body></html>

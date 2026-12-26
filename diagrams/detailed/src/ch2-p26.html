@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+.qa { counter-reset: q; }
+.qa div { margin-top: 3.5pt; font-size: 10.6pt; line-height: 1.25; }
+.qa .q { font-weight: 700; }
+.qa .a { color: var(--green); }
+.qa .a::before { content: "\2192  "; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 26 of 26">
+<h2><span class="n">&#10003;</span> <span class="c-green ul" data-u="green" data-double>Check yourself</span></h2> <span class="note c-grey">&nbsp; cover the green answers and try first</span>
+<div class="grid qa mt2" style="grid-template-columns: 1fr 1fr; gap: 0 16pt;">
+  <div><span class="q">1. Why do models do worse in Punjabi or Burmese than in English?</span><br><span class="a">Far less training data (Punjabi's ratio is 231.5), plus structure and culture; Burmese also needs ~10&times; more tokens, so it's slower and costlier.</span></div>
+  <div><span class="q">2. What two problems of seq2seq did the transformer fix?</span><br><span class="a">The decoder saw only the final hidden state, and input was processed one token at a time. Attention looks at every token; input runs in parallel.</span></div>
+  <div><span class="q">3. In attention, what are Q, K and V?</span><br><span class="a">Query = what the current step is looking for; key = each previous token's "page number"; value = its content. Score = Q&middot;K, then softmax, then mix the V's.</span></div>
+  <div><span class="q">4. Why is a long context expensive for transformers?</span><br><span class="a">Every previous token needs its own key and value vectors to compute and store (the KV cache), and attention cost grows quadratically.</span></div>
+  <div><span class="q">5. Mixtral 8x7B has 46.7B parameters. Why does it run like a 12.9B model?</span><br><span class="a">It's a mixture of experts: only 2 of 8 experts are active per token per layer, so only 12.9B parameters are used per token.</span></div>
+  <div><span class="q">6. Chinchilla rule: how many tokens for a 3B model?</span><br><span class="a">About 20 &times; 3B = 60B training tokens; double the model, double the tokens.</span></div>
+  <div><span class="q">7. FLOPs vs FLOP/s?</span><br><span class="a">FLOPs = total operations a task needs; FLOP/s = how many a machine does per second.</span></div>
+  <div><span class="q">8. What are the two steps of post-training, and their data?</span><br><span class="a">SFT on demonstration data (prompt, response); preference finetuning on comparison data (prompt, winner, loser), e.g. RLHF or DPO.</span></div>
+  <div><span class="q">9. Why train the reward model on comparisons, not 1&ndash;10 scores?</span><br><span class="a">Pointwise scores vary between labelers and even for one labeler; choosing the better of two is easier and more consistent.</span></div>
+  <div><span class="q">10. Logits A = 1, B = 2. What happens as temperature drops below 0.1?</span><br><span class="a">B gets picked almost always (at T = 1 it's 73%, at T = 0.5 it's 88%).</span></div>
+  <div><span class="q">11. Top-k vs top-p?</span><br><span class="a">Top-k keeps a fixed k tokens (saves compute); top-p keeps the smallest set whose probabilities reach p, so it adapts to the question.</span></div>
+  <div><span class="q">12. Name two causes of hallucination the book discusses.</span><br><span class="a">Self-delusion (the model treats its own output as fact) and mismatched knowledge (SFT teaches it to copy knowledge it lacks).</span></div>
+</div>
+
+<h2 class="mt8"><span class="n">&#9733;</span> <span class="c-orange ul" data-u="orange" data-double>Key takeaways</span></h2>
+<ul class="d s mt2">
+  <li><b>Data decides ability.</b> Models are good at what's in their data; curate for your language or domain, and favour quality over sheer quantity.</li>
+  <li><b>The transformer rules</b> thanks to attention and parallel input, but output is still one token at a time, and long context is costly. SSMs like Mamba and Jamba are the challengers.</li>
+  <li><b>Scale = parameters, training tokens, FLOPs.</b> Budget first; Chinchilla says ~20 tokens per parameter, but cheaper-to-serve smaller models are often wiser. Data and electricity limit future scaling.</li>
+  <li><b>Post-training turns a completer into an assistant</b>: SFT teaches conversation, preference finetuning (RLHF, DPO) teaches what people prefer. Both patch weak pre-training data.</li>
+  <li><b>Sampling shapes every answer.</b> Temperature, top-k, top-p and stop conditions trade creativity against consistency; test time compute and structured-output tricks buy quality.</li>
+  <li><b>AI is probabilistic</b>: great for creativity, but expect inconsistency and hallucination, and design your system around them.</li>
+</ul>
+
+<div class="box mt8" data-box="blue" style="padding: 6pt 10pt;">
+  <span class="lbl c-blue">The chapter's big picture</span>
+  <div class="small mt2">Most people use ready-made models, so what matters is how design choices shape them. Human preference is diverse and can't fit one formula, so post-training is far from foolproof. And the probabilistic nature that makes models fun also makes them unpredictable. The way forward: make AI engineering, if not deterministic, at least <b>systematic</b>, starting with a solid <b>evaluation pipeline</b> (Ch 3 and 4).</div>
+</div>
+</div></body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+.map { width: 100%; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 1 of 23">
+
+<h1><span class="ch">Ch 1</span> &nbsp;Introduction to Building AI Applications with Foundation Models</h1>
+<div class="sub">AI Engineering, Chip Huyen &mdash; detailed notes</div>
+
+<div class="row sec" style="gap: 14pt;">
+  <div style="width: 300pt;">
+    <h2 class="s c-blue ul" data-u="blue">What this chapter is about</h2>
+    <p>A few companies now train huge AI models, and everyone else can use them, often with a single line of code. This chapter tells the story of <b>how we got here</b>, <b>what people build</b> with these models, <b>how to plan</b> an AI product, and <b>what an AI engineer actually does</b>.</p>
+    <p class="mt4">It is an overview chapter: many ideas are only <i>introduced</i> here and explained properly in later chapters (the notes say which one).</p>
+  </div>
+  <div class="sticky" style="flex: 1; margin-top: 8pt;">
+    <div class="lbl c-red">Words you need first</div>
+    <ul class="d small mt2">
+      <li><b>Model</b>: a program that learned patterns from lots of examples.</li>
+      <li><b>ML</b> (machine learning): making computers learn from data instead of following hand-written rules.</li>
+      <li><b>API</b>: a door one program uses to ask another program (often over the internet) to do something.</li>
+      <li><b>Traditional ML</b>: in this book, all ML <i>before</i> foundation models.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- scale story -->
+<div class="sec">
+  <h2 class="s c-purple ul" data-u="purple">The whole story in one word: SCALE</h2>
+  <p>The author's one word for AI after 2020 is <b class="hl">scale</b>. The models behind ChatGPT, Google's Gemini and Midjourney are so big that they use a <b>noticeable share of the world's electricity</b>, and we risk <b>running out of public internet data</b> to train them. Scaling up had <b>two big consequences</b>:</p>
+  <div class="row mt6" style="gap: 0; align-items: center;">
+    <div id="sc" class="box center" data-box="purple" data-fill="#f1e9fa" style="width: 78pt; padding: 10pt 4pt;">
+      <div class="lbl c-purple" style="font-size: 19pt;">SCALE</div><div class="tiny">bigger models, more data, more compute</div>
+    </div>
+    <div style="width: 30pt;"></div>
+    <div style="width: 196pt;">
+      <div id="c1" class="box small" data-box="blue"><b class="c-blue">1. More capable models</b><br>they can do more tasks, so more apps become possible and people use AI to be more productive.</div>
+      <div id="c2" class="box small mt8" data-box="red"><b class="c-red">2. Only a few can afford to train them</b><br>(data, compute, talent) &rarr; <b>model as a service</b>: those few offer their models to everyone else through APIs.</div>
+    </div>
+    <div style="width: 30pt;"></div>
+    <div id="res" class="box" data-box="green" data-fill="hl-g" style="flex: 1; padding: 8pt 9pt;">
+      <div class="lbl c-green">Result</div>
+      <div class="small">Demand for AI apps went <b>up</b>; the barrier to build them went <b>down</b>. So <b class="hl" data-h="y">AI engineering</b>, building applications on top of readily available models, became one of the <b>fastest-growing engineering disciplines</b>.</div>
+    </div>
+  </div>
+  <i class="arr" data-from="sc" data-to="c1" data-fs="r" data-ts="l" data-c="purple" data-curve="-.15"></i>
+  <i class="arr" data-from="sc" data-to="c2" data-fs="r" data-ts="l" data-c="purple" data-curve=".15"></i>
+  <i class="arr" data-from="c1" data-to="res" data-fs="r" data-ts="l" data-c="green" data-curve=".1"></i>
+  <i class="arr" data-from="c2" data-to="res" data-fs="r" data-ts="l" data-c="green" data-curve="-.1"></i>
+  <p class="mt8 small">Building apps on ML models is <b>not new</b>: AI already powered <b>product recommendations</b>, <b>fraud detection</b> and <b>churn prediction</b> (guessing which customers will leave). What is new: the models are <b>large-scale and readily available</b>. Many old principles still apply, but there are new possibilities and new challenges.</p>
+</div>
+
+<!-- map -->
+<div class="sec">
+  <h2 class="s c-green ul" data-u="green">Map of the chapter</h2>
+  <svg class="ill map mt2" width="527pt" height="146pt" viewBox="0 0 527 146">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M168 36 H190 M350 36 H360 M440 66 V82 M190 112 H176" stroke="#6b7080" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <path d="M186 32 L191 36 L186 40 M356 32 L361 36 L356 40 M436 78 L440 83 L444 78 M180 108 L175 112 L180 116" stroke="#6b7080" stroke-width="1.2"/>
+      <rect x="8" y="6" width="160" height="60" rx="6" stroke="#2350a8" stroke-width="1.5" fill="#e7f0fc"/>
+      <rect x="190" y="6" width="160" height="60" rx="6" stroke="#c9701c" stroke-width="1.5" fill="#fbeedd"/>
+      <rect x="360" y="6" width="160" height="60" rx="6" stroke="#6a3d9a" stroke-width="1.5" fill="#f1e9fa"/>
+      <rect x="190" y="84" width="330" height="58" rx="6" stroke="#2c7a4b" stroke-width="1.5" fill="#e3f4e2"/>
+      <rect x="8" y="84" width="168" height="58" rx="6" stroke="#1d2742" stroke-width="1.3" fill="#fff6c8"/>
+    </g>
+    <text x="16" y="24" font-size="13" fill="#2350a8">1. The Rise of AI Engineering</text>
+    <text x="16" y="40" font-size="10.5">language model &#8594; LLM &#8594;</text>
+    <text x="16" y="53" font-size="10.5">foundation model &#8594; AI engineering</text>
+    <text x="198" y="24" font-size="13" fill="#c9701c">2. Foundation Model Use Cases</text>
+    <text x="198" y="40" font-size="10.5">8 groups: coding, images, writing,</text>
+    <text x="198" y="53" font-size="10.5">education, bots, info, data, workflows</text>
+    <text x="368" y="24" font-size="13" fill="#6a3d9a">3. Planning AI Applications</text>
+    <text x="368" y="40" font-size="10.5">why build it, role of AI &amp; humans,</text>
+    <text x="368" y="53" font-size="10.5">moats, metrics, milestones, upkeep</text>
+    <text x="198" y="102" font-size="13" fill="#2c7a4b">4. The AI Engineering Stack</text>
+    <text x="198" y="118" font-size="10.5">3 layers; model development &amp; application development up close;</text>
+    <text x="198" y="131" font-size="10.5">AI engineering vs ML engineering vs full-stack engineering</text>
+    <text x="16" y="102" font-size="13">5. Wrap-up</text>
+    <text x="16" y="118" font-size="10.5">glossary, check yourself,</text>
+    <text x="16" y="131" font-size="10.5">key takeaways</text>
+  </svg>
+  <div class="row mt4" style="gap: 12pt; align-items: flex-start;">
+    <div class="why" style="flex: 1;"><span class="lbl">How to read these notes:</span> each idea starts with its <b class="hl">keyword</b> (the book's own term), then a plain meaning, an everyday comparison <span class="think" style="font-size: 13pt;">(in purple)</span>, a small example, and then the full details.</div>
+    <div class="why" style="width: 210pt;"><span class="lbl">The book's 2 goals here:</span> explain <b>why AI engineering appeared</b>, and give an <b>overview of how to build</b> apps on foundation models.</div>
+  </div>
+</div>
+
+</div></body></html>

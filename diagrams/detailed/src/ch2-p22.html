@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 22 of 26">
+<h3 style="margin-top: 0;"><span class="n">d)</span> Constrained sampling: only allow valid tokens</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p><span class="kw hl" data-h="p">Constrained sampling</span> steers generation toward certain constraints (usually through structured-output tools). Recall: to pick a token, the model makes a <b>logit vector</b>. Constrained sampling <b>filters that vector</b>, keeping only tokens that meet the constraints, then samples from those.</p>
+    <p class="think"><span class="lbl">Think of it like&hellip;</span> a form field that only accepts digits: other keys just don't work.</p>
+  </div>
+  <svg class="ill" width="200pt" height="112pt" viewBox="0 0 200 112">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="10" width="70" height="18" rx="3" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.25)"/>
+      <rect x="6" y="32" width="70" height="18" rx="3" stroke="#6b7080" stroke-width="1"/>
+      <rect x="6" y="54" width="70" height="18" rx="3" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.25)"/>
+      <rect x="6" y="76" width="70" height="18" rx="3" stroke="#6b7080" stroke-width="1"/>
+      <path d="M12 41 H70 M12 85 H70" stroke="#c2352b" stroke-width="1.5"/>
+      <path d="M84 52 H118 M112 47 L119 52 L112 57" stroke="#1d2742" stroke-width="1.3"/>
+      <rect x="126" y="30" width="68" height="44" rx="5" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.18)"/>
+    </g>
+    <text x="41" y="23" text-anchor="middle" font-size="9.5">"name"</text>
+    <text x="41" y="45" text-anchor="middle" font-size="9.5" fill="#6b7080">Hello</text>
+    <text x="41" y="67" text-anchor="middle" font-size="9.5">"age"</text>
+    <text x="41" y="89" text-anchor="middle" font-size="9.5" fill="#6b7080">{</text>
+    <text x="160" y="50" text-anchor="middle" font-size="9.5" fill="#2c7a4b">sample only</text>
+    <text x="160" y="62" text-anchor="middle" font-size="9.5" fill="#2c7a4b">valid tokens</text>
+    <text x="100" y="108" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">after { a JSON key must come next</text>
+  </svg>
+</div>
+<ul class="d mt2">
+  <li>Most cases need a <b>grammar</b>: rules for what's allowed at each step. E.g. JSON grammar says after <span class="mono">{</span> you can't have another <span class="mono">{</span>, unless it's inside a string, as in <span class="mono">{"key": "{{string}}"}</span>.</li>
+  <li><b class="c-red">Downsides:</b> building that grammar into sampling is <b>non-trivial</b>; each format (JSON, YAML, regex, CSV &hellip;) needs <b>its own grammar</b>, so it's <b>less generalizable</b> (only formats your tools or team support); grammar checks can <b>add latency</b>.</li>
+  <li>Some are against it: they think those resources are better spent <b>training models to follow instructions</b>.</li>
+</ul>
+
+<h3><span class="n">e)</span> Finetuning: the most effective and general way</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p style="margin-top: 0;">Finetune the model on <b>examples in your format</b>. It works for <b>any</b> format. Simple finetuning doesn't <i>guarantee</i> the format, but it's <b>much more reliable than prompting</b>.</p>
+    <p>For some tasks you can <b>guarantee</b> it by changing the architecture first. For <b>classification</b>, add a <span class="kw hl" data-h="b">classifier head</span> on top of the foundation model, so it can only output one of the preset classes. This is called <span class="kw">feature-based transfer</span> (more in Ch 7).</p>
+    <ul class="d small">
+      <li>Train the <b>whole model end-to-end</b> (more resources, better results) or <b>just part of it</b>, such as the classifier head.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="176pt" height="132pt" viewBox="0 0 176 132">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="20" y="66" width="136" height="56" rx="6" stroke="#2350a8" stroke-width="1.4" fill="rgba(110,190,255,.18)"/>
+      <path d="M88 64 V50" stroke="#1d2742" stroke-width="1.2"/>
+      <rect x="44" y="28" width="88" height="22" rx="4" stroke="#6a3d9a" stroke-width="1.4" fill="rgba(180,150,230,.3)"/>
+      <path d="M64 26 L40 10 M88 26 V10 M112 26 L136 10" stroke="#1d2742" stroke-width="1.1"/>
+    </g>
+    <text x="88" y="92" text-anchor="middle" font-size="10" fill="#2350a8">foundation model</text>
+    <text x="88" y="106" text-anchor="middle" font-size="9" fill="#2350a8">(base)</text>
+    <text x="88" y="43" text-anchor="middle" font-size="9.5" fill="#6a3d9a">classifier head</text>
+    <text x="30" y="8" font-size="9">A</text><text x="85" y="8" font-size="9">B</text><text x="138" y="8" font-size="9">C</text>
+    <text x="88" y="130" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">only 3 possible outputs</text>
+  </svg>
+</div>
+
+<div class="box mt6" data-box="orange" style="padding: 5pt 9pt;">
+  <span class="lbl c-orange">Summary of the five methods</span>
+  <table class="h mt2">
+    <tr><td style="width: 120pt;"><b>Prompting</b></td><td>easy; no guarantee; a judge call adds cost and latency</td></tr>
+    <tr><td><b>Post-processing</b></td><td>cheap scripts for common small mistakes</td></tr>
+    <tr><td><b>Test time compute</b></td><td>retry until valid; more calls</td></tr>
+    <tr><td><b>Constrained sampling</b></td><td>filter logits with a grammar; per-format work; may add latency</td></tr>
+    <tr><td><b>Finetuning</b></td><td>most effective and general; a classifier head guarantees valid classes</td></tr>
+  </table>
+</div>
+<p class="small mt4">These techniques exist because we assume the model <b>can't produce structure by itself</b>. As models follow instructions better, the author expects them to matter <b>less</b>.</p>
+
+<h2 class="mt8" style="font-size: 19pt;"><span class="n">4.5</span> <span class="c-orange">The Probabilistic Nature of AI</span></h2>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p style="margin-top: 0;">Because outputs are sampled, AI models are <span class="kw hl" data-h="o">probabilistic</span>. Ask a friend "What's the best cuisine in the world?" twice, a minute apart, and you get the same answer. Ask an AI twice and the answer can change: if it gives Vietnamese cuisine <b>70%</b> and Italian <b>30%</b>, it says "Vietnamese" 70% of the time and "Italian" 30%.</p>
+    <p>The opposite is <span class="kw">deterministic</span>: the outcome is fixed, with no random variation.</p>
+  </div>
+  <svg class="ill" width="150pt" height="104pt" viewBox="0 0 150 104">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="75" cy="50" r="40" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,176,90,.35)"/>
+      <path d="M75 50 V10 A40 40 0 0 0 37 62 Z" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.55)"/>
+    </g>
+    <text x="86" y="66" text-anchor="middle" font-size="9.5">Vietnamese</text>
+    <text x="86" y="78" text-anchor="middle" font-size="9.5">70%</text>
+    <text x="56" y="38" text-anchor="middle" font-size="9" fill="#2350a8">Italian</text>
+    <text x="56" y="49" text-anchor="middle" font-size="9" fill="#2350a8">30%</text>
+    <text x="75" y="102" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">same question, a spin each time</text>
+  </svg>
+</div>
+<ul class="d mt2">
+  <li>Models are trained on huge data: an aggregation of the opinions of the masses. <b>Anything with a non-zero probability</b>, however far-fetched or wrong, <b>can be generated</b>. (Chances low, but never zero.) If an essay claiming all US presidents are aliens was in the training data, the model might one day say the current president is an alien.</li>
+  <li><b class="c-green">Great for creative work</b>: creativity is exploring beyond the common paths, so AI is a fine brainstorming sidekick. <b class="c-red">A pain for everything else</b>: it causes <b>inconsistency</b> and <b>hallucination</b>.</li>
+</ul>
+</div></body></html>

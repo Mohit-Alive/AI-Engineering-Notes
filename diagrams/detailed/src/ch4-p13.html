@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 13 of 27"><div class="content">
+
+<h3 class="c-red" style="margin-top: 0; font-size: 15pt;">Putting the criteria in one table</h3>
+<p style="margin-top: 0;">The book's example of criteria for a <b>fictional application</b>. Each row: what you measure, with which benchmark, the <b>hard requirement</b> (must meet) and the <b>ideal</b> (would love). The <b>scale</b> row matters most when choosing a model API: the service must handle your traffic.</p>
+<table class="h mt4">
+  <tr><th>Criteria</th><th>Metric</th><th>Benchmark</th><th>Hard requirement</th><th>Ideal</th></tr>
+  <tr><td><b>Cost</b></td><td>cost per output token</td><td>&mdash;</td><td>&lt; $30.00 / 1M tokens</td><td>&lt; $15.00 / 1M tokens</td></tr>
+  <tr><td><b>Scale</b></td><td>TPM (tokens per minute)</td><td>&mdash;</td><td>&gt; 1M TPM</td><td>&gt; 1M TPM</td></tr>
+  <tr><td><b>Latency</b></td><td>time to first token (P90)</td><td>internal user prompt dataset</td><td>&lt; 200 ms</td><td>&lt; 100 ms</td></tr>
+  <tr><td><b>Latency</b></td><td>time per total query (P90)</td><td>internal user prompt dataset</td><td>&lt; 1 min</td><td>&lt; 30 s</td></tr>
+  <tr><td><b>Overall model quality</b></td><td>Elo score</td><td>Chatbot Arena's ranking</td><td>&gt; 1200</td><td>&gt; 1250</td></tr>
+  <tr><td><b>Code generation capability</b></td><td>pass@1</td><td>HumanEval</td><td>&gt; 90%</td><td>&gt; 95%</td></tr>
+  <tr><td><b>Factual consistency</b></td><td>internal GPT metric</td><td>internal hallucination dataset</td><td>&gt; 0.8</td><td>&gt; 0.9</td></tr>
+</table>
+<div class="small mt4"><b>Jargon:</b> <b>P90</b> = 90% of requests are at least this fast (the slowest 10% are ignored). <b>Elo score</b> = a rating from head-to-head comparisons, like chess ratings (Ch 3). <b>pass@1</b> = share of problems solved by the model's first attempt.</div>
+
+<div class="lbl c-purple sec" style="font-size: 16pt;">Part 2 &middot; Model selection</div>
+<h2 class="ul" data-u="purple"><span class="n">7.</span> Model selection</h2>
+<div class="cols" style="align-items: center;">
+  <div class="sticky pink" style="flex: 1; font-size: 12pt;">You don't really care which model is <b>the best</b>. You care which model is <span class="hl" data-h="p"><b>the best for your application</b></span>.</div>
+  <div style="flex: 1.5;">
+    <p style="margin-top: 0;">You'll pick models <b>over and over</b> as you try different adaptation techniques:</p>
+    <ul class="d">
+      <li><b>Prompt engineering</b>: often start with the <b>strongest model</b> to see if the task is feasible at all, then work backward to see if <b>smaller models</b> also work.</li>
+      <li><b>Finetuning</b>: often start with a <b>small model</b> to test your code, then move to the <b>biggest model your hardware fits</b> (e.g. one GPU).</li>
+    </ul>
+  </div>
+</div>
+
+<p class="mt6">Each round usually has <b>two steps</b>:</p>
+<div class="cols mt2" style="align-items: flex-start;">
+  <ol class="n" style="flex: 1.2;">
+    <li>Figure out the <span class="kw">best achievable performance</span>.</li>
+    <li>Map models on <b>cost vs performance</b> axes and pick the one giving the <span class="hl" data-h="p">best performance for your bucks</span>.</li>
+  </ol>
+  <svg class="ill" style="flex: 1;" width="100%" height="100pt" viewBox="0 0 190 120">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 104 H184 M20 104 V6" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M20 18 H184" stroke="#6a3d9a" stroke-width="1" stroke-dasharray="4 3"/>
+      <circle cx="160" cy="22" r="4.5" stroke="#1d2742" stroke-width="1.3"/>
+      <circle cx="122" cy="30" r="4.5" stroke="#1d2742" stroke-width="1.3"/>
+      <circle cx="62" cy="38" r="5" stroke="#2c7a4b" stroke-width="1.8" fill="rgba(120,222,130,.5)"/>
+      <circle cx="44" cy="76" r="4.5" stroke="#1d2742" stroke-width="1.3"/>
+      <circle cx="100" cy="64" r="4.5" stroke="#1d2742" stroke-width="1.3"/>
+    </g>
+    <text x="102" y="13" font-size="9" fill="#6a3d9a" text-anchor="middle">best achievable</text>
+    <text x="62" y="54" font-size="9.5" fill="#2c7a4b" text-anchor="middle">best value</text>
+    <text x="104" y="117" font-size="9" text-anchor="middle">cost &rarr;</text>
+    <text x="11" y="58" font-size="9" text-anchor="middle" transform="rotate(-90 11 58)">performance</text>
+  </svg>
+</div>
+<h3 class="c-purple sec" style="font-size: 15pt;"><span class="n">7.1</span> Hard vs soft attributes</h3>
+<table class="h big">
+  <tr><th></th><th class="c-red">Hard attributes</th><th class="c-green">Soft attributes</th></tr>
+  <tr><td><b>meaning</b></td><td><b>impossible or impractical</b> for you to change</td><td>things you <b>can</b> and are willing to <b>improve</b></td></tr>
+  <tr><td><b>examples</b></td><td>set by the provider (<b>license, training data, model size</b>) or by your own policies (<b>privacy, control</b>)</td><td><b>accuracy, toxicity, factual consistency</b></td></tr>
+  <tr><td><b>effect</b></td><td>can shrink the list of possible models <b>a lot</b></td><td>hard to judge how far they'll improve: be optimistic <i>and</i> realistic</td></tr>
+</table>
+
+</div></div></body></html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--orange); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.dr td { font-size: 10.6pt; padding: 2.5pt 5pt; }
+.pr { font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; background: #fff; padding: 6pt 9pt; }
+.tagp { font-family: "Caveat"; font-weight: 700; font-size: 13pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 13 of 20">
+
+<h3 class="c-orange" style="font-size: 15pt;">4.2 (cont.) Writing a good judge prompt</h3>
+<div class="small mt2">Prompting a judge is like prompting any AI app. A good judge prompt clearly states three things:</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <table class="h dr">
+      <tr><td style="width: 96pt;"><b class="c-orange">1. The task</b></td><td>what to do, e.g. "score how relevant the generated answer is to the question"</td></tr>
+      <tr><td><b class="c-orange">2. The criteria</b></td><td>what to look for, e.g. "does the answer contain enough information to address the question, according to the ground-truth answer?" <b>The more detail, the better.</b></td></tr>
+      <tr><td><b class="c-orange">3. The scoring system</b></td><td>
+        <b>classification</b>: good / bad, or relevant / irrelevant / neutral<br>
+        <b>discrete numbers</b>: 1 to 5 (a special case of classification where each class is a number, not a word; e.g. a Likert scale)<br>
+        <b>continuous numbers</b>: 0 to 1, e.g. for degree of similarity</td></tr>
+    </table>
+  </div>
+  <svg class="ill" width="150pt" height="150pt" viewBox="0 0 150 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 140 L20 6" stroke="#2c7a4b" stroke-width="1.4"/>
+      <path d="M15 14 L20 5 L25 14" stroke="#2c7a4b" stroke-width="1.4"/>
+      <rect x="32" y="8" width="112" height="30" rx="4" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.3)"/>
+      <rect x="32" y="50" width="112" height="30" rx="4" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.25)"/>
+      <rect x="32" y="92" width="112" height="30" rx="4" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.25)"/>
+    </g>
+    <text x="88" y="21" text-anchor="middle" font-size="9.5">classification</text>
+    <text x="88" y="33" text-anchor="middle" font-size="8" fill="#6b7080">good / bad</text>
+    <text x="88" y="63" text-anchor="middle" font-size="9.5">discrete 1&ndash;5</text>
+    <text x="88" y="75" text-anchor="middle" font-size="8" fill="#6b7080">narrow range best</text>
+    <text x="88" y="105" text-anchor="middle" font-size="9.5">continuous 0&ndash;1</text>
+    <text x="88" y="117" text-anchor="middle" font-size="8" fill="#6b7080">0.73? 0.74?</text>
+    <text x="12" y="80" text-anchor="middle" font-size="10" class="cv" fill="#2c7a4b" transform="rotate(-90 12 80)">works better</text>
+    <text x="88" y="140" text-anchor="middle" font-size="8.5" fill="#6b7080">as reported for AI judges</text>
+  </svg>
+</div>
+
+<div class="sticky green small mt8"><b class="c-green">Tips.</b> Language models handle <b>text better than numbers</b>, so judges reportedly do better with <b>classification</b> than with numeric scores. With numbers, <b>discrete beats continuous</b>, and the <b>wider the range, the worse</b> the judge gets; 1 to 5 is typical. <b>Add examples</b> of what each score looks like (a 1, a 2, &hellip; a 5) and, if possible, <b>why</b> it earns that score. (Prompting best practices: Chapter 5.)</div>
+
+<div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+  <div class="pr" data-box="grey" style="flex: 1.25;">
+    <span class="tagp c-orange">task</span> Score how relevant the generated answer is to the question, from 1 to 5, using the ground-truth answer, and give your reason.<br>
+    <span class="tagp c-orange">criteria</span> Focus on whether the answer has enough information to address the question, according to the ground truth.<br>
+    <span class="tagp c-orange">scoring + example</span> An answer that contradicts the ground truth gets a low 1&ndash;2. Example: the ground truth says the sky is blue, the answer says it isn't &rarr; 1&ndash;2, and the reason names the contradiction.
+  </div>
+  <div class="small" style="flex: 1;"><b>Real-world shape:</b> Azure AI Studio's <b>relevance</b> judge prompt (summarized left) has these parts plus a low-score example and its reason.
+    <div class="box mt6 center" data-box="orange" data-fill="rgba(255,176,90,.14)" style="padding: 5pt;"><span class="cav" style="font-size: 16pt;"><b>AI judge</b> = model + prompt</span><div class="tiny">(+ its sampling settings)</div><div class="tiny">change <b>any</b> of them &rarr; it's a <b>different judge</b></div></div>
+  </div>
+</div>
+
+<!-- limitations -->
+<div class="sec">
+  <h3 class="c-red" style="font-size: 15pt;">4.3 Limitations of AI as a judge</h3>
+  <div class="small mt2">Many teams hesitate: AI grading AI feels <b>circular</b> (tautological), AI is <b>probabilistic</b>, and judges add <b>cost and latency</b>. Some use it only as a <b>fallback</b>, especially in production.</div>
+  <div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <div class="lab c-red">Limitation 1: inconsistency</div>
+      <div class="small mt2">Trustworthy evaluation must be <b>consistent</b>, yet the same judge on the same input can give <b>different scores</b> with a reworded prompt, or even the <b>same prompt run twice</b>.</div>
+      <ul class="d small mt4">
+        <li><b>Fixes:</b> set the sampling variables (Chapter 2); put evaluation examples in the prompt. Zheng et al. (2023): examples raised <b>GPT-4</b>'s consistency from <b>65% to 77.5%</b>.</li>
+        <li><b>But</b> consistent &ne; accurate: a judge can make the <b>same mistake every time</b>. And longer prompts cost more: the extra examples made their GPT-4 spending <b>quadruple</b>.</li>
+      </ul>
+    </div>
+    <svg class="ill" width="150pt" height="120pt" viewBox="0 0 150 120">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="40" width="44" height="36" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="70" y="40" width="46" height="36" rx="5" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.25)"/>
+        <path d="M50 58 H68" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M116 52 L132 22 M116 58 H134 M116 64 L132 94" stroke="#1d2742" stroke-width="1"/>
+      </g>
+      <text x="28" y="55" text-anchor="middle" font-size="8.5">same</text>
+      <text x="28" y="66" text-anchor="middle" font-size="8.5">input</text>
+      <text x="93" y="62" text-anchor="middle" font-size="8.5">judge</text>
+      <text x="140" y="20" text-anchor="middle" font-size="12" class="cv" fill="#c2352b">4</text>
+      <text x="142" y="63" text-anchor="middle" font-size="12" class="cv" fill="#c2352b">2</text>
+      <text x="140" y="106" text-anchor="middle" font-size="12" class="cv" fill="#c2352b">5</text>
+      <text x="62" y="112" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">run 3 times, 3 scores</text>
+    </svg>
+  </div>
+  <div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <div class="lab c-red">Limitation 2: criteria ambiguity</div>
+      <div class="small mt2">Unlike many hand-designed metrics, AI-judge metrics are <b>not standardized</b>, so they're easy to misread and misuse. MLflow, Ragas and LlamaIndex all have a built-in <b>faithfulness</b> criterion (is the output faithful to the given context?), but with different instructions and scoring:</div>
+    </div>
+    <table class="h dr" style="width: 196pt;">
+      <tr><th class="c-red">tool</th><th>faithfulness scored as</th></tr>
+      <tr><td><b>MLflow</b></td><td>1 to 5</td></tr>
+      <tr><td><b>Ragas</b></td><td>0 or 1 per statement</td></tr>
+      <tr><td><b>LlamaIndex</b></td><td>YES or NO</td></tr>
+    </table>
+  </div>
+  <div class="small mt4">For the same (context, answer) pair, MLflow might say <b>3</b>, Ragas <b>1</b> and LlamaIndex <b>NO</b>. Which do you believe? The scores <b>can't be compared</b>.</div>
+</div>
+
+</div></body></html>

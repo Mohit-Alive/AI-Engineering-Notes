@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.ch td { font-size: 10.6pt; padding: 2.5pt 5pt; line-height: 1.24; }
+.ch td.k { width: 104pt; }
+.ch td.k b { font-size: 11.6pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 2 of 20">
+
+<h2 class="c-red ul" data-u="red">1. Challenges of evaluating foundation models</h2>
+<div>Evaluating ML models was always hard. <b>Foundation models</b> make it even harder, for five reasons:</div>
+
+<table class="h ch mt4">
+  <tr><th class="c-red">Challenge</th><th>In plain words</th><th>Example / think of it like&hellip;</th></tr>
+  <tr><td class="k"><b class="c-red">1. Smarter models are harder to evaluate</b></td>
+      <td>The better the AI, the more skill and time it takes to check. You can't judge by <b>how it sounds</b>: you must <b>fact-check</b>, <b>reason</b>, bring <b>domain expertise</b>.</td>
+      <td>Anyone can spot a first grader's wrong sum; few can check a PhD-level proof. A gibberish summary is easy to reject; to check a <b>coherent</b> one you may need to read the book.</td></tr>
+  <tr><td class="k"><b class="c-red">2. Open-ended outputs</b></td>
+      <td>Classic ML is <b>close-ended</b>: compare with the one expected answer. Open-ended tasks have <b>so many correct answers</b> you can't list them all.</td>
+      <td>Classifier: expected <span class="mono">X</span>, got <span class="mono">Y</span> &rarr; wrong. Done. But one article has countless good summaries.</td></tr>
+  <tr><td class="k"><b class="c-red">3. Black boxes</b></td>
+      <td>Providers hide the <b>architecture, training data, training process</b> (or devs lack the expertise to read them), so you judge <b>outputs only</b>.</td>
+      <td>Like rating a restaurant only by tasting its dishes, never seeing the recipe or the kitchen.</td></tr>
+  <tr><td class="k"><b class="c-red">4. Benchmarks saturate fast</b></td>
+      <td>A benchmark is <span class="hl" data-h="p"><b>saturated</b></span> for a model once it gets a <b>perfect score</b>. It can then no longer tell models apart.</td>
+      <td>A test every student aces tells the teacher nothing about who is best.</td></tr>
+  <tr><td class="k"><b class="c-red">5. Wider scope</b></td>
+      <td>Task-specific model: test its one task. <b>General-purpose</b> model: also <b>discover</b> new tasks it can do, maybe <b>beyond human ability</b>.</td>
+      <td>Evaluation also explores AI's <b>potential and limits</b>.</td></tr>
+</table>
+
+<div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 class="c-red">Benchmarks being replaced by harder ones</h3>
+    <svg class="ill mt2" width="300pt" height="108pt" viewBox="0 0 300 112">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 92 H294" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M10 89 V95 M50 89 V95 M90 89 V95 M130 89 V95 M170 89 V95 M210 89 V95 M250 89 V95 M290 89 V95" stroke="#1d2742" stroke-width="0.9"/>
+        <rect x="10" y="12" width="40" height="18" rx="3" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.3)"/>
+        <rect x="50" y="12" width="70" height="18" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+        <rect x="130" y="38" width="40" height="18" rx="3" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.3)"/>
+        <rect x="170" y="38" width="96" height="18" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+        <rect x="90" y="64" width="46" height="18" rx="3" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.3)"/>
+        <path d="M136 73 H250" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <rect x="250" y="64" width="46" height="18" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+      </g>
+      <text x="30" y="25" text-anchor="middle" font-size="9">GLUE</text>
+      <text x="85" y="25" text-anchor="middle" font-size="9">SuperGLUE</text>
+      <text x="150" y="51" text-anchor="middle" font-size="8">NatInstr.</text>
+      <text x="218" y="51" text-anchor="middle" font-size="8.5">Super-NaturalInstructions</text>
+      <text x="113" y="77" text-anchor="middle" font-size="9">MMLU</text>
+      <text x="273" y="77" text-anchor="middle" font-size="8.5">MMLU-Pro</text>
+      <text x="10" y="106" text-anchor="middle" font-size="8.5">2018</text><text x="50" y="106" text-anchor="middle" font-size="8.5">2019</text>
+      <text x="90" y="106" text-anchor="middle" font-size="8.5">2020</text><text x="130" y="106" text-anchor="middle" font-size="8.5">2021</text>
+      <text x="170" y="106" text-anchor="middle" font-size="8.5">2022</text><text x="210" y="106" text-anchor="middle" font-size="8.5">2023</text>
+      <text x="250" y="106" text-anchor="middle" font-size="8.5">2024</text>
+      <text x="126" y="25" font-size="11" class="cv" fill="#c2352b">GLUE saturated in ~1 year!</text>
+    </svg>
+    <div class="small">red = older benchmark, green = harder replacement. <b>GLUE</b> = General Language Understanding Evaluation. <b>MMLU</b> (2020), relied on by many early foundation models, was <b>largely replaced</b> by MMLU-Pro (2024).</div>
+  </div>
+  <div class="sticky small" style="width: 186pt; margin-top: 4pt;">
+    <b class="c-red">Side note:</b> mathematician <b>Terence Tao</b> likened OpenAI's o1 (Sept 2024) to a "mediocre, but not completely incompetent" grad student. The joke: if we already need the brightest minds to evaluate AI, who can evaluate future models?
+  </div>
+</div>
+
+<div class="mt6">
+  <h2 class="c-red ul" data-u="red" style="font-size: 19pt;">Good news, bad news</h2>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div style="width: 176pt;">
+      <svg class="ill" width="176pt" height="86pt" viewBox="0 0 196 96">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 V80 H190" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M24 77 C 70 76, 110 72, 140 56 S 176 18, 184 10" stroke="#2c7a4b" stroke-width="1.6"/>
+          <circle cx="24" cy="77" r="2.2" stroke="#2c7a4b" stroke-width="1.2" fill="#2c7a4b"/>
+          <circle cx="184" cy="10" r="2.2" stroke="#2c7a4b" stroke-width="1.2" fill="#2c7a4b"/>
+        </g>
+        <text x="30" y="70" font-size="9" fill="#2c7a4b">~2 / month</text>
+        <text x="176" y="9" text-anchor="end" font-size="9" fill="#2c7a4b">~35 / month</text>
+        <text x="105" y="92" text-anchor="middle" font-size="8.5" fill="#6b7080">first half of 2023</text>
+        <text x="12" y="44" text-anchor="middle" font-size="8" fill="#6b7080" transform="rotate(-90 12 44)">papers</text>
+      </svg>
+      <div class="tiny c-grey">papers on LLM evaluation grew exponentially (Chang et al., 2023)</div>
+    </div>
+    <div style="flex: 1;">
+      <div class="small"><b class="c-green">Good:</b> many new methods and benchmarks. Of the 1,000 most-starred AI repos on GitHub, <b>over 50</b> are about evaluation (May 2024), also growing exponentially.</div>
+      <div class="small mt4"><b class="c-red">Bad:</b> evaluation still <b>lags behind</b> the rest of AI engineering.</div>
+      <ul class="d small">
+        <li>DeepMind (Balduzzi et al.): evaluation gets "little systematic attention" compared with algorithms.</li>
+        <li><b>Anthropic</b> asked governments to fund new evaluation methods and robustness checks.</li>
+        <li>Far fewer open-source eval <b>tools</b> than modeling, training or orchestration tools.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box mt6" data-box="red" data-fill="rgba(255,140,185,.08)" style="padding: 5pt 10pt;">
+    <b class="c-red">Result:</b> poor infrastructure, so many teams <b>eyeball</b> results or reuse a few <b>go-to prompts</b> picked from habit, not from the app's needs. Fine to start a project, <b>not enough to keep improving it</b>.
+  </div>
+</div>
+
+</div></body></html>

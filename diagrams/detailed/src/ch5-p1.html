@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+.map td { font-size: 10.8pt; }
+.map td:last-child { white-space: nowrap; }
+.map .num { font-family: "Caveat"; font-weight: 700; font-size: 17pt; color: var(--red); width: 22pt; text-align: center; }
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 1 of 21">
+
+<h1><span class="ch">Ch 5</span> &nbsp;Prompt Engineering</h1>
+<div class="sub">AI Engineering, Chip Huyen &mdash; detailed notes</div>
+
+<div class="sec row" style="gap: 14pt; align-items: stretch;">
+  <div class="box" data-box="blue" data-fill="rgba(110,190,255,.13)" style="flex: 1.45;">
+    <h3 class="c-blue">What this chapter is about</h3>
+    <p>A foundation model can do a lot, but only if you tell it <b>exactly</b> what you want. This chapter covers two things:</p>
+    <ol class="n mt2">
+      <li><b>writing prompts that work</b>: what a prompt is made of, why examples teach the model, and habits that work on most models;</li>
+      <li><b>protecting your app</b> from people who write prompts to make the model misbehave.</li>
+    </ol>
+  </div>
+  <div class="sticky pink small" style="flex: 1;">
+    <span class="lbl warn">A real skill, but not the only one</span><br>
+    A research manager at OpenAI told the author: prompt engineering is useful; the problem is when it's the <b>only</b> thing people know.<br>
+    <span class="tiny">Real products also need <b>statistics</b>, <b>engineering</b> and <b>classic ML</b>: experiment tracking, evaluation, dataset curation.</span>
+  </div>
+</div>
+
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">0. The big idea: prompt engineering</h2>
+  <p><span class="kw hl">Prompt engineering</span> = crafting the instruction that gets a model to produce the result you want.</p>
+  <div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <ul class="d">
+        <li>It is the <b>easiest</b> and <b>most common</b> way to <b>adapt</b> a model to your app (<i>model adaptation</i> = making a general model good at your specific job).</li>
+        <li>It <span class="hl" data-h="g">does not change the model's <b>weights</b></span> (the millions of numbers the model learned). <b>Finetuning</b> does change them, which costs far more.</li>
+        <li>Rule of thumb: <b>get as far as you can with prompting</b> before moving to heavier methods like finetuning.</li>
+      </ul>
+      <p class="mt4"><span class="lbl think">Think of it like&hellip;</span> talking to a very smart new coworker. <b>Anyone can talk</b>, but not everyone <b>communicates well</b>. Prompt engineering is human-to-AI communication.</p>
+    </div>
+    <svg class="ill" width="196pt" height="128pt" viewBox="0 0 196 128">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="60" y="40" width="74" height="48" rx="8" stroke="#1d2742" stroke-width="1.4" fill="rgba(255,226,64,.35)"/>
+        <circle cx="80" cy="58" r="4" stroke="#1d2742" stroke-width="1.2"/>
+        <circle cx="114" cy="58" r="4" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M84 74 Q97 80 110 74" stroke="#1d2742" stroke-width="1.2"/>
+        <path d="M97 40 V30" stroke="#1d2742" stroke-width="1.2"/>
+        <circle cx="97" cy="27" r="3" stroke="#c2352b" stroke-width="1.2"/>
+        <rect x="2" y="2" width="70" height="26" rx="4" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.25)"/>
+        <path d="M30 28 L44 40" stroke="#2c7a4b" stroke-width="1.2"/>
+        <rect x="122" y="2" width="72" height="26" rx="4" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.25)"/>
+        <path d="M160 28 L130 40" stroke="#c2352b" stroke-width="1.2"/>
+        <path d="M14 106 H182" stroke="#6b7080" stroke-width="1"/>
+        <path d="M40 98 L40 114 M156 98 L156 114" stroke="#6b7080" stroke-width="1"/>
+      </g>
+      <text x="37" y="13" text-anchor="middle" font-size="8" fill="#2c7a4b">prompting</text>
+      <text x="37" y="23" text-anchor="middle" font-size="7.5">change the words</text>
+      <text x="158" y="13" text-anchor="middle" font-size="8" fill="#c2352b">finetuning</text>
+      <text x="158" y="23" text-anchor="middle" font-size="7.5">change the weights</text>
+      <text x="97" y="100" text-anchor="middle" font-size="7.5" fill="#6b7080">effort + cost</text>
+      <text x="40" y="124" text-anchor="middle" font-size="8" fill="#2c7a4b">low: start here</text>
+      <text x="156" y="124" text-anchor="middle" font-size="8" fill="#c2352b">high: later</text>
+    </svg>
+  </div>
+  <p class="mt4"><b>Is it "real" engineering?</b> It looks like fiddling with words until something works, and it does involve fiddling. But it can be done with rigor: run prompt changes like any <b>ML experiment</b>, with <span class="hl">systematic experiments and evaluation</span>.</p>
+</div>
+
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">Map of the chapter</h2>
+  <table class="h map mt2">
+    <tr><th></th><th>Section</th><th>The question it answers</th><th>Pages</th></tr>
+    <tr><td class="num">1</td><td><b>Introduction to prompting</b>: parts, robustness</td><td>What is a prompt?</td><td>2</td></tr>
+    <tr><td class="num">2</td><td><b>In-context learning</b>: zero-shot, few-shot</td><td>Why do examples teach the model?</td><td>3&ndash;4</td></tr>
+    <tr><td class="num">3</td><td><b>System prompt and user prompt</b>, chat templates</td><td>How is a prompt split and stitched together?</td><td>4&ndash;5</td></tr>
+    <tr><td class="num">4</td><td><b>Context length and context efficiency</b></td><td>How much fits, and which parts get used?</td><td>6</td></tr>
+    <tr><td class="num">5</td><td><b>Prompt engineering best practices</b> (7 habits)</td><td>How do I write prompts that work?</td><td>7&ndash;12</td></tr>
+    <tr><td class="num">6</td><td><b>Defensive prompt engineering</b>: the attacks</td><td>How do attackers abuse prompts?</td><td>13&ndash;17</td></tr>
+    <tr><td class="num">7</td><td><b>Defenses against prompt attacks</b></td><td>How do I protect my app?</td><td>18&ndash;19</td></tr>
+    <tr><td class="num">&#9733;</td><td><b>Glossary, check yourself, key takeaways</b></td><td>Did I get it?</td><td>20&ndash;21</td></tr>
+  </table>
+</div>
+
+<div class="sec box small" data-box="green" data-fill="rgba(120,222,130,.12)">
+  <span class="lbl why">Why it matters</span> &nbsp;Prompting is the first thing you try for almost every AI app. Done well, it can spare you costlier work like finetuning.
+</div>
+
+</div></body></html>

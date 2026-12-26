@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 16 of 27"><div class="content">
+
+<h3 class="c-purple" style="margin-top: 0; font-size: 15pt;"><span class="n">8.3</span> Seven axes to decide: API or self-host?</h3>
+<p style="margin-top: 0;">It depends on the use case, and can change over time: <b>data privacy</b>, <b>data lineage</b>, <b>performance</b>, <b>functionality</b>, <b>costs</b>, <b>control</b>, <b>on-device deployment</b>.</p>
+
+<div class="cols mt4" style="align-items: stretch;">
+  <div class="box" data-box="red" data-fill="rgba(255,140,185,.07)">
+    <b class="c-red">&#9312; Data privacy</b>
+    <ul class="d small">
+      <li>Companies that can't send data outside the organization <b>can't use external APIs</b>. Some countries forbid certain data leaving their borders.</li>
+      <li><b>Samsung</b> staff pasted secrets into ChatGPT; Samsung <b>banned ChatGPT in May 2023</b>.</li>
+      <li>Providers may change policies and <b>train on your data</b>: in <b>August 2023</b> <b>Zoom</b> quietly changed its terms to train AI on user data.</li>
+      <li>Models can <b>memorize</b> training data: Hugging Face's <b>StarCoder</b> memorizes <b>8%</b> of its training set; leaks can follow (Ch 5).</li>
+      <li>Footnote: some strict companies trust <b>big clouds</b> (GCP, AWS, Azure) but not startups.</li>
+    </ul>
+  </div>
+  <div class="box" data-box="orange" data-fill="rgba(255,176,90,.07)">
+    <b class="c-orange">&#9313; Data lineage and copyright</b>
+    <ul class="d small">
+      <li>Little transparency on training data: Gemini's report says only that data workers are paid at least a local living wage; OpenAI's CTO couldn't answer well what data was used.</li>
+      <li>IP law is evolving: the <b>USPTO (2024)</b> said AI-assisted inventions aren't automatically unpatentable; it depends on how <b>significant the human contribution</b> is. Gaming and movie studios hold back.</li>
+      <li>Some go to <b>fully open models</b> to inspect the data (hard at this size). Others go <b>commercial</b>: if an open model infringes copyright, the owner is more likely to sue <b>you</b> than the developer; a commercial <b>contract</b> may protect you.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cols mt8" style="align-items: stretch;">
+  <div class="box" data-box="blue" data-fill="rgba(110,190,255,.07)" style="flex: 1;">
+    <b class="c-blue">&#9314; Performance</b>
+    <ul class="d small">
+      <li>Benchmarks show the gap between open source and proprietary models is <b>closing</b> (on <b>MMLU</b>, chart by Maxime Labonne), so many expect an open model to match the best one day.</li>
+      <li>The author doubts it: <b>incentives</b>. With the strongest model, would you give it away or profit from it? Companies keep their <b>strongest models behind APIs</b>.</li>
+      <li>Also, open source developers get <b>no user feedback</b>: once released, they can't see how it's used in the wild.</li>
+      <li>So the best open model will likely <b>lag</b> the best proprietary one, but for many tasks open models are <b>good enough</b>.</li>
+    </ul>
+  </div>
+  <svg class="ill" style="flex: 0 0 150pt;" width="150pt" height="150pt" viewBox="0 0 150 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 130 H146 M16 130 V8" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M20 60 Q70 40 140 22" stroke="#2350a8" stroke-width="1.6"/>
+      <path d="M20 112 Q80 70 140 34" stroke="#2c7a4b" stroke-width="1.6"/>
+      <path d="M120 27 V38" stroke="#c2352b" stroke-width="1.2"/>
+      <path d="M40 54 V102" stroke="#c2352b" stroke-width="1.2"/>
+    </g>
+    <text x="80" y="22" font-size="9" fill="#2350a8">proprietary</text>
+    <text x="80" y="100" font-size="9" fill="#2c7a4b">open source</text>
+    <text x="44" y="74" font-size="9.5" class="cv" fill="#c2352b">big gap</text>
+    <text x="98" y="70" font-size="9.5" class="cv" fill="#c2352b">smaller gap</text>
+    <text x="80" y="143" font-size="9" text-anchor="middle">time &rarr;</text>
+    <text x="9" y="70" font-size="9" text-anchor="middle" transform="rotate(-90 9 70)">MMLU score</text>
+  </svg>
+</div>
+<p class="tiny c-grey mt2">(Sketch of the trend only, not real data points.)</p>
+
+<div class="cols mt8" style="align-items: stretch;">
+  <div class="box" data-box="purple" data-fill="rgba(180,150,230,.07)">
+    <b class="c-purple">&#9315; Functionality</b>
+    <ul class="d small">
+      <li>A model needs features around it: <b>scalability</b> (handle traffic at the right latency and cost), <b>function calling</b> (use external tools; key for RAG and agents, Ch 6), <b>structured outputs</b> (e.g. JSON), <b>output guardrails</b> (e.g. block racist or sexist replies).</li>
+      <li>These are hard to build, so many teams pick <b>APIs that offer them out of the box</b>. Downside: you only get <b>what the API offers</b>.</li>
+      <li><span class="kw">Logprobs</span> (the model's log probabilities for each token) help classification, evaluation and interpretability, but many APIs expose <b>none or only some</b>, fearing others will copy their models.</li>
+      <li>You can only <b>finetune</b> a commercial model if the provider lets you, and maybe only some types (partial vs full, Ch 7). An open model can be finetuned by you or any service.</li>
+    </ul>
+  </div>
+  <div class="box" data-box="green" data-fill="rgba(120,222,130,.07)">
+    <b class="c-green">&#9316; API cost vs engineering cost</b>
+    <ul class="d small">
+      <li>APIs charge <b>per use</b>: at heavy usage they get very expensive, and a company "bleeding" money may consider self-hosting.</li>
+      <li>But self-hosting needs <b>time, talent and engineering</b>: optimize the model, scale and maintain the service, add guardrails. <span class="hl" data-h="g">APIs are expensive, but engineering can cost even more.</span></li>
+      <li>With an API you depend on its <span class="kw">SLA</span> (service-level agreement: the uptime and speed it promises). Unreliable APIs (common with early startups) mean engineering work on guardrails anyway.</li>
+      <li>Pick models with a <b>standard API</b> so you can swap them (many providers <b>mimic OpenAI's API</b>), and with good <b>community support</b>: more users = your quirks are likely already solved online.</li>
+      <li>Proprietary models are usually <b>easier to start and scale</b>; open models are <b>easier to manipulate</b>.</li>
+    </ul>
+  </div>
+</div>
+<div class="sticky blue mt8"><b>Reading the axes together:</b> if a must-have is "data can't leave", "must run offline" or "need full logprobs / deep finetuning", self-hosting (or a private deployment) is likely your answer. If you need top quality quickly with little engineering, an API is the easier start. Axes 6 and 7 are on the next page.</div>
+
+</div></div></body></html>

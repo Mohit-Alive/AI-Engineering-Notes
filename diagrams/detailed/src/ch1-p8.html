@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+table.f td:first-child { width: 120pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 8 of 23">
+
+<h3 class="t c-purple">Factor 2: Increased AI investments</h3>
+<p class="small">ChatGPT's success set off a sharp rise in AI investment from both <b>venture capitalists</b> (people who fund startups) and <b>enterprises</b> (big companies). As AI apps get <b>cheaper to build</b> and <b>faster to bring to market</b>, the <b>return on investment</b> (what you get back for what you spend) looks better, so companies rush to add AI to products and processes.</p>
+<div class="grid mt6" style="grid-template-columns: 1fr 1fr 1fr; gap: 9pt;">
+  <div class="box small center" data-box="purple"><div class="lbl c-purple" style="font-size: 19pt;">100&times; cheaper</div>At Scribd, estimated AI cost for its use cases fell <b>two orders of magnitude</b> from April 2022 to April 2023 (Matt Ross).</div>
+  <div class="box small center" data-box="purple"><div class="lbl c-purple" style="font-size: 19pt;">$100B / $200B</div>Goldman Sachs Research: AI investment could near <b>$100 billion in the US</b> and <b>$200 billion globally</b> by 2025.</div>
+  <div class="box small center" data-box="purple"><div class="lbl c-purple" style="font-size: 19pt;">1 in 3</div>FactSet: S&amp;P 500 companies naming AI in earnings calls for <b>Q2 2023</b>, <b>3&times;</b> more than a year earlier (a record high).</div>
+</div>
+<div class="row mt6" style="gap: 12pt; align-items: flex-start;">
+  <div class="small" style="flex: 1;"><b>Stock prices:</b> WallStreetZen found companies that mentioned AI in earnings calls saw their stock rise <b>4.6%</b> on average vs <b>2.4%</b> for those that didn't. But this may be <b>correlation, not causation</b>: maybe AI made them succeed, or maybe successful companies are simply quick to adopt new technology.</div>
+  <div class="tiny c-grey" style="width: 170pt;">For scale: all US spending on public elementary and secondary schools is about <b>$900 billion</b>, only nine times the US AI investment estimate.</div>
+</div>
+
+<div class="sec">
+  <h3 class="t c-green">Factor 3: Low entrance barrier to building AI applications</h3>
+  <div class="row" style="gap: 14pt; align-items: center;">
+    <div style="flex: 1;">
+      <p class="small">The <b class="hl" data-h="g">model as a service</b> approach, popularized by OpenAI and other model providers, exposes models through <b>APIs</b>: you send a query, you get the model's output back. Without such APIs you would need your own <b>infrastructure to host and serve</b> the model (powerful servers, GPUs, engineers to run them).</p>
+      <ul class="d small mt2">
+        <li><b>AI writes code for you</b>, so people without a software background can turn ideas into working apps quickly.</li>
+        <li>You can talk to models in <b>plain English</b> instead of a programming language. Practically <b>anyone</b> can now build AI apps.</li>
+      </ul>
+    </div>
+    <svg class="ill" width="200pt" height="104pt" viewBox="0 0 200 104">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="30" width="56" height="40" rx="4" stroke="#1d2742" stroke-width="1.3" fill="#fff6c8"/>
+        <path d="M64 42 H128 M122 37 L129 42 L122 47" stroke="#2c7a4b" stroke-width="1.3"/>
+        <path d="M128 60 H64 M70 55 L63 60 L70 65" stroke="#2350a8" stroke-width="1.3"/>
+        <path d="M140 76 Q132 76 132 66 Q132 56 142 56 Q144 40 162 42 Q176 36 184 50 Q198 52 196 66 Q196 76 186 76 Z" stroke="#2c7a4b" stroke-width="1.5" fill="#e3f4e2"/>
+      </g>
+      <text x="32" y="48" text-anchor="middle" font-size="10">your</text>
+      <text x="32" y="60" text-anchor="middle" font-size="10">app</text>
+      <text x="96" y="36" text-anchor="middle" font-size="9.5" fill="#2c7a4b">query</text>
+      <text x="96" y="74" text-anchor="middle" font-size="9.5" fill="#2350a8">output</text>
+      <text x="164" y="66" text-anchor="middle" font-size="10" fill="#2c7a4b">model API</text>
+      <text x="100" y="98" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">one API call; no servers to run</text>
+    </svg>
+  </div>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 258pt;">
+    <div class="lbl c-red">Who can afford to BUILD foundation models?</div>
+    <table class="h mt2">
+      <tr><td><b>big corporations</b></td><td>Google, Meta, Microsoft, Baidu, Tencent</td></tr>
+      <tr><td><b>governments</b></td><td>Japan, the UAE</td></tr>
+      <tr><td><b>well-funded startups</b></td><td>OpenAI, Anthropic, Mistral</td></tr>
+    </table>
+    <p class="small mt4">So for most people, the opportunity is to <b>adapt</b> these models for specific applications, as OpenAI CEO <b>Sam Altman</b> said in a September 2022 interview.</p>
+  </div>
+  <div style="flex: 1;">
+    <div class="lbl c-red">How fast is AI engineering growing?</div>
+    <ul class="d small mt2">
+      <li>Possibly the <b>fastest-growing</b> engineering discipline; its tools spread faster than any earlier software tools.</li>
+      <li>In about <b>two years</b>, four open source AI tools, <b>AutoGPT, Stable Diffusion web UI, LangChain, Ollama</b>, got <b>more GitHub stars than Bitcoin</b>, and are on track to pass <b>React</b> and <b>Vue</b>.</li>
+      <li>LinkedIn (Aug 2023): profiles adding terms like "Generative AI", "ChatGPT", "Prompt Engineering" grew <b>75% per month</b> on average.</li>
+      <li>ComputerWorld called teaching AI to behave the <b>fastest-growing career skill</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sticky blue mt8 small" style="transform: rotate(-0.5deg);">
+  <b>Why the name "AI engineering"?</b> Other names exist: ML engineering, MLOps, AIOps, LLMOps. The author skipped <b>"ML engineering"</b> because working with foundation models differs from traditional ML in important ways (though ML engineering is a fine umbrella term for both). She skipped the <b>"...Ops"</b> names because the work is less about operations and more about <b>engineering (tweaking) models</b> to do what you want. And when she <b>surveyed 20 people</b> building on foundation models, <b>most preferred "AI engineering"</b>.
+</div>
+
+<div class="row mt10" style="gap: 14pt; align-items: center;">
+  <svg class="ill" width="300pt" height="112pt" viewBox="0 0 300 112">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="120" height="28" rx="5" stroke="#2350a8" stroke-width="1.3" fill="#eef4fc"/>
+      <rect x="4" y="42" width="120" height="28" rx="5" stroke="#6a3d9a" stroke-width="1.3" fill="#f5effb"/>
+      <rect x="4" y="80" width="120" height="28" rx="5" stroke="#2c7a4b" stroke-width="1.3" fill="#eef8ec"/>
+      <path d="M128 18 Q160 18 178 50 M128 56 H176 M128 94 Q160 94 178 62" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M171 47 L178 52 L179 44 M170 51 L177 56 L170 61 M171 65 L178 60 L179 68" stroke="#1d2742" stroke-width="1.2"/>
+      <ellipse cx="238" cy="56" rx="58" ry="36" stroke="#c2352b" stroke-width="1.6" fill="#fbe6e3"/>
+    </g>
+    <text x="64" y="22" text-anchor="middle" font-size="10.5" fill="#2350a8">general-purpose models</text>
+    <text x="64" y="60" text-anchor="middle" font-size="10.5" fill="#6a3d9a">more investment</text>
+    <text x="64" y="98" text-anchor="middle" font-size="10.5" fill="#2c7a4b">low entrance barrier</text>
+    <text x="238" y="52" text-anchor="middle" font-size="13" fill="#c2352b">AI engineering</text>
+    <text x="238" y="68" text-anchor="middle" font-size="13" fill="#c2352b">takes off</text>
+  </svg>
+  <div class="why" style="flex: 1;"><span class="lbl">Why it matters:</span> each factor alone helps, but together they make AI engineering boom: <b>more things</b> are possible, <b>more money</b> pays for them, and <b>more people</b> are able to build them. Next, the book looks at <b>what</b> all these builders are making.</div>
+</div>
+
+</div></body></html>

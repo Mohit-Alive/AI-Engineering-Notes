@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--orange); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.dr td { font-size: 10.6pt; padding: 2.5pt 5pt; }
+.pr { font-family: "Patrick Hand"; font-size: 10.2pt; line-height: 1.3; background: #fff; padding: 5pt 8pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 12 of 20">
+
+<h2 class="c-orange ul" data-u="orange">4. AI as a judge</h2>
+<div class="mt2">Open-ended answers are hard to grade, so many teams fall back on <b>human evaluation</b>. If AI can automate hard tasks, can it automate evaluation too? Using AI to evaluate AI is called <span class="kwd hl" data-h="o">AI as a judge</span> (or <b>LLM as a judge</b>); the model doing the grading is an <b>AI judge</b> <span class="small c-grey">(not a courtroom judge!)</span>.</div>
+<div class="think mt4">Think of it like&hellip; a busy teacher handing a well-read assistant the marking guide and a stack of essays.</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <ul class="d small">
+      <li>The idea is old, but it only became <b>practical around 2020</b>, with <b>GPT-3</b>.</li>
+      <li>Now one of the most common ways (maybe <b>the</b> most common) to evaluate AI <b>in production</b>; most eval-startup demos in 2023&ndash;24 used it.</li>
+      <li><b>LangChain</b>'s 2023 State of AI report: <b>58%</b> of evaluations on its platform were done by AI judges.</li>
+      <li>It is <b>subjective</b>: the score depends on which judge model and prompt you use. It also faces strong <b>opposition</b> from people who think AI isn't trustworthy enough for this job.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="176pt" height="118pt" viewBox="0 0 176 118">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="44" width="58" height="34" rx="5" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.2)"/>
+      <rect x="104" y="36" width="68" height="50" rx="6" stroke="#c9701c" stroke-width="1.4" fill="rgba(255,176,90,.22)"/>
+      <path d="M62 61 H100 M94 56 L101 61 L94 66" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M138 86 V100 M133 94 L138 101 L143 94" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M138 6 V30 M118 12 H158 M118 12 L111 24 M118 12 L125 24 M158 12 L151 24 M158 12 L165 24" stroke="#c9701c" stroke-width="1.2"/>
+      <path d="M110 24 Q118 31 126 24 Z M150 24 Q158 31 166 24 Z" stroke="#c9701c" stroke-width="1.1"/>
+      <path d="M130 31 H146" stroke="#c9701c" stroke-width="1.3"/>
+    </g>
+    <text x="33" y="59" text-anchor="middle" font-size="9">AI app's</text>
+    <text x="33" y="70" text-anchor="middle" font-size="9">answer</text>
+    <text x="138" y="58" text-anchor="middle" font-size="9.5">AI judge</text>
+    <text x="138" y="71" text-anchor="middle" font-size="8" fill="#6b7080">model + prompt</text>
+    <text x="138" y="114" text-anchor="middle" font-size="10" class="cv" fill="#c2352b">score + reason</text>
+  </svg>
+</div>
+
+<!-- why -->
+<div class="sec">
+  <h3 class="c-orange" style="font-size: 14pt;">4.1 Why use AI as a judge?</h3>
+  <table class="h dr mt2">
+    <tr><td style="width: 128pt;"><b class="c-orange">Fast, easy, cheap</b></td><td>much faster and relatively cheaper than human evaluators</td></tr>
+    <tr><td><b class="c-orange">No reference needed</b></td><td>works without reference data, so it can run in <b>production</b>, where there are no known answers</td></tr>
+    <tr><td><b class="c-orange">Any criteria</b></td><td>correctness, repetitiveness, toxicity, wholesomeness, hallucinations&hellip; Not always right (nor are people), but a model is an "aggregation of the masses": right prompt + right model = reasonably good judgments</td></tr>
+    <tr><td><b class="c-orange">Agrees with humans</b></td><td><b>MT-Bench</b> (Zheng et al., 2023): <b>GPT-4</b> agreed with humans <b>85%</b> of the time, more than humans agreed with each other (<b>81%</b>). <b>AlpacaEval</b> judges: <b>0.98</b> correlation with the human-voted LMSYS Chat Arena.</td></tr>
+    <tr><td><b class="c-orange">Explains itself</b></td><td>it can give the <b>reason</b> for a score, which helps when you audit results</td></tr>
+  </table>
+  <div class="small mt4">For some apps it is the <b>only automatic option</b>; even when worse than humans, it can be good enough to guide development.</div>
+</div>
+
+<!-- how -->
+<div class="sec">
+  <h3 class="c-orange" style="font-size: 14pt;">4.2 How to use an AI judge: three ways to ask</h3>
+  <div class="row mt4" style="gap: 8pt; align-items: stretch;">
+    <div class="box small" data-box="orange" style="flex: 1;">
+      <b class="c-orange">1. Grade one answer</b><br>
+      <div class="pr mt2" data-box="grey">Given the question, rate this answer from 1 (very bad) to 5 (very good).</div>
+      <div class="mt2">&rarr; a <b>score</b>; check quality, no references</div>
+    </div>
+    <div class="box small" data-box="orange" style="flex: 1;">
+      <b class="c-orange">2. Compare with a reference</b><br>
+      <div class="pr mt2" data-box="grey">Question, reference answer, generated answer: same? Answer True or False.</div>
+      <div class="mt2">&rarr; <b>True / False</b>; replaces hand-designed similarity metrics</div>
+    </div>
+    <div class="box small" data-box="orange" style="flex: 1;">
+      <b class="c-orange">3. Compare two answers</b><br>
+      <div class="pr mt2" data-box="grey">Question and two answers: which is better (or will users prefer)? Answer A or B.</div>
+      <div class="mt2">&rarr; <b>A or B</b>; preference data for post-training, test-time compute, ranking models (section 5)</div>
+    </div>
+  </div>
+  <div class="small mt6"><b>Any criterion works:</b> "Does this sound like something <b>Gandalf</b> would say?" (role-play bot); "1 to 5, how trustworthy does this product photo look?"</div>
+  <div class="row mt6" style="gap: 12pt; align-items: flex-start;">
+    <table class="h dr" style="flex: 1;">
+      <tr><th class="c-orange">tool</th><th>built-in judge criteria (as of Sept 2024)</th></tr>
+      <tr><td><b>Azure AI Studio</b></td><td>groundedness, relevance, coherence, fluency, similarity</td></tr>
+      <tr><td><b>MLflow.metrics</b></td><td>faithfulness, relevance</td></tr>
+      <tr><td><b>LangChain Criteria Evaluation</b></td><td>conciseness, relevance, correctness, coherence, harmfulness, maliciousness, helpfulness, controversiality, misogyny, insensitivity, criminality</td></tr>
+      <tr><td><b>Ragas</b></td><td>faithfulness, answer relevance</td></tr>
+    </table>
+    <div class="sticky pink small" style="width: 128pt;"><b class="c-red">Not standardized!</b> Azure's "relevance" can score very differently from MLflow's.</div>
+  </div>
+</div>
+
+</div></body></html>

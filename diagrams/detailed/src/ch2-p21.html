@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 21 of 26">
+<h2 style="font-size: 19pt;"><span class="n">4.4</span> <span class="c-orange">Structured Outputs</span></h2>
+<p>In production you often need outputs in a <b>fixed format</b> (JSON, SQL, a class label &hellip;). Two situations need <span class="kw hl" data-h="o">structured outputs</span>:</p>
+
+<div class="grid mt4" style="grid-template-columns: 1fr 1fr; gap: 12pt;">
+  <div class="box small" data-box="blue">
+    <span class="lbl c-blue">1. The task itself needs structure</span>
+    <div class="mt2">Most common: <span class="kw">semantic parsing</span>, turning natural language into a <b>machine-readable</b> format. <b>Text-to-SQL</b> must give a valid SQL query; e.g. <b>text-to-PostgreSQL</b> lets you ask a Postgres database "What's the average monthly revenue over the last 6 months?" in plain English.</div>
+    <div class="mt4">Also <b>text-to-regex</b> (a regex is a pattern that matches text), and <b>classification</b>, where the output must be one of the valid classes.</div>
+  </div>
+  <div class="box small" data-box="green">
+    <span class="lbl c-green">2. Another program reads the output</span>
+    <div class="mt2">The task doesn't need structure, but the <b>downstream app</b> must be able to <b>parse</b> it. An AI-written email is free text, but your app may want it as JSON:</div>
+    <div class="mono mt2" style="font-size: 10.5pt;">{"title": "[TITLE]", "body": "[EMAIL BODY]"}</div>
+    <div class="mt4">This matters most in <b>agentic workflows</b>, where a model's output becomes the input of a <b>tool</b> it uses (Ch 6).</div>
+  </div>
+</div>
+
+<div class="eg small" data-box="green" data-dash><span class="lbl">Text-to-regex (made-up example in the book's style)</span><br>
+System prompt: <i>"Given an item, write a regex for all the ways it can be written. Return only the regex."</i><br>
+User: <span class="mono">UK postcode -&gt;</span> &nbsp; Model: <span class="mono">[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}</span> &nbsp;<span class="c-grey">(it must be a valid regex, or the app breaks)</span></div>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 style="margin-top: 0;">Tools and JSON mode</h3>
+    <ul class="d">
+      <li>Frameworks that support structured outputs: <b>guidance</b>, <b>outlines</b>, <b>instructor</b>, <b>llama.cpp</b>. Providers also use their own techniques.</li>
+      <li>OpenAI was the first provider to offer <span class="kw">JSON mode</span>. It usually guarantees only <b>valid JSON</b>, <b>not the right content</b> inside it.</li>
+      <li>Valid JSON can still be <b>truncated</b> (unparseable) if generation stops early, e.g. at the max output length. Set that limit too high, though, and responses get slow and expensive.</li>
+    </ul>
+  </div>
+  <div class="sticky pink small" style="width: 170pt;">How often do models get JSON right? Depending on the app and model, the author has seen anywhere from <b>0%</b> to the <b>high 90s</b>.</div>
+</div>
+
+<h3><span class="n">a)</span> Five places to steer the format</h3>
+<p>You can steer the format at five layers of the AI stack. The first three are <b>bandages</b> (fine if the model is already nearly there); for <b>intensive treatment</b>, use constrained sampling or finetuning.</p>
+<svg class="ill mt4" width="527pt" height="76pt" viewBox="0 0 527 76">
+  <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="10" width="96" height="40" rx="6" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.18)"/>
+    <rect x="108" y="10" width="96" height="40" rx="6" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.18)"/>
+    <rect x="212" y="10" width="96" height="40" rx="6" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.18)"/>
+    <rect x="322" y="10" width="96" height="40" rx="6" stroke="#c2352b" stroke-width="1.5" fill="rgba(255,140,185,.2)"/>
+    <rect x="426" y="10" width="96" height="40" rx="6" stroke="#c2352b" stroke-width="1.5" fill="rgba(255,140,185,.2)"/>
+    <path d="M6 60 H306" stroke="#2350a8" stroke-width="1.2"/>
+    <path d="M324 60 H520" stroke="#c2352b" stroke-width="1.2"/>
+  </g>
+  <text x="52" y="34" text-anchor="middle" font-size="11">prompting</text>
+  <text x="156" y="34" text-anchor="middle" font-size="11">post-processing</text>
+  <text x="260" y="28" text-anchor="middle" font-size="11">test time</text>
+  <text x="260" y="41" text-anchor="middle" font-size="11">compute</text>
+  <text x="370" y="28" text-anchor="middle" font-size="11">constrained</text>
+  <text x="370" y="41" text-anchor="middle" font-size="11">sampling</text>
+  <text x="474" y="34" text-anchor="middle" font-size="11">finetuning</text>
+  <text x="156" y="73" text-anchor="middle" font-size="11" class="cv" fill="#2350a8">"bandages": small nudges</text>
+  <text x="421" y="73" text-anchor="middle" font-size="11" class="cv" fill="#c2352b">"intensive treatment"</text>
+</svg>
+<p class="small"><b>Test time compute</b> = keep generating until an output fits (&sect;4.3). The other four:</p>
+
+<h3><span class="n">b)</span> Prompting: the first line of action</h3>
+<p>Just <b>ask</b> for the format (and give examples). Whether it works depends on the model's <b>instruction-following</b> ability (Ch 4) and how <b>clear</b> your instruction is (Ch 5). No guarantee: even a few percent invalid outputs can be unacceptable.</p>
+<p class="small mt2">Some add a second AI call to <b>validate and/or fix</b> the output (<b>AI as a judge</b>, Ch 3): at least <b>two queries</b> per output, much more valid, but extra <b>cost and latency</b>.</p>
+
+<h3><span class="n">c)</span> Post-processing: fix the usual mistakes with a script</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p style="margin-top: 0;">Simple and cheap, but surprisingly effective. Like students, models tend to <b>repeat the same mistakes</b>. Find them and write a script to fix them, e.g. add the missing closing bracket.</p>
+    <p class="small mt2"><b>LinkedIn</b>'s defensive YAML parser raised correct YAML outputs from <b>90% to 99.99%</b>. (Their GPT-4 handled both JSON and YAML; they chose <b>YAML</b> because it's less verbose, so it needs <b>fewer output tokens</b>.) Only works when errors are <b>small and easy to fix</b>.</p>
+  </div>
+  <div class="eg small mono" data-box="green" data-dash style="width: 190pt; margin-top: 0; font-family: 'Patrick Hand';"><span class="lbl" style="font-family: 'Caveat';">Before &rarr; after</span><br>{"name": "Ana", "age": 31<br><span class="c-green">{"name": "Ana", "age": 31}</span><br><span class="c-grey" style="font-family: 'Kalam';">script noticed the missing } and added it</span></div>
+</div>
+</div></body></html>

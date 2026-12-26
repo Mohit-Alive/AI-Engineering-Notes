@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 20 of 27"><div class="content">
+
+<h3 class="c-purple" style="margin-top: 0; font-size: 15pt;"><span class="n">9.3</span> Data contamination with public benchmarks</h3>
+<p style="margin-top: 0;"><span class="hl kw" data-h="p">Data contamination</span> = the model was <b>trained on the same data it is tested on</b>, so it may simply <b>remember the answers</b> and score higher than it should. So common it has many names: <b>data leakage</b>, <b>training on the test set</b>, or simply <b>cheating</b>.</p>
+<div class="think">a student who saw the exam paper the night before. Full marks, but that says nothing about what they actually understand. A model trained on MMLU can ace MMLU without being useful.</div>
+
+<div class="cols mt6" style="align-items: center;">
+  <div class="sticky pink" style="flex: 1.2;"><b>The satirical proof:</b> Stanford PhD student <b>Rylan Schaeffer</b>'s 2023 paper <i>"Pretraining on the Test Set Is All You Need"</i>. Trained only on data from several benchmarks, his <span class="hl" data-h="p"><b>1-million-parameter</b></span> model got <b>near-perfect</b> scores, beating much larger models on all of them.</div>
+  <svg class="ill" style="flex: 1;" width="100%" height="104pt" viewBox="0 0 180 104">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="50" cy="52" rx="44" ry="40" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.12)"/>
+      <ellipse cx="126" cy="52" rx="40" ry="34" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.14)"/>
+      <path d="M86 32 Q100 52 86 72" stroke="#c2352b" stroke-width="1.2"/>
+    </g>
+    <text x="40" y="50" font-size="9.5" text-anchor="middle" fill="#2350a8">training</text>
+    <text x="40" y="62" font-size="9.5" text-anchor="middle" fill="#2350a8">data</text>
+    <text x="140" y="50" font-size="9.5" text-anchor="middle" fill="#c9701c">test</text>
+    <text x="140" y="62" font-size="9.5" text-anchor="middle" fill="#c9701c">set</text>
+    <text x="100" y="100" font-size="10.5" text-anchor="middle" class="cv" fill="#c2352b">overlap = contamination</text>
+  </svg>
+</div>
+
+<h3 class="c-purple sec">How it happens</h3>
+<table class="h big">
+  <tr><td style="width: 150pt;"><b>Unintentional</b> <span class="small c-grey">(most of it)</span></td><td>models train on <b>data scraped from the internet</b>, which pulls in public benchmarks. A benchmark published before a model was trained is likely in its training data. One reason benchmarks <b>saturate so fast</b>.</td></tr>
+  <tr><td><b>Indirect</b></td><td>training and test data come from the <b>same source</b>: you train on math textbooks; someone builds a benchmark from questions in the same textbooks.</td></tr>
+  <tr><td><b>Intentional, for good reasons</b></td><td>you pick your best model using clean benchmarks, then <b>keep training it on high-quality benchmark data</b> before release. Users can't fairly test it on those benchmarks, but it may still be the right call.</td></tr>
+</table>
+
+<h3 class="c-purple sec">Handling it: detect, then decontaminate</h3>
+<p style="margin-top: 0;">Contamination undermines trust in benchmarks: passing <b>bar exams</b> doesn't mean a model gives good legal advice; it may have trained on many bar exam questions.</p>
+<table class="h big mt4">
+  <tr><th style="width: 100pt;">Method</th><th>How it works</th><th style="width: 150pt;">Trade-off</th></tr>
+  <tr><td><b><span class="kw">N-gram overlap</span></b></td><td>if a sequence of, say, <b>13 tokens</b> from a test sample also appears in the training data, the model has likely seen it: the sample is <b>"dirty"</b></td><td><b>more accurate</b>, but slow and costly (compare every sample to all training data), and <b>impossible without the training data</b></td></tr>
+  <tr><td><b><span class="kw">Perplexity</span></b></td><td>if the model finds the test text <b>unusually easy to predict</b> (low perplexity), it has probably seen it before</td><td><b>less accurate</b>, but <b>much cheaper</b></td></tr>
+</table>
+
+<ul class="d mt6">
+  <li>Old ML textbooks said: remove test samples from training data, to keep benchmarks standard. With foundation models most people <b>don't control the training data</b>; benchmark data can <b>improve</b> a model; and new benchmarks always appear after training, so <b>some contamination is unavoidable</b>.</li>
+  <li>Model developers usually <b>remove the benchmarks they care about</b> before training. Ideally, report <b>what % of a benchmark was in training</b>, and scores on the <b>whole benchmark</b> and on its <b>clean part</b>. Sadly many skip this.</li>
+  <li>OpenAI found <span class="hl" data-h="p"><b>13 benchmarks</b> with at least <b>40%</b></span> of their data in <b>GPT-3</b>'s training data (Brown et al., 2020), and compared clean-only vs whole-benchmark scores.</li>
+  <li>Leaderboards like Hugging Face plot <b>standard deviations</b> to spot outliers. Public benchmarks should keep part of their data <b>private</b> (a hold-out set) with a tool to evaluate models on it automatically. A friend's quip: <i>"A benchmark stops being useful as soon as it becomes public."</i></li>
+</ul>
+<div class="box mt6" data-box="purple" data-fill="rgba(180,150,230,.10)"><b class="c-purple">Bottom line:</b> public benchmarks help you <span class="hl" data-h="p"><b>filter out bad models</b></span>; they won't find the best model for <b>your</b> app. For that you need your own evaluation pipeline &rarr; Part 3.</div>
+
+</div></div></body></html>

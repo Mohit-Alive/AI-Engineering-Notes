@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+.map td { font-size: 10.6pt; padding-top: 1pt; padding-bottom: 1pt; }
+.map td.s { width: 236pt; }
+.map td:first-child { font-family: "Caveat"; font-weight: 700; font-size: 16pt; color: var(--red); width: 22pt; }
+.words td:first-child { width: 92pt; font-weight: 700; }
+.sec { margin-top: 6pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 1 of 26">
+<h1><span class="ch">Ch 2</span> &nbsp;Understanding Foundation Models</h1>
+<div class="sub">AI Engineering, Chip Huyen &nbsp;&mdash;&nbsp; detailed notes</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h2 class="c-blue ul" data-u="blue">What this chapter is about</h2>
+    <p>Most of us will <b>use</b> foundation models that someone else trained. We don't need to know how to build one, but knowing <i>how it was made</i> tells us which model to pick, what it will be good or bad at, and how to adapt it.</p>
+    <p>Training a big model is complex, costly and often secret, so the chapter focuses on the <span class="hl">design decisions that change what you get downstream</span> (in the apps built on top). Model differences mostly trace back to:</p>
+    <ul class="d mt2">
+      <li><b class="c-blue">training data</b>: what the model learned from</li>
+      <li><b class="c-purple">architecture and size</b>: how it is built, how big it is</li>
+      <li><b class="c-green">post-training</b>: how it was taught to behave the way people prefer</li>
+      <li><b class="c-orange">sampling</b>: how it picks each word of its answer</li>
+    </ul>
+  </div>
+  <div class="sticky" style="width: 168pt; margin-top: 26pt;">
+    <div class="lbl c-red">Sampling = underrated</div>
+    <div class="small mt2">The author calls sampling perhaps one of the <b>most underrated</b> ideas in AI. It explains strange behaviour like <b>hallucinations</b> and <b>inconsistency</b>, and picking a good sampling strategy can boost a model a lot with little effort.</div>
+  </div>
+</div>
+
+<!-- assembly line -->
+<svg class="ill mt4" width="527pt" height="90pt" viewBox="0 0 527 92">
+  <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 22 H84 L70 48 V72 H22 V48 Z" stroke="#2350a8" stroke-width="1.4" fill="rgba(110,190,255,.2)"/>
+    <path d="M92 47 H120 M114 42 L121 47 L114 52" stroke="#1d2742" stroke-width="1.3"/>
+    <rect x="128" y="18" width="92" height="58" rx="6" stroke="#6a3d9a" stroke-width="1.4" fill="rgba(180,150,230,.2)"/>
+    <path d="M140 64 H208 M152 58 V70 M174 58 V70 M196 58 V70" stroke="#6a3d9a" stroke-width="1"/>
+    <path d="M226 47 H254 M248 42 L255 47 L248 52" stroke="#1d2742" stroke-width="1.3"/>
+    <rect x="262" y="18" width="98" height="58" rx="6" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.2)"/>
+    <circle cx="340" cy="34" r="9" stroke="#2c7a4b" stroke-width="1.2"/>
+    <path d="M335 35 Q340 40 345 35" stroke="#2c7a4b" stroke-width="1.1"/>
+    <path d="M366 47 H394 M388 42 L395 47 L388 52" stroke="#1d2742" stroke-width="1.3"/>
+    <rect x="402" y="18" width="116" height="58" rx="6" stroke="#c9701c" stroke-width="1.4" fill="rgba(255,176,90,.2)"/>
+    <rect x="410" y="50" width="12" height="20" stroke="#c9701c" stroke-width="1" fill="rgba(255,176,90,.5)"/>
+    <rect x="426" y="40" width="12" height="30" stroke="#c9701c" stroke-width="1" fill="rgba(255,176,90,.5)"/>
+    <rect x="442" y="58" width="12" height="12" stroke="#c9701c" stroke-width="1" fill="rgba(255,176,90,.5)"/>
+  </g>
+  <text x="46" y="14" text-anchor="middle" font-size="12" fill="#2350a8">1. Training data</text>
+  <text x="46" y="40" text-anchor="middle" font-size="9" fill="#2350a8">web, books,</text>
+  <text x="46" y="51" text-anchor="middle" font-size="9" fill="#2350a8">code ...</text>
+  <text x="46" y="86" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">what it learns from</text>
+  <text x="174" y="12" text-anchor="middle" font-size="12" fill="#6a3d9a">2. Modeling</text>
+  <text x="174" y="36" text-anchor="middle" font-size="10" fill="#6a3d9a">architecture</text>
+  <text x="174" y="50" text-anchor="middle" font-size="10" fill="#6a3d9a">+ size</text>
+  <text x="174" y="88" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">how it is built</text>
+  <text x="311" y="12" text-anchor="middle" font-size="12" fill="#2c7a4b">3. Post-training</text>
+  <text x="300" y="44" text-anchor="middle" font-size="9.5" fill="#2c7a4b">completer</text>
+  <text x="300" y="56" text-anchor="middle" font-size="9.5" fill="#2c7a4b">&#8594; assistant</text>
+  <text x="311" y="88" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">how it behaves</text>
+  <text x="460" y="12" text-anchor="middle" font-size="12" fill="#c9701c">4. Sampling</text>
+  <text x="486" y="44" text-anchor="middle" font-size="9.5" fill="#c9701c">pick the</text>
+  <text x="486" y="56" text-anchor="middle" font-size="9.5" fill="#c9701c">next word</text>
+  <text x="460" y="88" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">how it answers</text>
+</svg>
+
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Map of the chapter</h2> <span class="note c-grey">&nbsp; numbered like the book's sections</span>
+  <table class="h map mt2">
+    <tr><th></th><th>Section</th><th>What you'll learn</th><th>Pages</th></tr>
+    <tr><td>1</td><td class="s"><b>Training Data</b><br><span class="tiny">1.1 Multilingual &middot; 1.2 Domain-specific models</span></td><td>why data decides what a model can do; why some languages and fields get worse results</td><td>2&ndash;5</td></tr>
+    <tr><td>2</td><td><b>Modeling</b><br><span class="tiny">2.1 Model architecture &middot; 2.2 Model size</span></td><td>the transformer and attention; other architectures; parameters, data, compute, scaling laws, limits to scaling</td><td>5&ndash;13</td></tr>
+    <tr><td>3</td><td><b>Post-Training</b><br><span class="tiny">3.1 Supervised (SFT) &middot; 3.2 Preference finetuning</span></td><td>how a text completer becomes a helpful, safer assistant (SFT, RLHF, DPO)</td><td>13&ndash;17</td></tr>
+    <tr><td>4</td><td><b>Sampling</b><br><span class="tiny">4.1 Fundamentals &middot; 4.2 Strategies &middot; 4.3 Test time compute &middot; 4.4 Structured outputs &middot; 4.5 Probabilistic nature of AI</span></td><td>how the next token is chosen; temperature, top-k, top-p; generating many answers; getting JSON/SQL out; inconsistency and hallucination</td><td>17&ndash;24</td></tr>
+    <tr><td>&#9733;</td><td><b>Wrap-up</b></td><td>glossary, check-yourself questions, key takeaways</td><td style="white-space:nowrap">25&ndash;26</td></tr>
+  </table>
+</div>
+
+<div class="sec">
+  <h2 class="c-green ul" data-u="green">Words you'll meet everywhere</h2>
+  <div class="grid small mt2" style="grid-template-columns: 1fr 1fr; gap: 5pt 16pt;">
+    <div><b>token</b>: a small piece of text the model reads and writes (a word, part of a word, a symbol). <span class="c-grey">"unbelievable" &rarr; "un"+"believ"+"able"</span></div>
+    <div><b>parameter</b>: one number inside the model that is <b>learned</b> in training. A "7B" model has about 7 billion.</div>
+    <div><b>pre-training</b>: the first, huge stage: read lots of text, learn to predict the next token (<b>self-supervision</b>: the text is its own answer key).</div>
+    <div><b>post-training</b>: later stages that teach the model to chat well and behave the way people prefer.</div>
+    <div><b>finetuning</b>: training an already-trained model a bit more on special data.</div>
+    <div><b>inference</b>: using a trained model to produce an answer. <b>benchmark</b>: a standard test set to score models (e.g. <b>MMLU</b>).</div>
+  </div>
+</div>
+</div></body></html>

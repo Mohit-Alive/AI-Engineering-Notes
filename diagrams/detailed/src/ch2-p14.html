@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 14 of 26">
+<p style="margin-top: 0;">The <span class="hl" data-h="g">goal of post-training</span> is to fix both problems, i.e. to <b>align the model with human preferences</b>. Every model's post-training differs, but generally there are <b>two steps</b>:</p>
+<table class="h mt2">
+  <tr><th style="width: 150pt;">Step</th><th>What it does</th></tr>
+  <tr><td><b class="c-green">1. Supervised finetuning (SFT)</b></td><td>finetune on <b>high-quality instruction data</b> so the model is good at <b>conversations</b> instead of completion</td></tr>
+  <tr><td><b class="c-purple">2. Preference finetuning</b></td><td>finetune further so responses <b>match human preference</b>, usually with <b>reinforcement learning (RL)</b>: learning by trial and reward. Methods: <b>RLHF</b> (reinforcement learning from human feedback; used by GPT-3.5 and Llama 2), <b>DPO</b> (Direct Preference Optimization; Llama 3), <b>RLAIF</b> (RL from AI feedback; potentially used by Claude)</td></tr>
+</table>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 style="margin-top: 0;">Token-level vs whole-response quality</h3>
+    <p><b>Pre-training</b> optimizes <b>token-level</b> quality: predict the next token accurately. But users don't care about single tokens; they care about the <b>whole response</b>. <b>Post-training</b> optimizes the model to produce responses users <b>prefer</b>.</p>
+    <p class="think"><span class="lbl">Think of it like&hellip;</span> pre-training is <b>reading</b> to gain knowledge; post-training is <b>learning how to use</b> that knowledge.</p>
+  </div>
+  <div class="box center" data-box="green" style="width: 176pt; padding: 7pt 8pt;">
+    <div class="lbl c-green">Compute split (InstructGPT)</div>
+    <svg class="ill mt4" width="160pt" height="44pt" viewBox="0 0 160 44">
+      <g class="hand" stroke-linecap="round">
+        <rect x="2" y="6" width="152" height="18" fill="rgba(110,190,255,.45)" stroke="#2350a8" stroke-width="1"/>
+        <rect x="154" y="6" width="4" height="18" fill="rgba(120,222,130,.9)" stroke="#2c7a4b" stroke-width="1"/>
+      </g>
+      <text x="76" y="19" text-anchor="middle" font-size="10" fill="#2350a8">pre-training 98%</text>
+      <text x="158" y="38" text-anchor="end" font-size="10" fill="#2c7a4b">post-training 2% &#8593;</text>
+    </svg>
+    <div class="small mt2">Post-training is cheap. It <b>unlocks</b> abilities the model already has but that are hard to reach by prompting alone.</div>
+  </div>
+</div>
+
+<h3>The full pipeline (assuming RLHF for the last step)</h3>
+<svg class="ill mt2" width="527pt" height="104pt" viewBox="0 0 527 104">
+  <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="22" width="150" height="54" rx="6" stroke="#2350a8" stroke-width="1.4" fill="rgba(110,190,255,.18)"/>
+    <path d="M160 49 H184 M178 44 L185 49 L178 54" stroke="#1d2742" stroke-width="1.3"/>
+    <rect x="190" y="22" width="150" height="54" rx="6" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.18)"/>
+    <path d="M346 49 H370 M364 44 L371 49 L364 54" stroke="#1d2742" stroke-width="1.3"/>
+    <rect x="376" y="22" width="146" height="54" rx="6" stroke="#6a3d9a" stroke-width="1.4" fill="rgba(180,150,230,.18)"/>
+  </g>
+  <text x="79" y="14" text-anchor="middle" font-size="11" fill="#2350a8">Pre-training</text>
+  <text x="79" y="40" text-anchor="middle" font-size="9.5">huge, low-quality web text</text>
+  <text x="79" y="54" text-anchor="middle" font-size="9.5">self-supervised</text>
+  <text x="79" y="68" text-anchor="middle" font-size="9.5" fill="#2350a8">&rarr; good at completion</text>
+  <text x="265" y="14" text-anchor="middle" font-size="11" fill="#2c7a4b">Supervised finetuning</text>
+  <text x="265" y="40" text-anchor="middle" font-size="9.5">demonstration data:</text>
+  <text x="265" y="54" text-anchor="middle" font-size="9.5">(prompt, response)</text>
+  <text x="265" y="68" text-anchor="middle" font-size="9.5" fill="#2c7a4b">&rarr; good at conversation</text>
+  <text x="449" y="14" text-anchor="middle" font-size="11" fill="#6a3d9a">Preference finetuning</text>
+  <text x="449" y="40" text-anchor="middle" font-size="9.5">comparison data:</text>
+  <text x="449" y="54" text-anchor="middle" font-size="9.5">(prompt, winner, loser)</text>
+  <text x="449" y="68" text-anchor="middle" font-size="9.5" fill="#6a3d9a">&rarr; reward model + RL</text>
+  <text x="79" y="94" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">data: lots, low quality</text>
+  <text x="449" y="94" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">data: little, high quality</text>
+  <text x="265" y="94" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">&larr; quantity &middot; quality &rarr;</text>
+</svg>
+<p class="small">Rough guide to how aligned a model is: <b>which of these steps its makers took</b>.</p>
+
+<div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+  <svg class="ill" width="210pt" height="118pt" viewBox="0 0 210 118">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 100 Q4 60 30 40 Q40 14 70 22 Q96 6 118 30 Q150 26 150 62 Q164 88 140 104 Z" stroke="#6b7080" stroke-width="1.4" fill="rgba(107,112,128,.14)"/>
+      <circle cx="40" cy="62" r="4" stroke="#1d2742" stroke-width="1.1"/>
+      <circle cx="58" cy="82" r="3" stroke="#1d2742" stroke-width="1.1"/>
+      <circle cx="96" cy="44" r="3.5" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M22 98 Q18 108 26 112 M60 104 Q60 114 68 114 M110 104 Q114 114 122 112" stroke="#6b7080" stroke-width="1.2"/>
+      <rect x="100" y="56" width="40" height="34" rx="6" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.35)"/>
+      <circle cx="160" cy="70" r="20" stroke="#c9701c" stroke-width="1.5" fill="rgba(255,226,64,.55)"/>
+      <circle cx="153" cy="65" r="1.8" fill="#1d2742" stroke="#1d2742"/>
+      <circle cx="167" cy="65" r="1.8" fill="#1d2742" stroke="#1d2742"/>
+      <path d="M151 76 Q160 83 169 76" stroke="#1d2742" stroke-width="1.3"/>
+    </g>
+    <text x="60" y="12" text-anchor="middle" font-size="9.5" fill="#6b7080">1. raw-internet monster</text>
+    <text x="120" y="102" text-anchor="middle" font-size="9" fill="#2c7a4b">2. SFT</text>
+    <text x="186" y="104" text-anchor="middle" font-size="9" fill="#c9701c">3. smiley</text>
+  </svg>
+  <div style="flex: 1;">
+    <h3 style="margin-top: 0;">The "Shoggoth with a smiley face" meme</h3>
+    <p class="small">The book compares this pipeline to a popular meme (rough doodle on the left):</p>
+    <ol class="small" style="padding-left: 16pt;">
+      <li><b>Self-supervised pre-training</b> makes an untamed monster, because it learned from indiscriminate internet data.</li>
+      <li><b>SFT</b> on higher-quality data (Stack Overflow, Quora, human annotations) makes it more <b>socially acceptable</b>.</li>
+      <li><b>Preference finetuning</b> polishes it for customers, like putting a <b>smiley face</b> on it.</li>
+    </ol>
+    <p class="small mt2">This 3-step recipe is the popular one today, but <b>any step can be skipped</b>.</p>
+  </div>
+</div>
+<div class="sticky pink small mt4"><b class="c-red">Watch the words:</b> "instruction finetuning" is ambiguous. Some mean SFT only, others SFT + preference finetuning. The book avoids the term.</div>
+
+<h2 class="mt8" style="font-size: 19pt;"><span class="n">3.1</span> <span class="c-green">Supervised Finetuning (SFT)</span></h2>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>A pre-trained model treats your prompt as text to <b>continue</b>; it has no idea it's in a conversation. Type <b>"How to make pizza"</b> and any of these is a valid continuation:</p>
+    <ol class="small" style="padding-left: 16pt;">
+      <li>add more context: <i>"&hellip; for a family of six?"</i></li>
+      <li>add follow-up questions: <i>"What ingredients do I need? How long does it take?"</i></li>
+      <li>actually give the instructions</li>
+    </ol>
+    
+  </div>
+  <svg class="ill" width="168pt" height="96pt" viewBox="0 0 168 96">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M84 10 L156 84 Q84 98 12 84 Z" stroke="#c9701c" stroke-width="1.5" fill="rgba(255,176,90,.3)"/>
+      <circle cx="70" cy="58" r="6" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.5)"/>
+      <circle cx="98" cy="66" r="6" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.5)"/>
+      <circle cx="84" cy="40" r="5" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.5)"/>
+      <circle cx="60" cy="76" r="5" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.5)"/>
+      <circle cx="112" cy="80" r="4" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.5)"/>
+    </g>
+    <text x="128" y="30" font-size="9.5" class="cv" fill="#2c7a4b">want: option 3</text>
+  </svg>
+</div>
+</div></body></html>

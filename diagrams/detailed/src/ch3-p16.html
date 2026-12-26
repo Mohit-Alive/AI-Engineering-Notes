@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--purple); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.dr td { font-size: 10.6pt; padding: 2.5pt 5pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 16 of 20">
+
+<h2 class="c-purple ul" data-u="purple">5. Ranking models with comparative evaluation</h2>
+<div class="mt2">Often you don't care about a model's score itself; you want to know <b>which model is best for you</b>. What you need is a <b>ranking</b>, and there are two ways to get one.</div>
+
+<div class="row mt6" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="blue" data-fill="rgba(110,190,255,.10)" style="flex: 1;">
+    <span class="kwd" style="color: var(--blue);">Pointwise evaluation</span><br>Evaluate each model <b>on its own</b>, give it a score, then sort by score.
+    <div class="think mt2" style="font-size: 13.5pt;">a dance contest where each dancer performs alone and gets marks</div>
+    <svg class="ill mt2" width="200pt" height="50pt" viewBox="0 0 200 50">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="12" r="6" stroke="#2350a8" stroke-width="1.2"/><path d="M30 18 V32 M30 22 L22 28 M30 22 L38 28 M30 32 L24 42 M30 32 L36 42" stroke="#2350a8" stroke-width="1.2"/>
+        <circle cx="100" cy="12" r="6" stroke="#2350a8" stroke-width="1.2"/><path d="M100 18 V32 M100 22 L90 18 M100 22 L110 26 M100 32 L94 42 M100 32 L106 42" stroke="#2350a8" stroke-width="1.2"/>
+        <circle cx="170" cy="12" r="6" stroke="#2350a8" stroke-width="1.2"/><path d="M170 18 V32 M170 22 L162 16 M170 22 L178 16 M170 32 L164 42 M170 32 L176 42" stroke="#2350a8" stroke-width="1.2"/>
+      </g>
+      <text x="52" y="30" font-size="12" class="cv" fill="#c2352b">7.5</text>
+      <text x="122" y="30" font-size="12" class="cv" fill="#c2352b">9.0</text>
+      <text x="188" y="30" font-size="12" class="cv" fill="#c2352b">6.0</text>
+    </svg>
+    <div class="mt2"><b>Hard part:</b> designing the benchmark and metrics. Ranking by score is then easy.</div>
+  </div>
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.10)" style="flex: 1;">
+    <span class="kwd hl" data-h="p">Comparative evaluation</span><br>Evaluate models <b>against each other</b>, then compute a ranking from the comparison results.
+    <div class="think mt2" style="font-size: 13.5pt;">dancers perform side by side, and judges pick the one they like most</div>
+    <svg class="ill mt2" width="200pt" height="50pt" viewBox="0 0 200 50">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="12" r="6" stroke="#6a3d9a" stroke-width="1.2"/><path d="M60 18 V32 M60 22 L52 28 M60 22 L68 28 M60 32 L54 42 M60 32 L66 42" stroke="#6a3d9a" stroke-width="1.2"/>
+        <circle cx="120" cy="12" r="6" stroke="#6a3d9a" stroke-width="1.2"/><path d="M120 18 V32 M120 22 L110 18 M120 22 L130 26 M120 32 L114 42 M120 32 L126 42" stroke="#6a3d9a" stroke-width="1.2"/>
+      </g>
+      <text x="90" y="30" text-anchor="middle" font-size="11" fill="#6b7080">vs</text>
+      <text x="150" y="20" font-size="12" class="cv" fill="#2c7a4b">winner &rarr;</text>
+      <text x="150" y="34" font-size="12" class="cv" fill="#2c7a4b">right one!</text>
+    </svg>
+    <div class="mt2"><b>Hard part:</b> both collecting the comparisons and computing the ranking.</div>
+  </div>
+</div>
+
+<div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+  <ul class="d small" style="flex: 1;">
+    <li>For <b>subjective</b> quality, comparing is usually <b>easier</b> than scoring: it's easier to say which of two songs is better than to give each a number.</li>
+    <li>First used in AI by <b>Anthropic in 2021</b>. It powers <b>LMSYS's Chatbot Arena</b> leaderboard, built from the community's pairwise comparisons.</li>
+    <li>Providers use it in production: <b>ChatGPT</b> sometimes shows two answers side by side and asks you to pick (different models, or one model with different sampling settings).</li>
+    <li>For each request, two or more models answer and an <b>evaluator</b> (human or AI) picks the winner. Many allow <b>ties</b>, so no winner is picked at random when both are equally good or bad.</li>
+  </ul>
+  <div class="sticky blue small" style="width: 172pt;"><b>Not the same as A/B testing!</b><br>In <b>A/B testing</b> each user sees the output of <b>one</b> model at a time. In <b>comparative evaluation</b> a user sees outputs from <b>several</b> models <b>at the same time</b>.</div>
+</div>
+
+<div class="box mt8" data-box="red" data-fill="rgba(255,140,185,.08)" style="padding: 6pt 10pt;">
+  <div class="lab c-red">Careful: not every question should be settled by preference</div>
+  <ul class="d small mt2">
+    <li>Many questions need <b>correctness</b>, not votes. Ask "Is there a link between cell phone radiation and brain tumors?" and let users pick "Yes" or "No": the votes can send <b>wrong signals</b>, and training on them can make the model <b>misaligned</b>.</li>
+    <li>It can also <b>frustrate</b> users: you asked a math question because you don't know the answer, so being asked to pick between two answers doesn't help.</li>
+    <li>Preference voting only works if voters <b>know the subject</b>: typically when AI is an <b>intern or assistant</b> speeding up tasks the user already knows how to do.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h3 class="c-purple" style="font-size: 14pt;">5.1 Matches and win rates</h3>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div class="small" style="flex: 1;">Each comparison is a <b>match</b>; collecting them gives a history of matches (right). The <b>win rate</b> of A over B = the probability that A is preferred over B = the <b>share of A-vs-B matches that A won</b>. With two models, ranking is easy: whoever wins more often ranks higher. With many models it gets tricky (below).</div>
+    <table class="h dr" style="width: 224pt;">
+      <tr><th class="c-purple">match #</th><th>model A</th><th>model B</th><th>winner</th></tr>
+      <tr><td>1</td><td>Model 1</td><td>Model 2</td><td><b>Model 1</b></td></tr>
+      <tr><td>2</td><td>Model 3</td><td>Model 10</td><td><b>Model 10</b></td></tr>
+      <tr><td>3</td><td>Model 7</td><td>Model 4</td><td><b>Model 4</b></td></tr>
+      <tr><td>&hellip;</td><td></td><td></td><td></td></tr>
+    </table>
+  </div>
+  <div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+    <table class="h dr center" style="width: 270pt;">
+      <tr><th class="c-purple" style="text-align: left; white-space: nowrap;">A beats B &rarr;</th><th style="white-space: nowrap;">vs M2</th><th style="white-space: nowrap;">vs M3</th><th style="white-space: nowrap;">vs M4</th><th style="white-space: nowrap;">vs M5</th></tr>
+      <tr><td style="text-align: left;"><b>Model 1</b></td><td><span class="hl" data-h="g">90%</span></td><td><span class="hl" data-h="p">40%</span></td><td>15%</td><td>10%</td></tr>
+      <tr><td style="text-align: left;"><b>Model 2</b></td><td class="c-grey">&ndash;</td><td><span class="hl" data-h="g">60%</span></td><td>80%</td><td>80%</td></tr>
+      <tr><td style="text-align: left;"><b>Model 3</b></td><td class="c-grey">&ndash;</td><td class="c-grey">&ndash;</td><td>70%</td><td>10%</td></tr>
+      <tr><td style="text-align: left;"><b>Model 4</b></td><td class="c-grey">&ndash;</td><td class="c-grey">&ndash;</td><td class="c-grey">&ndash;</td><td>20%</td></tr>
+    </table>
+    <div class="small" style="flex: 1;"><b>The book's five-model example</b> (1,000 matches per pair; M2 = Model 2). How would you rank them? Model 1 beats Model 2 (<b>90%</b>) and Model 2 beats Model 3 (<b>60%</b>), yet Model 1 beats Model 3 only <b>40%</b> of the time. Looking at the table, the order is <b>not obvious</b>: that's why we need a rating algorithm.</div>
+  </div>
+</div>
+
+</div></body></html>

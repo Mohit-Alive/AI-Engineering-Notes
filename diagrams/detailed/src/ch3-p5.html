@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--blue); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.fx sup { font-size: 62%; vertical-align: 0.55em; line-height: 0; }
+.step td { font-size: 10.8pt; padding: 2pt 6pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 5 of 20">
+
+<h2 class="c-blue ul" data-u="blue" style="font-size: 20pt;">2.4 Perplexity (PPL)</h2>
+<div class="mt2"><span class="kwd hl" data-h="b">Perplexity</span> = the <b>exponential</b> of entropy or cross entropy. If cross entropy says how <i>hard</i> predicting the next token is, perplexity says how <b>uncertain</b> the model is: roughly, <b>how many options it is choosing among</b> for the next token. Higher uncertainty = more possible options.</div>
+<div class="think mt4">Think of it like&hellip; a game show with doors. Perplexity 4 means the model is as unsure as someone picking between 4 equally likely doors. Perplexity 1 would mean it always knows the answer.</div>
+
+<div class="row mt8" style="gap: 12pt; align-items: stretch;">
+  <div class="box center" data-box="purple" data-fill="rgba(180,150,230,.12)" style="flex: 1; padding: 6pt;">
+    <div class="small c-purple"><b>for the data itself</b></div>
+    <div class="cav fx" style="font-size: 18.5pt; line-height: 1.1;">PPL(P) = 2<sup>H(P)</sup></div>
+  </div>
+  <div class="box center" data-box="purple" data-fill="rgba(180,150,230,.12)" style="flex: 1; padding: 6pt;">
+    <div class="small c-purple"><b>for a model on the data (bits)</b></div>
+    <div class="cav fx" style="font-size: 18.5pt; line-height: 1.1;">PPL(P, Q) = 2<sup>H(P, Q)</sup></div>
+  </div>
+  <div class="box center" data-box="purple" style="flex: 1; padding: 6pt;">
+    <div class="small c-purple"><b>same, in nats</b></div>
+    <div class="cav fx" style="font-size: 18.5pt; line-height: 1.1;">PPL(P, Q) = e<sup>H(P, Q)</sup></div>
+  </div>
+</div>
+<ul class="d small mt6">
+  <li><b>Base 2</b> because each <b>bit</b> holds 2 values. <b>Nats</b> use the natural log (base <i>e</i>); <b>PyTorch</b> and <b>TensorFlow</b> use nats (easier math: the derivative of ln x is 1/x).</li>
+  <li>Because of the <b>bits vs nats</b> mix-up, many people report <b>perplexity</b> instead of cross entropy: it is the same in either unit.</li>
+</ul>
+
+<div class="row mt8" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.08)" style="flex: 1;">
+    <div class="lab c-green">Example 1: the square</div>
+    A perfect model of the 4-token square language (b) has cross entropy <b>2 bits</b>, so <span class="cav fx" style="font-size: 18pt;">PPL = 2<sup>2</sup> = <b class="c-purple">4</b></span>: it chooses among <b>4</b> positions.
+  </div>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.08)" style="flex: 1.25;">
+    <div class="lab c-green">Example 2: same answer in bits or nats</div>
+    <span class="tiny c-grey">(made-up numbers)</span> <b>1.5 bits</b> = 1.5 &times; ln 2 &asymp; <b>1.04 nats</b>. &nbsp;<span class="cav fx" style="font-size: 16pt;">2<sup>1.5</sup> &asymp; 2.83 = e<sup>1.04</sup></span>: one perplexity, whatever the unit. That's why it is the safer number to quote.
+  </div>
+</div>
+
+<!-- sequence perplexity -->
+<div class="sec">
+  <h3 class="c-blue" style="font-size: 13.5pt;">How to compute a text's perplexity with a language model</h3>
+  <div class="small mt2">The model reads a text token by token, x<sub>1</sub>, x<sub>2</sub>, &hellip;, x<sub>n</sub>. For each token it gives a probability P(x<sub>i</sub> | x<sub>1</sub>, &hellip;, x<sub>i&minus;1</sub>): how likely that token was, given everything before it. Then:</div>
+  <div class="box mt6 center" data-box="blue" data-fill="rgba(110,190,255,.10)" style="padding: 6pt 8pt;">
+    <div class="cav fx" style="font-size: 19pt; line-height: 1.25;">PPL = P(x<sub>1</sub>, &hellip;, x<sub>n</sub>)<sup>&minus;1/n</sup> = ( &prod;<sub>i=1..n</sub> 1 / P(x<sub>i</sub> | x<sub>1</sub>, &hellip;, x<sub>i&minus;1</sub>) )<sup>1/n</sup></div>
+    <div class="tiny c-grey">in words: multiply "1 &divide; probability" for every token, then take the n-th root (a kind of average)</div>
+  </div>
+
+  <div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+    <svg class="ill" width="226pt" height="96pt" viewBox="0 0 226 96">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="40" width="58" height="26" rx="4" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.2)"/>
+        <rect x="84" y="40" width="58" height="26" rx="4" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.2)"/>
+        <rect x="162" y="40" width="58" height="26" rx="4" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.2)"/>
+        <path d="M64 53 H82 M142 53 H160" stroke="#1d2742" stroke-width="1.1"/>
+      </g>
+      <text x="35" y="57" text-anchor="middle" font-size="11">"the"</text>
+      <text x="113" y="57" text-anchor="middle" font-size="11">"cat"</text>
+      <text x="191" y="57" text-anchor="middle" font-size="11">"sat"</text>
+      <text x="35" y="28" text-anchor="middle" font-size="11" fill="#6a3d9a">P = 1/2</text>
+      <text x="113" y="28" text-anchor="middle" font-size="11" fill="#6a3d9a">P = 1/4</text>
+      <text x="191" y="28" text-anchor="middle" font-size="11" fill="#6a3d9a">P = 1/2</text>
+      <text x="113" y="12" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">model's probability for each token, given the ones before</text>
+      <text x="35" y="84" text-anchor="middle" font-size="10" fill="#c2352b">1/P = 2</text>
+      <text x="113" y="84" text-anchor="middle" font-size="10" fill="#c2352b">1/P = 4</text>
+      <text x="191" y="84" text-anchor="middle" font-size="10" fill="#c2352b">1/P = 2</text>
+    </svg>
+    <div style="flex: 1;">
+      <div class="lab c-green">Example 3 <span class="tiny c-grey" style="font-family: Kalam; font-weight: 400;">(made-up probabilities)</span></div>
+      <table class="h step mt2">
+        <tr><td>multiply</td><td>2 &times; 4 &times; 2 = <b>16</b></td></tr>
+        <tr><td style="white-space: nowrap;">n-th root (n = 3)</td><td>16<sup>1/3</sup> &asymp; <b>2.52</b></td></tr>
+        <tr><td>meaning</td><td>as unsure as picking among <b>~2.5</b> equal options</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="sticky pink small mt6" style="transform: rotate(-0.5deg);"><b class="c-red">Catch:</b> you need the model's probabilities (<b>logprobs</b> = log-probabilities) for every token, and many commercial APIs <b>don't expose logprobs</b> (Chapter 2).</div>
+</div>
+
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue" style="font-size: 20pt;">2.5 Reading perplexity: what is a "good" value?</h2>
+  <div class="small mt2">All four metrics measure <b>predictive accuracy</b> (lower = better; the book uses perplexity as its default). "Good" depends on the <b>data</b> and on <b>how it was computed</b>, e.g. how many previous tokens the model sees:</div>
+  <div class="row mt6" style="gap: 8pt; align-items: stretch;">
+    <div class="box small" data-box="green" style="flex: 1;"><b class="c-green">More structured data &rarr; lower</b><br>In HTML, after <span class="mono">&lt;head&gt;</span> you can bet a <span class="mono">&lt;/head&gt;</span> is coming, so HTML code gets lower PPL than everyday text.</div>
+    <div class="box small" data-box="red" style="flex: 1;"><b class="c-red">Bigger vocabulary &rarr; higher</b><br>More possible tokens, harder guess. A children's book scores lower than <i>War and Peace</i>; character-level PPL is lower than word-level.</div>
+    <div class="box small" data-box="green" style="flex: 1;"><b class="c-green">Longer context &rarr; lower</b><br>Shannon (1951) used up to <b>10</b> previous tokens; today <b>500 to 10,000+</b>, capped by the model's max context length.</div>
+  </div>
+  <div class="small mt6"><b class="c-purple cav" style="font-size: 17pt;">PPL 3?</b> Values of 3 or lower are not unusual. If all tokens were equally likely, that's a <b>1-in-3</b> chance of guessing the next token, out of a vocabulary of <b>tens or hundreds of thousands</b>: incredible odds.</div>
+</div>
+
+</div></body></html>

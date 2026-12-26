@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 25 of 27"><div class="content">
+
+<h3 class="c-green" style="margin-top: 0; font-size: 15pt;">Evaluate your evaluation pipeline</h3>
+<p style="margin-top: 0;">Checking the pipeline itself makes it more <b>reliable</b> (vital for subjective methods like AI as a judge) and more <b>efficient</b>. Ask:</p>
+<table class="h big mt2">
+  <tr><th style="width: 168pt;">Question</th><th>What to check</th></tr>
+  <tr><td><b>Right signals?</b></td><td>Do better responses really get higher scores? Do better metrics lead to better <b>business outcomes</b>?</td></tr>
+  <tr><td><b>Reliable?</b></td><td>Run it twice: same result? Across different eval sets: how big is the <b>variance</b>? Aim for reproducibility; keep configs fixed, e.g. set the AI judge's <span class="hl" data-h="g"><b>temperature to 0</b></span>.</td></tr>
+  <tr><td><b>Metrics correlated?</b></td><td><b>Perfectly</b> correlated &rarr; drop one. <b>Not at all</b> &rarr; either an interesting insight into your model, or an untrustworthy metric.</td></tr>
+  <tr><td><b>Cost and latency added?</b></td><td>Careless evaluation adds a lot of both. Some teams skip evaluation to save latency: <b>a risky bet</b>.</td></tr>
+</table>
+
+<h3 class="c-green sec" style="font-size: 15pt;">Iterate</h3>
+<div class="cols" style="align-items: center;">
+  <div style="flex: 1.4;">
+    <ul class="d">
+      <li>As needs and user behaviour change, your <b>criteria evolve</b>: update criteria, change the rubric, add or remove examples.</li>
+      <li>But keep a certain <b>consistency</b>: if the evaluation process changes all the time, its results can't guide development (you can't compare this month with last month).</li>
+      <li>Do proper <span class="hl kw" data-h="g">experiment tracking</span>: <b>log every variable</b> that could change, including the <b>evaluation data</b>, the <b>rubric</b>, and the AI judge's <b>prompt and sampling settings</b>.</li>
+    </ul>
+  </div>
+  <svg class="ill" style="flex: 1;" width="100%" height="128pt" viewBox="0 0 180 128">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 14 A50 50 0 0 1 140 64" stroke="#2c7a4b" stroke-width="1.4"/>
+      <path d="M140 64 A50 50 0 0 1 90 114" stroke="#2c7a4b" stroke-width="1.4"/>
+      <path d="M90 114 A50 50 0 0 1 40 64" stroke="#2c7a4b" stroke-width="1.4"/>
+      <path d="M40 64 A50 50 0 0 1 90 14" stroke="#2c7a4b" stroke-width="1.4"/>
+      <path d="M134 56 L140 65 L146 56 M98 108 L89 114 L98 120 M34 72 L40 63 L46 72 M82 8 L91 14 L82 20" stroke="#2c7a4b" stroke-width="1.3"/>
+      <rect x="62" y="50" width="56" height="28" rx="4" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.18)"/>
+    </g>
+    <text x="90" y="62" font-size="8.5" text-anchor="middle" fill="#c9701c">log</text>
+    <text x="90" y="72" font-size="8.5" text-anchor="middle" fill="#c9701c">everything</text>
+    <text x="150" y="30" font-size="9">criteria</text>
+    <text x="150" y="104" font-size="9">rubric</text>
+    <text x="4" y="104" font-size="9">examples</text>
+    <text x="4" y="30" font-size="9">judge setup</text>
+  </svg>
+</div>
+
+<h3 class="c-red sec" style="font-size: 15pt;">Chapter wrap-up</h3>
+<ul class="d">
+  <li>The author calls evaluation one of the <b>hardest and most important</b> AI topics: not having a reliable pipeline is one of the <b>biggest blocks to AI adoption</b>. A good pipeline <b>reduces risk</b>, reveals <b>chances to improve</b>, and lets you <b>benchmark progress</b>.</li>
+  <li>With so many ready-made foundation models, the challenge for most developers is no longer <i>building</i> models but <b>selecting the right one</b> for the application.</li>
+  <li>Many criteria grew out of <b>traditional NLP</b> (fluency, coherence, faithfulness). API vs self-hosting is decided along <b>seven axes</b>, and depends on what a team needs and wants.</li>
+  <li>Public benchmarks <b>weed out bad models</b> but won't find your best one, and are likely <b>contaminated</b>. Model selection is like building a <b>private leaderboard</b>.</li>
+  <li><b>No perfect evaluation method exists</b>: a one- or few-number score can't capture a high-dimensional system. <span class="hl" data-h="g">Combining methods</span> offsets many limits and biases.</li>
+  <li>Evaluation comes back later: retrieval and agents (Ch 6), memory, latency and cost (Ch 7, Ch 9), data quality (Ch 8), and user feedback (Ch 10).</li>
+</ul>
+
+<div class="mt8" style="display: flex; gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="blue" data-fill="rgba(110,190,255,.10)" id="r1" style="flex: 1;"><b class="c-blue">Criteria</b><br>what does "good" mean for <b>this</b> app? 4 buckets</div>
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.10)" id="r2" style="flex: 1;"><b class="c-purple">Selection</b><br>hard filters &rarr; public benchmarks &rarr; private eval</div>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.10)" id="r3" style="flex: 1;"><b class="c-green">Pipeline</b><br>components, guideline, methods + data</div>
+  <div class="box small" data-box="orange" data-fill="rgba(255,176,90,.10)" id="r4" style="flex: 1;"><b class="c-orange">Production</b><br>monitor, user feedback, iterate</div>
+</div>
+<i class="arr" data-from="r1" data-to="r2" data-pad="1"></i><i class="arr" data-from="r2" data-to="r3" data-pad="1"></i><i class="arr" data-from="r3" data-to="r4" data-pad="1"></i>
+<i class="arr" data-from="r4" data-to="r1" data-fs="b" data-ts="b" data-curve="-.18" data-c="red" data-dash></i>
+<div class="center note c-red" style="margin-top: 40pt;">the whole chapter in one loop: evaluation never really ends</div>
+
+</div></div></body></html>

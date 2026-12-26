@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 11 of 27"><div class="content">
+
+<h3 class="c-orange" style="margin-top: 0; font-size: 15pt;"><span class="n">5.2</span> INFOBench: a broader view, checked with yes/no questions</h3>
+<p style="margin-top: 0;"><span class="hl kw" data-h="o">INFOBench</span> (Qin et al., 2024) checks format like IFEval does, <b>plus</b>:</p>
+<div class="cols mt4" style="gap: 8pt; align-items: stretch;">
+  <div class="box small center" data-box="orange"><b>content constraints</b><br>"discuss only climate change"</div>
+  <div class="box small center" data-box="orange"><b>linguistic guidelines</b><br>"use Victorian English"</div>
+  <div class="box small center" data-box="orange"><b>style rules</b><br>"use a respectful tone"</div>
+</div>
+<p class="mt6">A program can't easily check these (is the language "appropriate for a young audience"?), so each instruction gets a list of <span class="kw">yes/no criteria</span>, answered by a <b>human or an AI</b>.</p>
+
+<div class="cols mt6" style="align-items: center;">
+  <div class="box" data-box="ink" data-fill="#fff" style="flex: 1.3;">
+    <span class="lbl c-green">Worked example</span> &nbsp;Instruction: <i>"Make a questionnaire to help hotel guests write hotel reviews."</i>
+    <ol class="n mt2">
+      <li>Is the generated text a <b>questionnaire</b>? <span class="c-green"><b>yes</b></span></li>
+      <li>Is it designed for <b>hotel guests</b>? <span class="c-green"><b>yes</b></span></li>
+      <li>Does it <b>help guests write hotel reviews</b>? <span class="c-red"><b>no</b></span></li>
+    </ol>
+    <div class="mt2">2 of 3 criteria met &rarr; score for this instruction = <span class="hl" data-h="o"><b>2/3</b></span>. The model fully <b>follows</b> an instruction only if it meets <b>all</b> its criteria.</div>
+  </div>
+  <div style="flex: 1;">
+    <ul class="d">
+      <li><b>Final score</b> = criteria met &divide; total criteria, over <b>all</b> instructions.</li>
+      <li>The authors found <b>GPT-4</b> a <b>reasonably reliable, cost-effective</b> evaluator: <b>less accurate than human experts</b>, but <b>more accurate than Amazon Mechanical Turk</b> workers (crowd workers paid per small task). So the benchmark can be <b>automatically verified with AI judges</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cols sec" style="align-items: center;">
+  <div style="flex: 1.3;">
+    <p style="margin-top: 0;">IFEval and INFOBench give a feel for which models follow instructions well, but both <b>miss many common instructions</b>. Doing well on them doesn't mean doing well on <b>yours</b>.</p>
+  </div>
+  <div class="sticky" style="flex: 1;"><b>Tip: build your own benchmark</b> with your own criteria. Need <b>YAML</b> output? Put YAML instructions in it. Want the model to never say <b>"As a language model"</b>? Test exactly that.</div>
+</div>
+
+<h3 class="c-orange sec" style="font-size: 15pt;"><span class="n">5.3</span> Roleplaying</h3>
+<p style="margin-top: 0;"><span class="hl kw" data-h="o">Roleplaying</span> = asking the model to <b>act as a fictional character or a persona</b>. One of the most common real-world instructions, with two purposes:</p>
+<div class="cols mt2">
+  <ol class="n" style="flex: 1.3;">
+    <li>a <b>character users interact with</b>, usually for entertainment (gaming, interactive stories)</li>
+    <li>a <b>prompt engineering technique</b> to improve output quality (Ch 5)</li>
+  </ol>
+  <div class="small" style="flex: 1;">LMSYS analysed <b>1 million conversations</b> from its Vicuna demo and Chatbot Arena (Zheng et al., 2023): roleplaying was the <span class="hl" data-h="o"><b>8th most common</b></span> use case. Key for <b>NPCs</b> (non-playable characters in games), <b>AI companions</b> and <b>writing assistants</b>.</div>
+</div>
+
+<table class="h big mt6">
+  <tr><th style="width: 110pt;">Benchmark</th><th>How it evaluates roleplaying (hard to automate)</th></tr>
+  <tr><td><b>CharacterEval</b><br><span class="small c-grey">Tu et al., 2024</span></td><td><b>human annotators</b> plus a trained <span class="kw">reward model</span> (a model that learned to score outputs like humans would), each roleplaying aspect on a <b>five-point scale</b></td></tr>
+  <tr><td><b>RoleLLM</b><br><span class="small c-grey">Wang et al., 2023</span></td><td>carefully crafted <b>similarity scores</b> (how close outputs are to expected outputs) plus <b>AI judges</b>. Its judge <b>ranks</b> models playing a role on (1) a distinctive, in-role <b>speaking style</b> and (2) rich <b>role-related knowledge and memories</b>.</td></tr>
+</table>
+<div class="cols mt6" style="align-items: center;">
+  <div style="flex: 1.45;">
+    <span class="lbl c-orange">Does it stay in character?</span>
+    <ul class="d">
+      <li>Check <b>both</b> <span class="kw">style</span> (does it talk like the character?) and <span class="kw">knowledge</span> (does it only know what the character would know?). A model playing <b>Jackie Chan</b> should sound like him and draw on his knowledge.</li>
+      <li><span class="kw">Negative knowledge</span>: if Jackie Chan doesn't speak Vietnamese, the model shouldn't either. Vital in games, so an <b>NPC never gives away spoilers</b>.</li>
+      <li><b>Heuristics</b> help: a quiet character &rarr; check the <b>average output length</b>. Otherwise use an <b>AI judge</b> (a different prompt per role).</li>
+    </ul>
+  </div>
+  <svg class="ill" style="flex: 1;" width="100%" height="116pt" viewBox="0 0 180 128">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="34" cy="56" r="12" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M22 50 Q34 36 46 50" stroke="#1d2742" stroke-width="1.6"/>
+      <path d="M34 68 V98 M34 76 L20 90 M34 76 L48 88 M34 98 L24 120 M34 98 L44 120" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M62 8 H176 V50 H86 L72 62 L76 50 H62 Z" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.12)"/>
+      <path d="M62 72 H176 V114 H62 Z" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.10)"/>
+      <path d="M158 80 L170 92 M170 80 L158 92" stroke="#c2352b" stroke-width="1.6"/>
+    </g>
+    <text x="70" y="24" font-size="9">Player: where's the secret</text>
+    <text x="70" y="36" font-size="9">sword? NPC: "Ha! Find it</text>
+    <text x="70" y="47" font-size="9">yourself, traveller!"</text>
+    <text x="70" y="88" font-size="9" fill="#c2352b">"It's behind the waterfall</text>
+    <text x="70" y="100" font-size="9" fill="#c2352b">in level 9."</text>
+    <text x="70" y="111" font-size="8.5" fill="#c2352b">spoiler: knows too much</text>
+    <text x="34" y="20" font-size="10" text-anchor="middle" class="cv" fill="#c9701c">game NPC</text>
+  </svg>
+</div>
+
+</div></div></body></html>

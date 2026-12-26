@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+.tok { display: inline-block; font-family: "Patrick Hand"; font-size: 12.5pt; padding: 0 5pt; margin: 0 1pt; position: relative; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 2 of 23">
+
+<h2 class="s c-blue"><span class="n">1.</span> The Rise of AI Engineering</h2>
+<p>ChatGPT and GitHub Copilot seemed to appear out of nowhere, but they are the end of <b>decades</b> of progress: the first language models date back to the <b>1950s</b>. The family tree goes like this:</p>
+<svg class="ill mt4" width="527pt" height="66pt" viewBox="0 0 527 66">
+  <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="6" width="104" height="38" rx="5" stroke="#2350a8" stroke-width="1.4" fill="#e7f0fc"/>
+    <rect x="142" y="6" width="104" height="38" rx="5" stroke="#2350a8" stroke-width="1.4" fill="#e7f0fc"/>
+    <rect x="280" y="6" width="104" height="38" rx="5" stroke="#2350a8" stroke-width="1.4" fill="#e7f0fc"/>
+    <rect x="418" y="6" width="104" height="38" rx="5" stroke="#c2352b" stroke-width="1.6" fill="#fbe6e3"/>
+    <path d="M110 25 H138 M133 20 L139 25 L133 30 M248 25 H276 M271 20 L277 25 L271 30 M386 25 H414 M409 20 L415 25 L409 30" stroke="#1d2742" stroke-width="1.3"/>
+  </g>
+  <text x="56" y="23" text-anchor="middle" font-size="12">language</text><text x="56" y="37" text-anchor="middle" font-size="12">model</text>
+  <text x="194" y="23" text-anchor="middle" font-size="12">large language</text><text x="194" y="37" text-anchor="middle" font-size="12">model (LLM)</text>
+  <text x="332" y="23" text-anchor="middle" font-size="12">foundation</text><text x="332" y="37" text-anchor="middle" font-size="12">model</text>
+  <text x="470" y="23" text-anchor="middle" font-size="12" fill="#c2352b">AI</text><text x="470" y="37" text-anchor="middle" font-size="12" fill="#c2352b">engineering</text>
+  <text x="124" y="60" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">thanks to self-supervision</text>
+  <text x="262" y="60" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">more data types (images...)</text>
+  <text x="400" y="60" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">model as a service</text>
+</svg>
+
+<h3 class="t c-blue mt4">1.1 &nbsp;Language models</h3>
+<div class="row" style="gap: 12pt;">
+  <div style="flex: 1;">
+    <p><b class="hl">Language model</b>: a model that stores <b>statistical information about one or more languages</b>. In plain words, it knows <b>how likely a word is to show up in a given context</b>.</p>
+    <p class="think mt4">Think of it like your phone keyboard guessing the next word, or a friend who can finish your sentences.</p>
+    <p class="mt4"><span class="lbl c-green">Example:</span> after "My favorite color is __", an English language model should guess <b>"blue"</b> far more often than <b>"car"</b>.</p>
+  </div>
+  <svg class="ill" width="196pt" height="104pt" viewBox="0 0 196 104">
+    <text x="4" y="12" font-size="11">My favorite color is __</text>
+    <g class="hand" fill="none" stroke-linecap="round">
+      <rect x="44" y="22" width="120" height="13" stroke="#2350a8" stroke-width="1.1" fill="rgba(110,190,255,.35)"/>
+      <rect x="44" y="41" width="70" height="13" stroke="#2350a8" stroke-width="1.1" fill="rgba(110,190,255,.35)"/>
+      <rect x="44" y="60" width="50" height="13" stroke="#2350a8" stroke-width="1.1" fill="rgba(110,190,255,.35)"/>
+      <rect x="44" y="79" width="3" height="13" stroke="#c2352b" stroke-width="1.1" fill="rgba(255,140,185,.5)"/>
+    </g>
+    <text x="38" y="32" font-size="11" text-anchor="end">blue</text>
+    <text x="38" y="51" font-size="11" text-anchor="end">red</text>
+    <text x="38" y="70" font-size="11" text-anchor="end">green</text>
+    <text x="38" y="89" font-size="11" text-anchor="end">car</text>
+    <text x="54" y="90" font-size="10" class="cv" fill="#c2352b">almost never</text>
+    <text x="194" y="102" font-size="9" text-anchor="end" class="cv" fill="#6b7080">(bar lengths made up, just to show the idea)</text>
+  </svg>
+</div>
+<div class="box small mt4" data-box="grey" data-dash>
+  <b>An old idea.</b> In the <b>1905</b> Sherlock Holmes story <i>"The Adventure of the Dancing Men"</i>, Holmes cracks a code of stick figures with simple statistics: <b>E</b> is the most common letter in English, so the most common figure must be E. Later, <b>Claude Shannon</b> used more complex statistics to break enemy messages in World War II; his <b>1951</b> paper <i>"Prediction and Entropy of Printed English"</i> introduced ideas like <b>entropy</b> that language modeling still uses. Early language models covered <b>one</b> language; today one model can cover <b>many</b>.
+</div>
+
+<!-- tokens -->
+<div class="sec row" style="gap: 14pt;">
+  <div style="width: 282pt;">
+    <h3 class="t c-green">Tokens and tokenization</h3>
+    <p><b class="hl" data-h="g">Token</b>: the basic unit a language model reads and writes. Depending on the model, it can be a <b>character</b>, a <b>word</b> or a <b>part of a word</b> (like <span class="mono">-tion</span>).</p>
+    <p><b class="hl" data-h="g">Tokenization</b>: the process of breaking text into tokens.</p>
+    <p class="think mt2">Think of tokens as Lego bricks: the model builds all text from a fixed box of bricks.</p>
+    <p class="mt4"><span class="lbl c-green">Book example:</span> GPT-4 cuts <i>"I can't wait to build AI applications"</i> into <b>9 tokens</b>. The word <b>can't</b> becomes two tokens (see right).</p>
+  </div>
+  <div style="flex: 1;">
+    <div class="box" data-box="green" data-fill="#eef8ec">
+      <div class="lbl c-green">Rule of thumb (GPT-4)</div>
+      <div class="mt2"><span class="circ" data-c="green"><b>1 token &asymp; &frac34; of a word</b></span></div>
+      <div class="mt6">100 tokens &asymp; <b>75 words</b></div>
+      <div class="small mt4"><b>Worked example:</b> a 300-word email &asymp; 300 &divide; 0.75 = <b>400 tokens</b>.</div>
+      <div class="tiny mt4 c-grey">For non-English languages, a single character can sometimes take several tokens.</div>
+    </div>
+    <div class="mt10 center"><span class="mono big">can't</span> &rarr; <span class="tok" data-box="green">can</span> + <span class="tok" data-box="green">'t</span></div>
+    <div class="note c-grey center mt4">one word, two tokens</div>
+  </div>
+</div>
+
+<div class="sec row" style="gap: 14pt;">
+  <div style="width: 236pt;">
+    <p><b class="hl" data-h="b">Vocabulary</b>: the set of <b>all tokens</b> a model can work with. A small set of tokens builds a huge number of words, just as 26 letters build a whole dictionary.</p>
+    <table class="h mt4">
+      <tr><th>model</th><th>vocabulary size</th></tr>
+      <tr><td>Mixtral 8x7B</td><td><b>32,000</b> tokens</td></tr>
+      <tr><td>GPT-4</td><td><b>100,256</b> tokens</td></tr>
+    </table>
+    <div class="small mt2">The <b>tokenization method</b> and the <b>vocabulary size</b> are chosen by the <b>model developers</b>.</div>
+  </div>
+  <div style="flex: 1;">
+    <div class="lbl c-blue">Why tokens, and not words or characters? 3 reasons</div>
+    <table class="h mt2">
+      <tr><td><b>1. Meaningful pieces</b></td><td>unlike single characters, tokens keep meaning: <span class="mono">cooking</span> &rarr; <span class="mono">cook</span> + <span class="mono">ing</span></td></tr>
+      <tr><td><b>2. Smaller vocabulary</b></td><td>fewer unique tokens than unique words, so the model is <b>more efficient</b> (more in Ch 2)</td></tr>
+      <tr><td><b>3. Unknown words</b></td><td>a made-up word splits into known parts: <span class="mono">chatgpting</span> &rarr; <span class="mono">chatgpt</span> + <span class="mono">ing</span></td></tr>
+    </table>
+  </div>
+</div>
+<svg class="ill mt6" width="527pt" height="46pt" viewBox="0 0 527 46">
+  <g class="hand" fill="none" stroke-linecap="round">
+    <path d="M20 20 H508" stroke="#6b7080" stroke-width="1.3"/>
+    <path d="M500 15 L508 20 L500 25 M28 15 L20 20 L28 25" stroke="#6b7080" stroke-width="1.3"/>
+    <circle cx="70" cy="20" r="6" stroke="#1d2742" stroke-width="1.3" fill="#fdfbf4"/>
+    <circle cx="263" cy="20" r="8" stroke="#2c7a4b" stroke-width="1.6" fill="rgba(120,222,130,.5)"/>
+    <circle cx="456" cy="20" r="6" stroke="#1d2742" stroke-width="1.3" fill="#fdfbf4"/>
+  </g>
+  <text x="70" y="42" text-anchor="middle" font-size="11">characters: few units, little meaning</text>
+  <text x="263" y="42" text-anchor="middle" font-size="12" fill="#2c7a4b">tokens: the sweet spot</text>
+  <text x="456" y="42" text-anchor="middle" font-size="11">words: rich meaning, huge vocabulary</text>
+</svg>
+<div class="why mt2"><span class="lbl">Why it matters:</span> tokens are the "currency" of language models. Later chapters measure context length, speed and price <b>in tokens</b>, so it helps to picture roughly how many tokens a text has.</div>
+
+</div></body></html>

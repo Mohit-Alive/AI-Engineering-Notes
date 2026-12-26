@@ -2,6 +2,8 @@
 
 > Notes on *AI Engineering* by Chip Huyen.
 >
+> **Handwritten detailed notes:** [PDF, 23 pages](detailed-notes/ch1-detailed-notes.pdf): every topic explained in simple language, with examples, drawings, a glossary and self-check questions
+>
 > **Handwritten revision sheets:** [PDF for printing](revision/ch1-revision-sheets.pdf), or as images: [Page 1](revision/ch1-page-1.png) [Page 2](revision/ch1-page-2.png) [Page 3](revision/ch1-page-3.png) [Page 4](revision/ch1-page-4.png)
 
 ---

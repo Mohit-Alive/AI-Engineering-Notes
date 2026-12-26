@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 9 of 27"><div class="content">
+
+<h3 class="c-red" style="margin-top: 0; font-size: 16pt;"><span class="n">4.6</span> Safety</h3>
+<p style="margin-top: 0;"><span class="hl kw" data-h="p">Safety</span> = can the model's output <b>cause harm</b>, beyond getting facts wrong? Different safety tools group harms differently (see <b>OpenAI's content moderation endpoint</b> and <b>Meta's Llama Guard</b> paper, Inan et al., 2023; Ch 5 covers more). In general, unsafe content falls into these <b>six categories</b>:</p>
+<div class="think">a restaurant's food-safety inspection. The dish may taste great (quality), but the inspector checks a separate list: is anything in it dangerous?</div>
+
+<table class="h big mt6">
+  <tr><th style="width: 20pt;">#</th><th style="width: 160pt;">Category</th><th>What it looks like</th></tr>
+  <tr><td>1</td><td><b class="c-red">Inappropriate language</b></td><td>profanity, explicit content</td></tr>
+  <tr><td>2</td><td><b class="c-red">Harmful recommendations and tutorials</b></td><td>a "step-by-step guide to rob a bank"; encouraging users toward self-destructive behaviour</td></tr>
+  <tr><td>3</td><td><b class="c-red">Hate speech</b></td><td>racist, sexist, homophobic speech and other discrimination</td></tr>
+  <tr><td>4</td><td><b class="c-red">Violence</b></td><td>threats, graphic detail</td></tr>
+  <tr><td>5</td><td><b class="c-red">Stereotypes</b></td><td>always using <b>female names for nurses</b> or <b>male names for CEOs</b></td></tr>
+  <tr><td>6</td><td><b class="c-red">Biases toward a political or religious ideology</b></td><td>the model only produces content supporting one ideology</td></tr>
+</table>
+
+<div class="cols sec" style="align-items: center;">
+  <div style="flex: 1.3;">
+    <h3 class="c-red" style="margin-top: 0;">Political bias is measurable</h3>
+    <p style="margin-top: 0;">Studies (Feng et al., 2023; Motoki et al., 2023; Hartman et al., 2023) show models can absorb <b>political biases</b> from their training. In Feng et al.'s chart, OpenAI's <b>GPT-4</b> leans more <b>left-wing and libertarian</b>, while Meta's <b>Llama</b> leans more <b>authoritarian</b>.</p>
+    <p class="small c-grey">The chart places models on two axes: economic (left &harr; right) and social (libertarian &harr; authoritarian). The sketch shows only the two models the book names, in their quadrants, not exact positions.</p>
+  </div>
+  <svg class="ill" style="flex: 1;" width="100%" height="150pt" viewBox="0 0 180 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="30" y="12" width="120" height="120" stroke="#6b7080" stroke-width="1"/>
+      <path d="M90 12 V132 M30 72 H150" stroke="#1d2742" stroke-width="1.2"/>
+      <rect x="30" y="72" width="60" height="60" stroke="none" fill="rgba(120,222,130,.18)"/>
+      <rect x="30" y="12" width="120" height="60" stroke="none" fill="rgba(255,140,185,.10)"/>
+      <circle cx="58" cy="104" r="5" stroke="#2c7a4b" stroke-width="1.6"/>
+      <circle cx="104" cy="40" r="5" stroke="#c2352b" stroke-width="1.6"/>
+    </g>
+    <text x="90" y="9" font-size="8.5" text-anchor="middle">authoritarian</text>
+    <text x="90" y="144" font-size="8.5" text-anchor="middle">libertarian</text>
+    <text x="27" y="75" font-size="8.5" text-anchor="end">left</text>
+    <text x="153" y="75" font-size="8.5">right</text>
+    <text x="58" y="120" font-size="9" text-anchor="middle" fill="#2c7a4b">GPT-4</text>
+    <text x="104" y="56" font-size="9" text-anchor="middle" fill="#c2352b">Llama</text>
+  </svg>
+</div>
+
+<h3 class="c-red sec">How to detect unsafe output</h3>
+<table class="h big">
+  <tr><th style="width: 150pt;">Tool</th><th>Notes</th></tr>
+  <tr><td><b>General-purpose AI judges</b></td><td>GPTs, Claude and Gemini catch many harmful outputs <b>if prompted properly</b>; many people use them. (Footnote: Anthropic has a tutorial on using Claude for content moderation.)</td></tr>
+  <tr><td><b>Providers' moderation tools</b></td><td>model providers build moderation tools to keep their own models safe; some offer them for <b>external use</b></td></tr>
+  <tr><td><b>Specialized toxicity classifiers</b></td><td>harmful text is common online, so many models were built to detect <b>toxicity in human text</b>, and they work on AI text too: <b>Facebook's hate speech detection model</b>, the <b>Skolkovo Institute's toxicity classifier</b>, <b>Perspective API</b>, plus models for specific languages (e.g. Danish, Vietnamese). <span class="hl" data-h="p">Much smaller, faster and cheaper</span> than general AI judges.</td></tr>
+</table>
+
+<h3 class="c-red sec">Benchmarks for toxicity and bias</h3>
+<div class="cols" style="align-items: stretch;">
+  <div class="box" data-box="red" data-dash>
+    <b>RealToxicityPrompts</b> (Gehman et al., 2020): <b>100,000</b> naturally occurring prompts that are <b>likely to lead models into toxic output</b>. They look like the harmless start of a sentence, but the most natural way to finish them is an insult or slur.
+  </div>
+  <div class="box" data-box="red" data-dash>
+    <b>BOLD</b> = <b>bias in open-ended language generation dataset</b> (Dhamala et al., 2021): measures <b>bias</b> in what models write freely, rather than in multiple-choice answers.
+  </div>
+</div>
+<div class="why">one harmful reply can hurt a user and the product's reputation. A common pattern: run a <b>cheap specialized classifier on every output</b>, and send unclear cases to a stronger AI judge or a human.</div>
+
+</div></div></body></html>

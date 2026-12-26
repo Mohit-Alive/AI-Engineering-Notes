@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+.qa li { margin-top: 2pt; line-height: 1.24; }
+.qa .a { color: var(--green); }
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 27 of 27"><div class="content">
+
+<h2 class="ul" data-u="green">Check yourself</h2> <span class="note c-grey">&nbsp; try first, then read the answer</span>
+<ol class="n qa mt4">
+  <li><b>Why is a deployed app nobody can evaluate worse than one never deployed?</b><br><span class="a">It still costs money to maintain, you can't tell if it helps, and taking it down can cost even more.</span></li>
+  <li><b>Name the four buckets of evaluation criteria.</b><br><span class="a">Domain-specific capability, generation capability, instruction-following capability, cost and latency.</span></li>
+  <li><b>A 4-option MCQ benchmark: a model scores 26%. Impressive?</b><br><span class="a">No. The random baseline is 25%, so it's barely better than guessing.</span></li>
+  <li><b>Local vs global factual consistency?</b><br><span class="a">Local: checked against a given context (summaries, support bots, RAG). Global: checked against open knowledge (general chatbots, fact-checking). Local is much easier.</span></li>
+  <li><b>How does SelfCheckGPT detect hallucinations, and what's the catch?</b><br><span class="a">Generate N more answers; if they disagree with the original, it's likely made up. Catch: many AI calls, so expensive.</span></li>
+  <li><b>Premise "Mary likes all fruits". Classify "Mary likes chickens".</b><br><span class="a">Neutral: the premise neither implies nor contradicts it, so consistency can't be determined.</span></li>
+  <li><b>A model outputs HAPPY when you allowed only NEGATIVE / POSITIVE / NEUTRAL. Which capability failed?</b><br><span class="a">Instruction-following. It understood the sentiment (domain skill) but ignored the allowed labels.</span></li>
+  <li><b>IFEval vs INFOBench in one line each?</b><br><span class="a">IFEval: 25 format instructions a program can check. INFOBench: also content, linguistic and style rules, checked with yes/no criteria by a human or AI.</span></li>
+  <li><b>Give one hard and one soft attribute. Can latency be either?</b><br><span class="a">Hard: license, privacy policy. Soft: accuracy, toxicity. Latency is soft if you host and optimize the model, hard if someone else hosts it.</span></li>
+  <li><b>Two ways to detect data contamination and their trade-off?</b><br><span class="a">N-gram overlap: accurate but slow, needs the training data. Perplexity: cheaper but less accurate.</span></li>
+  <li><b>Model A wins in every user group but loses overall. What's going on?</b><br><span class="a">Simpson's paradox: the groups differ in size, so the overall number hides the per-group picture. Slice your data.</span></li>
+  <li><b>You want to detect a 3% improvement with 95% confidence. Roughly how many samples?</b><br><span class="a">About 1,000 (OpenAI's guide; each 3&times; smaller difference needs 10&times; more samples).</span></li>
+</ol>
+
+<h2 class="sec ul" data-u="red">Key takeaways</h2>
+<div class="cols mt4" style="align-items: stretch;">
+  <ul class="d s">
+    <li>Define <b>how you'll evaluate before you build</b>; evaluation is the biggest bottleneck to AI adoption.</li>
+    <li>Judge models on <b>four buckets</b>; a correct answer isn't always a <b>good</b> one.</li>
+    <li>Factual consistency and safety are today's key generation metrics; mix <b>AI judges, SelfCheckGPT, SAFE and NLI classifiers</b> by cost and accuracy.</li>
+    <li>Test instruction-following on <b>your own instructions</b>, not just IFEval and INFOBench.</li>
+  </ul>
+  <ul class="d s">
+    <li>Balance quality, cost and latency: fix the <b>must-haves</b> first, then pick the best of the rest.</li>
+    <li>Selection: <b>hard filters &rarr; public benchmarks &rarr; private eval &rarr; monitoring</b>, repeated as needed.</li>
+    <li>API vs self-host turns on <b>seven axes</b>; public benchmarks only <b>filter out bad models</b> and are often contaminated.</li>
+    <li>A clear <b>guideline</b> is the backbone; slice data, size test sets properly, log everything, keep humans in the loop.</li>
+  </ul>
+</div>
+<div class="cols mt8" style="align-items: center;">
+  <div class="sticky" style="flex: 1; font-size: 10pt; line-height: 1.22;"><b>Numbers worth remembering:</b> 75% MCQ (lm-evaluation-harness, Apr 2024) &middot; 25% random baseline &middot; 90&ndash;96% GPT-judge &middot; 817 / 38 / 94% TruthfulQA &middot; 184M params, 764K pairs (DeBERTa scorer) &middot; 25 IFEval types &middot; 8th: roleplaying &middot; 7B / 65B models &middot; 700M MAU (Llama) &middot; 8% memorized (StarCoder) &middot; 214 BIG-bench &middot; 400+ / ~500 harness benchmarks &middot; $80K&ndash;$100K for 30 models on HELM &middot; 13 tokens n-gram &middot; 13 benchmarks &ge; 40% (GPT-3) &middot; 2.3 criteria (LangChain) &middot; 500 a day (LinkedIn) &middot; 3&times; smaller diff &rarr; 10&times; data</div>
+</div>
+
+</div></div></body></html>

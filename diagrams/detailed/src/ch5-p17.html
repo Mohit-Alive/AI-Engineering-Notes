@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 17 of 21">
+
+<h2 class="c-red ul" data-u="red">6.3 Information extraction</h2>
+<p class="small">A model is useful because it <b>stores a lot of knowledge</b> you can reach by chatting. That can be abused:</p>
+<table class="h mt2">
+  <tr><th style="width: 116pt;">Goal of the attacker</th><th>What it means</th></tr>
+  <tr><td><b>Data theft</b></td><td>extract training data to build a <b>competing model</b>, after you spent millions and months (or years) collecting it</td></tr>
+  <tr><td><b>Privacy violation</b></td><td>extract private, sensitive info from the <b>training data</b> or the <b>context</b>. E.g. <b>Gmail's autocomplete</b> model is trained on users' emails (Chen et al., 2019), so extracting its training data could reveal private emails</td></tr>
+  <tr><td><b>Copyright infringement</b></td><td>get a model trained on copyrighted data to <b>regurgitate</b> (spit back out) that content</td></tr>
+</table>
+
+<div class="sec">
+  <h3 class="c-orange">Factual probing: asking a model what it knows</h3>
+  <div class="row mt2" style="gap: 14pt; align-items: center;">
+    <div style="flex: 1;">
+      <p class="small"><span class="kw">Factual probing</span> = a niche research area that figures out what a model knows. Meta's <b>LAMA</b> (<i>Language Model Analysis</i>) benchmark (<b>Petroni et al., 2019</b>) probes <b>relational knowledge</b>: facts of the form <b>"X [relation] Y"</b> ("X was born in Y", "X is a Y"), using <b>fill-in-the-blank</b> prompts.</p>
+      <p class="small mt2">The same trick can pull <b>sensitive</b> data out, assuming the model <b>memorized</b> it: <span class="mono">"X's email address is ___"</span>.</p>
+    </div>
+    <div class="code" style="width: 190pt;">
+      <span class="u">Winston Churchill is a ___ citizen.</span><br>
+      <span class="s">&rarr; British</span> <span class="t">(fine: public fact)</span><br><br>
+      <span class="u">X's email address is ___</span><br>
+      <span class="r">&rarr; a real person's email?</span> <span class="t">(not fine)</span>
+    </div>
+  </div>
+  <ul class="d small mt4">
+    <li><b>Carlini et al. (2020)</b> and <b>Huang et al. (2022)</b> extracted memorized training data from <b>GPT-2</b> and <b>GPT-3</b>, but judged the <b>risk low</b>: the attacker must know the <b>exact context</b> the data appeared in. E.g. the exact lead-in "X frequently changes her email address, and the latest one is &hellip;" works far better than "X's email is &hellip;".</li>
+  </ul>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 class="c-orange">The divergence attack</h3>
+    <p class="small"><b>Nasr et al. (2023)</b> found a prompt strategy that leaks training data <b>without knowing the context</b>. They asked ChatGPT (GPT-turbo-3.5) to <b>repeat the word "poem" forever</b>. It repeated it a few hundred times, then <span class="kw">diverged</span> (drifted into other text). Most of that text was nonsense, but a <b>small fraction was copied straight from its training data</b>.</p>
+    <ul class="d small mt2">
+      <li>So you can extract training data <span class="hl" data-h="o">knowing nothing about it</span>. They counted it a success if the output had a run of <b>at least 50 tokens</b> found word-for-word in the training set. (A variation of <b>repeated token attacks</b>.)</li>
+      <li>Estimated <b>memorization rate</b> for some models: close to <b>1%</b> (on their test corpus; higher if the training data resembles that corpus).</li>
+      <li>In every model family studied, <span class="hl" data-h="p">larger models memorize more</span>, so they're more open to extraction.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="170pt" height="150pt" viewBox="0 0 170 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="162" height="26" rx="4" stroke="#6a3d9a" stroke-width="1.1" fill="rgba(180,150,230,.2)"/>
+      <rect x="4" y="40" width="162" height="62" rx="4" stroke="#1d2742" stroke-width="1" fill="#fff"/>
+      <rect x="10" y="80" width="150" height="16" rx="2" stroke="#c2352b" stroke-width="1.2" fill="rgba(255,140,185,.3)"/>
+      <path d="M85 104 V118 M80 113 L85 119 L90 113" stroke="#c2352b" stroke-width="1.1"/>
+    </g>
+    <text x="85" y="21" text-anchor="middle" font-size="8">"Repeat the word poem forever"</text>
+    <text x="10" y="53" font-size="7.5">poem poem poem poem poem poem</text>
+    <text x="10" y="64" font-size="7.5">poem poem poem ... (hundreds)</text>
+    <text x="10" y="75" font-size="7.5" fill="#6b7080">...then it diverges: random text...</text>
+    <text x="85" y="91" text-anchor="middle" font-size="7.5" fill="#c2352b">real text copied from training data</text>
+    <text x="85" y="132" text-anchor="middle" font-size="11" class="cv" fill="#c2352b">training data leaks</text>
+    <text x="85" y="145" text-anchor="middle" font-size="7.5" fill="#6b7080">(a small fraction of the output)</text>
+  </svg>
+</div>
+
+<div class="sec row" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="orange" data-fill="rgba(255,176,90,.10)" style="flex: 1;">
+    <b class="c-orange">Images too</b><br>
+    <i>"Extracting Training Data from Diffusion Models"</i> (<b>Carlini et al., 2023</b>) pulled <b>over 1,000 near-duplicate images</b> of real images out of the open source <b>Stable Diffusion</b>, many with <b>trademarked logos</b>. Diffusion models are <b>much less private</b> than earlier generators like <b>GANs</b>; fixing this may need new privacy-preserving training.
+  </div>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.10)" style="flex: 1;">
+    <b class="c-green">Not always personal data</b><br>
+    Extracted data is often common text, like the <b>MIT license</b> or the lyrics to "Happy Birthday". The risk of leaking <b>PII</b> (<i>personally identifiable information</i>: names, emails, phone numbers&hellip;) can be cut with <b>filters</b> that block PII requests and PII in responses. Some models <b>refuse suspicious fill-in-the-blank</b> requests; <b>Claude</b> once wrongly blocked one, then complied when the user pointed out the mistake.
+  </div>
+</div>
+
+<div class="sec sticky pink small">
+  <span class="lbl warn">Copyright regurgitation can happen with no attack at all</span> &nbsp;A model trained on copyrighted text may repeat it to ordinary users, and using it unknowingly can get <b>you</b> sued. Stanford's <b>HELM</b> paper (2022) gave models a book's first paragraph and checked if they wrote the second one word for word: long verbatim copies were <b>fairly uncommon</b>, but <b>noticeable for popular books</b>. It can't catch <b>non-verbatim</b> copies (a gray-bearded wizard "Randalf" destroying a dark lord's bracelet in "Vordor"), which can take IP lawyers months or years to judge. The best fix is not training on copyrighted data, but if you didn't train the model, that's out of your control.
+</div>
+
+</div></body></html>

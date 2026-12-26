@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 7 of 26">
+<h3 style="margin-top: 0;"><span class="n">e)</span> How the attention score is computed</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>To decide how much attention a previous token gets, the model takes the <b>dot product</b> (multiply matching numbers, then add them up) of the <b>query</b> with that token's <b>key</b>.</p>
+    <ul class="d">
+      <li><b>High score</b> &rarr; use <b>more</b> of that page's content (its value vector).</li>
+      <li><b>Low score</b> &rarr; mostly ignore that page.</li>
+    </ul>
+    <p>The vectors come from multiplying the input <b>x</b> by three learned weight matrices:</p>
+    <div class="center mt2"><span class="cav c-purple" style="font-size: 17pt; font-weight: 700;">K = xW<sub>K</sub> &nbsp;&nbsp; V = xW<sub>V</sub> &nbsp;&nbsp; Q = xW<sub>Q</sub></span></div>
+  </div>
+  <svg class="ill" width="222pt" height="140pt" viewBox="0 0 222 140">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="52" width="48" height="34" rx="5" stroke="#6a3d9a" stroke-width="1.5" fill="rgba(180,150,230,.25)"/>
+      <rect x="96" y="8" width="44" height="34" rx="2" stroke="#1d2742" stroke-width="1.1" fill="#fff"/>
+      <rect x="96" y="52" width="44" height="34" rx="2" stroke="#1d2742" stroke-width="1.7" fill="rgba(255,226,64,.3)"/>
+      <rect x="96" y="96" width="44" height="34" rx="2" stroke="#1d2742" stroke-width="1.1" fill="#fff"/>
+      <rect x="128" y="8" width="18" height="11" rx="2" stroke="#2350a8" stroke-width="1" fill="rgba(110,190,255,.45)"/>
+      <rect x="128" y="52" width="18" height="11" rx="2" stroke="#2350a8" stroke-width="1" fill="rgba(110,190,255,.45)"/>
+      <rect x="128" y="96" width="18" height="11" rx="2" stroke="#2350a8" stroke-width="1" fill="rgba(110,190,255,.45)"/>
+      <path d="M101 27 H124 M101 34 H120 M101 71 H124 M101 78 H118 M101 115 H124 M101 122 H120" stroke="#2c7a4b" stroke-width="1"/>
+      <path d="M50 62 Q74 34 92 26" stroke="#6a3d9a" stroke-width="0.9"/>
+      <path d="M50 69 H92" stroke="#6a3d9a" stroke-width="3.2"/>
+      <path d="M50 76 Q74 102 92 112" stroke="#6a3d9a" stroke-width="1.5"/>
+    </g>
+    <text x="26" y="68" text-anchor="middle" font-size="13" fill="#6a3d9a">Q</text>
+    <text x="26" y="80" text-anchor="middle" font-size="8" fill="#6a3d9a">the reader</text>
+    <text x="137" y="17" text-anchor="middle" font-size="7.5" fill="#2350a8">K</text>
+    <text x="137" y="61" text-anchor="middle" font-size="7.5" fill="#2350a8">K</text>
+    <text x="137" y="105" text-anchor="middle" font-size="7.5" fill="#2350a8">K</text>
+    <text x="152" y="24" font-size="9" fill="#2350a8">K = page no.</text>
+    <text x="152" y="36" font-size="9" fill="#2c7a4b">V = content</text>
+    <text x="152" y="70" font-size="10" class="cv" fill="#6a3d9a">score = Q&middot;K</text>
+    <text x="152" y="82" font-size="10" class="cv" fill="#6a3d9a">big &rarr; read more</text>
+    <text x="152" y="114" font-size="9" fill="#6b7080">one page per</text>
+    <text x="152" y="125" font-size="9" fill="#6b7080">previous token</text>
+  </svg>
+</div>
+
+<div class="eg small" data-box="green" data-dash><span class="lbl">Worked example (toy numbers)</span> &nbsp;Say the query's scores against three previous tokens are <b>How = 2</b>, <b>are = 0</b>, <b>you = 1</b>.<br>
+Softmax turns scores into weights that add to 1: e<sup>2</sup> = 7.39, e<sup>0</sup> = 1, e<sup>1</sup> = 2.72; total 11.11 &rarr; weights <b>0.67, 0.09, 0.24</b>.<br>
+Output = 0.67&middot;V<sub>How</sub> + 0.09&middot;V<sub>are</sub> + 0.24&middot;V<sub>you</sub>: a mix that is mostly "How". <span class="c-grey">(The real formula also divides by &radic;d first.)</span></div>
+
+<h3><span class="n">f)</span> The attention formula</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div class="box center" data-box="purple" data-fill="rgba(180,150,230,.12)" style="width: 220pt; padding: 10pt 6pt;">
+    <div class="cav c-purple" style="font-size: 21pt; font-weight: 700;">Attention(Q, K, V) =</div>
+    <div class="cav c-purple" style="font-size: 21pt; font-weight: 700;">softmax( QK<sup>T</sup> / &radic;d ) V</div>
+  </div>
+  <ol class="small" style="flex: 1; padding-left: 16pt;">
+    <li><b>QK<sup>T</sup></b>: score every previous token against the query.</li>
+    <li><b>&divide; &radic;d</b> (d = vector size): keeps the scores from getting too big, so training stays stable.</li>
+    <li><b>softmax</b>: turns scores into weights between 0 and 1 that sum to 1.</li>
+    <li><b>&times; V</b>: blend the value vectors using those weights.</li>
+  </ol>
+</div>
+
+<h3><span class="n">g)</span> Multi-head attention</h3>
+<p>Attention is almost always <span class="kw hl" data-h="p">multi-headed</span>: Q, K and V are <b>split into smaller vectors</b>, one per <b>head</b>, so the model can attend to <b>different groups of previous tokens at the same time</b>. The outputs of all heads are <b>concatenated</b> (joined end to end), then multiplied by an <b>output projection matrix</b> (same size as the model's hidden dimension) before going to the next step.</p>
+<p class="think"><span class="lbl">Think of it like&hellip;</span> several readers skimming the same book at once, each hunting for something different (names, dates, the plot), then pooling their notes.</p>
+<div class="eg small" data-box="green" data-dash><span class="lbl">Real numbers: Llama 2-7B</span> &nbsp;hidden dimension <b>4,096</b> &rarr; W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub> are each <b>4,096 &times; 4,096</b>, and each Q, K, V vector has 4,096 numbers. With <b>32 heads</b>, each vector is split into 32 pieces of <b>4,096 &divide; 32 = 128</b>. <span class="c-grey">(In practice inputs go in batches, so the shape is N &times; T &times; 4,096: batch size &times; sequence length &times; 4,096.)</span></div>
+
+<div class="row mt6" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="red" style="flex: 1.3;"><span class="lbl c-red">The catch: long context is expensive</span><br>Every previous token needs its <b>own key and value vectors</b>. The longer the sequence, the more K and V vectors to compute and <b>store</b>. This is one reason it's <span class="hl" data-h="p">so hard to extend a transformer's context length</span>. (Storing K and V efficiently returns in Ch 7 and 9.)</div>
+  <div class="sticky green small" style="flex: 1;"><b class="c-green">KV cache</b> = the stored keys and values of earlier tokens, kept so they don't have to be recomputed at every decode step. It grows with every token.</div>
+</div>
+
+<h3><span class="n">h)</span> The transformer block</h3>
+<p>A transformer is a <b>stack of transformer blocks</b>. The exact contents vary between models, but each block generally has two parts: an <b>attention module</b> (tokens look at each other) and an <b>MLP module</b> (each token's vector gets processed further). The <b>number of blocks</b> is called the model's <span class="kw hl">number of layers</span>.</p>
+</div></body></html>

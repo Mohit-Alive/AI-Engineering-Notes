@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 5 of 26">
+<h3 style="margin-top: 0;"><span class="n">c)</span> Famous domain-specific models</h3>
+<p>Doing well on such tasks needs <b>very specific, curated datasets</b>. Best-known examples:</p>
+<table class="h mt2">
+  <tr><th>Model</th><th>By</th><th>Trained on / used for</th></tr>
+  <tr><td><b>AlphaFold</b></td><td>DeepMind</td><td>sequences and 3D structures of about <b>100,000 known proteins</b>; predicts protein structure. Perhaps the most famous domain model.</td></tr>
+  <tr><td><b>BioNeMo</b></td><td>NVIDIA</td><td><b>biomolecular data</b> for drug discovery</td></tr>
+  <tr><td style="white-space:nowrap"><b>Med-PaLM2</b></td><td>Google</td><td>combines an LLM with <b>medical data</b> to answer medical questions more accurately</td></tr>
+</table>
+<div class="row mt6" style="gap: 12pt; align-items: stretch;">
+  <div class="sticky blue small" style="flex: 1;"><b class="c-blue">Tip: not just biomedicine.</b> A model trained on <b>architectural sketches</b> might help architects far more than Stable Diffusion; one trained on <b>factory plans</b> might handle manufacturing far better than a generic model like ChatGPT.</div>
+  <div class="box small" data-box="orange" style="flex: 1;"><span class="lbl c-orange">Why it matters</span><br>If your field's data is <b>private, rare or oddly formatted</b>, a general model probably never saw it. Test it on <b>benchmarks from your domain</b> before trusting it, and consider a domain model or finetuning.</div>
+</div>
+
+<h2 class="mt10"><span class="n">2.</span> <span class="c-purple ul" data-u="purple" data-double>Modeling</span></h2>
+<p>Before training, developers decide <b>what the model looks like</b>: which <b>architecture</b> (its overall design) and <b>how many parameters</b>. This affects both what it can do and how easy it is to use: a <b>7B</b>-parameter model is vastly easier to deploy than a <b>175B</b> one, and speeding up a transformer is very different from speeding up another architecture.</p>
+
+<h2 class="mt8" style="font-size: 19pt;"><span class="n">2.1</span> <span class="c-purple">Model Architecture: the Transformer</span></h2>
+<p>The dominant architecture for language foundation models is the <span class="kw hl" data-h="p">transformer</span> (Vaswani et al., 2017), built around the <b>attention mechanism</b>. It fixed many limits of earlier designs. To see why, look at what came before.</p>
+
+<h3><span class="n">a)</span> Before the transformer: seq2seq</h3>
+<p><span class="kw hl">Seq2seq</span> (<b>sequence-to-sequence</b>), introduced in <b>2014</b>, was a big step for <b>machine translation</b> and <b>summarization</b>. In <b>2016</b> Google put it into <b>Google Translate</b>, claiming its biggest quality jump yet, and seq2seq became the go-to design for text tasks.</p>
+<ul class="d">
+  <li>An <b>encoder</b> reads the input; a <b>decoder</b> writes the output. Both are sequences of tokens (hence the name).</li>
+  <li>Both are <span class="kw">RNNs</span> (<b>recurrent neural networks</b>): they read one token at a time and keep a running memory called the <b>hidden state</b>.</li>
+  <li>The encoder ends with a <b>final hidden state</b> that stands for the whole input. The decoder writes each output token from that final state plus the token it just wrote.</li>
+</ul>
+<svg class="ill mt2" width="527pt" height="80pt" viewBox="0 8 527 80">
+  <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="34" width="50" height="28" rx="4" stroke="#6b7080" stroke-width="1.2"/>
+    <rect x="96" y="34" width="50" height="28" rx="4" stroke="#6b7080" stroke-width="1.2"/>
+    <rect x="172" y="34" width="50" height="28" rx="4" stroke="#1d2742" stroke-width="1.8" fill="rgba(29,39,66,.12)"/>
+    <path d="M70 48 H94 M146 48 H170" stroke="#1d2742" stroke-width="1.2"/>
+    <path d="M222 48 H292 M285 42 L293 48 L285 54" stroke="#c2352b" stroke-width="2.2"/>
+    <rect x="300" y="34" width="56" height="28" rx="4" stroke="#6b7080" stroke-width="1.2"/>
+    <rect x="382" y="34" width="56" height="28" rx="4" stroke="#6b7080" stroke-width="1.2"/>
+    <rect x="464" y="34" width="56" height="28" rx="4" stroke="#6b7080" stroke-width="1.2"/>
+    <path d="M356 48 H380 M438 48 H462" stroke="#1d2742" stroke-width="1.2"/>
+  </g>
+  <text x="45" y="78" text-anchor="middle" font-size="11">How</text>
+  <text x="121" y="78" text-anchor="middle" font-size="11">are</text>
+  <text x="197" y="78" text-anchor="middle" font-size="11">you</text>
+  <text x="197" y="52" text-anchor="middle" font-size="10">final h</text>
+  <text x="257" y="38" text-anchor="middle" font-size="10" fill="#c2352b">only this!</text>
+  <text x="328" y="26" text-anchor="middle" font-size="11">&iquest;C&oacute;mo</text>
+  <text x="410" y="26" text-anchor="middle" font-size="11">est&aacute;s</text>
+  <text x="492" y="26" text-anchor="middle" font-size="11">?</text>
+  <text x="121" y="20" text-anchor="middle" font-size="11" class="cv" fill="#6b7080">RNN encoder (one token at a time)</text>
+  <text x="410" y="80" text-anchor="middle" font-size="11" class="cv" fill="#6b7080">RNN decoder (one token at a time)</text>
+</svg>
+<div class="box mt4" data-box="red" style="padding: 5pt 9pt;">
+  <span class="lbl c-red">Two problems (that the transformer paper tackled)</span>
+  <ol class="small mt2" style="padding-left: 16pt;">
+    <li><b>Only the final hidden state</b> reaches the decoder. <span class="c-purple">Think of it like answering questions about a book using only its summary.</span> This limits output quality.</li>
+    <li><b>Everything is sequential.</b> Input and output are both processed one token at a time, slow for long text: with a 200-token input, each token must wait for the one before it. RNNs also suffer from <b>vanishing / exploding gradients</b>: the training signal is multiplied through many steps, so it shrinks toward zero (nothing learned) or blows up (unstable).</li>
+  </ol>
+</div>
+</div></body></html>

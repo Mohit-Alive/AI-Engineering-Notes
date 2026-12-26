@@ -2,6 +2,8 @@
 
 > Notes on *AI Engineering* by Chip Huyen.
 >
+> **Handwritten detailed notes:** [PDF, 20 pages](detailed-notes/ch3-detailed-notes.pdf): every topic explained in simple language, with examples, drawings, a glossary and self-check questions
+>
 > **Handwritten revision sheets:** [PDF for printing](revision/ch3-revision-sheets.pdf), or as images: [Page 1](revision/ch3-page-1.png) [Page 2](revision/ch3-page-2.png) [Page 3](revision/ch3-page-3.png) [Page 4](revision/ch3-page-4.png) [Page 5](revision/ch3-page-5.png)
 
 The more AI is used, the more room there is for catastrophic failure: a chatbot encouraged a man who later took his own life, lawyers submitted evidence an AI had made up, and Air Canada had to pay damages after its chatbot gave a passenger false information. For many teams, **evaluation is the biggest hurdle** between a demo and a real product, and it can take up most of the development effort.

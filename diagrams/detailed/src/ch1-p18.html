@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+table.f td:first-child { width: 120pt; }
+table.uc td:first-child { white-space: nowrap; font-weight: 700; }
+table.ex td:last-child { text-align: right; white-space: nowrap; }
+ul.pm li::before { content: none; }
+ul.pm li { padding-left: 2pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 18 of 23">
+
+<h3 class="t c-blue" style="font-size: 19pt;">4.2 &nbsp;AI engineering versus ML engineering</h3>
+<p class="small">It's just as important to see <b>what changed</b>, both for teams adapting old platforms and for anyone choosing skills to learn. Building on foundation models differs from traditional ML engineering in <b>three major ways</b>:</p>
+<table class="h mt4">
+  <tr><th></th><th>traditional ML engineering</th><th>AI engineering</th></tr>
+  <tr><td><b>1. Who trains the model</b></td><td>you <b>train your own</b> model for your app</td><td>you use a model <b>someone else trained</b>, so less modeling and training, more <b class="hl" data-h="b">model adaptation</b></td></tr>
+  <tr><td><b>2. Model size</b></td><td>smaller models</td><td><b>bigger</b> models: more compute, higher <b>latency</b>, so more pressure for efficient training and <b>inference optimization</b>; more need for engineers who can work with <b>GPUs and big clusters</b></td></tr>
+  <tr><td><b>3. Kind of output</b></td><td>mostly <b>close-ended</b> (a label from a fixed list)</td><td><b>open-ended</b> outputs: flexible for more tasks, but much <b>harder to evaluate</b>, so evaluation becomes a much bigger problem</td></tr>
+</table>
+<div class="row mt4" style="gap: 12pt; align-items: center;">
+  <div class="sticky small" style="flex: 1;">In short: AI engineering is <span class="hl">less about model development and more about adapting and evaluating models</span>.</div>
+  <div class="tiny c-grey" style="width: 220pt;">As one head of AI at a Fortune 500 company put it: his team knows how to work with <b>10 GPUs</b>, but not with <b>1,000 GPUs</b>. Those who can are offered huge pay packages.</div>
+</div>
+
+<div class="sec">
+  <h3 class="t c-purple">Model adaptation: two categories</h3>
+  <p class="small">Adaptation techniques split by one question: <b>do they change the model's weights?</b></p>
+  <div class="grid mt4" style="grid-template-columns: 1fr 1fr; gap: 12pt;">
+    <div class="box small" data-box="orange" data-fill="#fdf3e6">
+      <b class="hl" data-h="o">Prompt-based techniques</b> (incl. prompt engineering): <b>no weight changes</b>. You adapt the model by giving it <b>instructions and context</b>.
+      <ul class="d pm mt2">
+        <li><b>+</b> easier to start, needs <b>less data</b></li>
+        <li><b>+</b> many successful apps use <b>only</b> prompting</li>
+        <li><b>+</b> easy to <b>try many models</b>, raising the chance of finding one that's unexpectedly good for you</li>
+        <li><b>&minus;</b> may not be enough for <b>complex tasks</b> or <b>strict performance</b> needs</li>
+      </ul>
+    </div>
+    <div class="box small" data-box="purple" data-fill="#f5effb">
+      <b class="hl" data-h="p">Finetuning</b>: <b>updates the weights</b>. You adapt the model by changing the model itself.
+      <ul class="d pm mt2">
+        <li><b>&minus;</b> more complicated, needs <b>more data</b></li>
+        <li><b>+</b> can improve <b>quality, latency and cost</b> significantly</li>
+        <li><b>+</b> some things are impossible without it, e.g. adapting the model to a <b>new task</b> it never saw in training</li>
+      </ul>
+    </div>
+  </div>
+  <p class="think mt4">Think of a musician: prompting is handing them sheet music and notes on the style; finetuning is months of lessons that change how they play.</p>
+</div>
+
+<div class="sec">
+  <h3 class="t c-blue">4.3 &nbsp;The model development layer</h3>
+  <p class="small">The layer most linked to traditional ML engineering. Three main jobs: <b>modeling and training</b>, <b>dataset engineering</b>, <b>inference optimization</b>. (Evaluation is needed too; it's covered with the application layer.)</p>
+  <div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <div><b class="hl" data-h="b">Modeling and training</b>: coming up with a model <b>architecture</b> (its design), <b>training</b> it and <b>finetuning</b> it. Tools: Google's <b>TensorFlow</b>, Hugging Face's <b>Transformers</b>, Meta's <b>PyTorch</b>.</div>
+      <p class="small mt4">Building models from scratch needs <b>specialized ML knowledge</b>:</p>
+      <ul class="d small">
+        <li><b>ML algorithms</b>: clustering, logistic regression, decision trees, collaborative filtering</li>
+        <li><b>neural network architectures</b>: feedforward, recurrent, convolutional, transformer</li>
+        <li><b>how models learn</b>: gradient descent, loss function, regularization...</li>
+      </ul>
+    </div>
+    <div class="box small" data-box="green" style="width: 214pt;">
+      With foundation models, ML knowledge is <b>no longer a must-have</b> to build AI apps: the author has met successful builders with no interest in <b>gradient descent</b> (the method that nudges weights to reduce the loss). Many people disagree and say it is a must-have.<br>
+      <b>Still extremely valuable:</b> it widens the set of tools you can use and helps you <b>troubleshoot</b> when a model misbehaves.
+    </div>
+  </div>
+</div>
+
+<svg class="ill mt6" width="474pt" height="76pt" viewBox="0 0 527 84" style="margin-left: 26pt;">
+  <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="18" width="70" height="40" rx="4" stroke="#c9701c" stroke-width="1.3" fill="#fff3a6"/>
+    <path d="M14 30 H64 M14 40 H58 M14 50 H62" stroke="#6b7080" stroke-width="1"/>
+    <path d="M78 38 H108 M102 33 L109 38 L102 43" stroke="#1d2742" stroke-width="1.3"/>
+    <rect x="114" y="10" width="110" height="56" rx="8" stroke="#1d2742" stroke-width="1.5" fill="#e7f0fc"/>
+    <circle cx="138" cy="38" r="8" stroke="#2350a8" stroke-width="1.3"/><path d="M138 38 L138 30" stroke="#2350a8" stroke-width="1.3"/>
+    <circle cx="169" cy="38" r="8" stroke="#2350a8" stroke-width="1.3"/><path d="M169 38 L175 33" stroke="#2350a8" stroke-width="1.3"/>
+    <circle cx="200" cy="38" r="8" stroke="#2350a8" stroke-width="1.3"/><path d="M200 38 L193 33" stroke="#2350a8" stroke-width="1.3"/>
+    <rect x="300" y="10" width="110" height="56" rx="8" stroke="#1d2742" stroke-width="1.5" fill="#f1e9fa"/>
+    <circle cx="324" cy="38" r="8" stroke="#6a3d9a" stroke-width="1.3"/><path d="M324 38 L330 32" stroke="#c2352b" stroke-width="1.5"/>
+    <circle cx="355" cy="38" r="8" stroke="#6a3d9a" stroke-width="1.3"/><path d="M355 38 L347 36" stroke="#c2352b" stroke-width="1.5"/>
+    <circle cx="386" cy="38" r="8" stroke="#6a3d9a" stroke-width="1.3"/><path d="M386 38 L390 46" stroke="#c2352b" stroke-width="1.5"/>
+    <path d="M420 18 Q440 8 452 22 M446 18 L452 23 L454 16" stroke="#6a3d9a" stroke-width="1.2"/>
+    <rect x="436" y="30" width="84" height="34" rx="3" stroke="#2c7a4b" stroke-width="1.2" fill="#e3f4e2"/>
+  </g>
+  <text x="39" y="72" text-anchor="middle" font-size="10" fill="#c9701c">instructions + context</text>
+  <text x="169" y="78" text-anchor="middle" font-size="10" fill="#2350a8">prompting: knobs untouched</text>
+  <text x="355" y="78" text-anchor="middle" font-size="10" fill="#6a3d9a">finetuning: knobs re-set</text>
+  <text x="478" y="44" text-anchor="middle" font-size="9.5" fill="#2c7a4b">training data</text>
+  <text x="478" y="56" text-anchor="middle" font-size="9.5" fill="#2c7a4b">(more of it)</text>
+  <text x="262" y="42" text-anchor="middle" font-size="13" class="cv" fill="#6b7080">vs</text>
+</svg>
+
+</div></body></html>

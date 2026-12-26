@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 11 of 26">
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 style="margin-top: 0;"><span class="n">e)</span> FLOPs vs FLOP/s (watch the spelling!)</h3>
+    <table class="h mt2">
+      <tr><td><b class="c-orange">FLOPs</b></td><td>the <b>number</b> of floating point operations a <b>task</b> needs (plural of FLOP)</td></tr>
+      <tr><td><b class="c-blue">FLOP/s</b></td><td>operations <b>per second</b>: a <b>machine's</b> peak speed</td></tr>
+    </table>
+    <p class="small mt4"><b class="c-red">Trap:</b> FLOP/s is often written <b>FLOPS</b>, which looks just like FLOPs. To avoid this, some companies (including OpenAI) use <b>FLOP/s-day</b> for compute needs: the book gives 1 FLOP/s-day = 60 &times; 60 &times; 24 = 86,400 FLOPs. This book (and these notes) use <b>FLOPs</b> for counts and <b>FLOP/s</b> for speed.</p>
+  </div>
+  <div class="sticky green small" style="width: 186pt; margin-top: 6pt;"><b class="c-green">Think of it like&hellip;</b> a road trip. FLOPs = the <b>distance</b> (500 km). FLOP/s = the car's <b>top speed</b> (100 km/h). Distance &divide; speed = time.</div>
+</div>
+
+<h3><span class="n">f)</span> Worked example: what did GPT-3 cost to train?</h3>
+<p>An <b>NVIDIA H100 NVL</b> GPU peaks at <b>60 TeraFLOP/s</b> = 6 &times; 10<sup>13</sup> FLOPs per second &asymp; <b>5.2 &times; 10<sup>18</sup> FLOPs per day</b>. You have <b>256 H100s</b>, and GPT-3-175B needs <b>3.14 &times; 10<sup>23</sup> FLOPs</b>.</p>
+<div class="grid mt4" style="grid-template-columns: 1fr 1fr; gap: 12pt;">
+  <div class="box small" data-box="blue" data-fill="rgba(110,190,255,.12)">
+    <div class="lbl c-blue">Step 1: time (perfect world)</div>
+    <div class="mt2">days = 3.14 &times; 10<sup>23</sup> &divide; (256 &times; 5.2 &times; 10<sup>18</sup>)</div>
+    <div>&asymp; <b>236 days</b> &asymp; <b>7.8 months</b></div>
+    <div class="tiny c-grey mt2">assumes 100% of peak speed and no training mistakes</div>
+  </div>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.12)">
+    <div class="lbl c-green">Step 2: money (real world)</div>
+    <div class="mt2">at <b>$2 per H100 per hour</b> and <b>70% utilization</b>:</div>
+    <div>$2 &times; 256 &times; 24 h &times; 236 days &divide; 0.7</div>
+    <div>&rarr; <b>over $4 million</b> (&asymp; $4.1M)</div>
+  </div>
+</div>
+<p class="mt6"><span class="kw hl">Utilization</span>: how much of the machines' maximum compute you actually use. What's "good" depends on the model, workload and hardware. Roughly: <b>50%</b> (half the advertised speed) = doing okay; <b>above 70%</b> = great (don't let that stop you aiming higher). Ch 9 covers this.</p>
+<p class="small c-grey">Footnotes worth knowing: FLOP/s here is measured in FP32; cloud H100s cost about <b>$2&ndash;$5 per hour</b> at the time of writing, and compute keeps getting cheaper.</p>
+
+<div class="box mt6" data-box="purple" style="padding: 6pt 10pt;">
+  <span class="lbl c-purple">Three numbers that signal a model's scale</span>
+  <table class="h mt2">
+    <tr><td><b>1. number of parameters</b></td><td>&rarr; its <b>learning capacity</b></td><td class="c-grey">e.g. 7B</td></tr>
+    <tr><td><b>2. number of training tokens</b></td><td>&rarr; <b>how much it learned</b></td><td class="c-grey">e.g. 15T</td></tr>
+    <tr><td><b>3. number of FLOPs</b></td><td>&rarr; its <b>training cost</b></td><td class="c-grey">e.g. 3.14 &times; 10<sup>23</sup></td></tr>
+  </table>
+</div>
+
+<h3><span class="n">g)</span> Inverse scaling: is bigger ever worse?</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p><span class="kw hl" data-h="p">Inverse scaling</span> = cases where a bigger (or more trained) model does <b>worse</b>.</p>
+    <ul class="d">
+      <li><b>Anthropic (2022)</b>, Perez et al.: counterintuitively, <b>more alignment training</b> (&sect;3) led to models that align <b>less</b> with human preference. They were much more likely to voice particular political and religious views, claim conscious experience and moral self-worth, and express a <b>desire not to be shut down</b>.</li>
+      <li><b>Inverse Scaling Prize (2023)</b>, run mostly by NYU researchers, looked for tasks where larger models do worse. Prizes: $5,000 (third), $20,000 (second), $100,000 (first). Of <b>99 submissions</b>, <b>11</b> won third prizes: larger models are <b>sometimes</b> worse on tasks needing <b>memorization</b> or with <b>strong priors</b>. <b>No first or second prize</b> was given: the failures showed up on small test sets, but none in the real world.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="120pt" height="110pt" viewBox="0 0 120 110">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <path d="M14 96 H116 M14 96 V8" stroke="#6b7080" stroke-width="1"/>
+      <path d="M16 86 Q60 30 112 20" stroke="#2c7a4b" stroke-width="2"/>
+      <path d="M16 40 Q60 58 112 80" stroke="#c2352b" stroke-width="2" stroke-dasharray="4 3"/>
+    </g>
+    <text x="64" y="20" font-size="8.5" fill="#2c7a4b">usual</text>
+    <text x="54" y="74" font-size="8.5" fill="#c2352b">rare</text>
+    <text x="64" y="108" text-anchor="middle" font-size="8.5" fill="#6b7080">model size &rarr;</text>
+    <text x="9" y="60" font-size="8.5" fill="#6b7080" transform="rotate(-90 9 60)">score</text>
+  </svg>
+</div>
+
+<h3><span class="n">h)</span> Scaling law: building compute-optimal models</h3>
+<div class="row" style="gap: 12pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>So far: <b>(1)</b> performance depends on <b>model size and data size</b>; <b>(2)</b> bigger models and datasets need <b>more compute</b>; <b>(3)</b> compute <b>costs money</b>. So don't pick a huge model and see what it costs: <b>start from a budget</b>. Compute is usually the limit (expensive and hard to set up), so teams start from a <b>compute budget</b>: given a fixed number of FLOPs, which model size and data size give the best model?</p>
+  </div>
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.12)" style="width: 160pt;"><span class="kw c-purple">Compute-optimal</span>: a model that gets the <b>best performance for a fixed compute budget</b>.</div>
+</div>
+</div></body></html>

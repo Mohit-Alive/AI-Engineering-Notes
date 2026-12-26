@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+.lang td:nth-child(n+2) { text-align: right; }
+.lang th:nth-child(n+2) { text-align: right; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 3 of 26">
+<h2><span class="n">1.1</span> <span class="c-blue ul" data-u="blue">Multilingual Models</span></h2>
+
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p><b>English dominates the internet.</b> In Common Crawl, English is almost <span class="hl">half of all data (45.88%)</span>, about <b>8&times;</b> more than the next language, <b>Russian (5.97%)</b> (Lai et al., 2023).</p>
+    <p>Only 12 languages have at least 1% of Common Crawl: English, Russian, German, Chinese, Japanese, French, Spanish, Italian, Dutch, Polish, Portuguese, Vietnamese.</p>
+    <p><span class="kw hl" data-h="p">Low-resource language</span>: a language with <b>little data available for training</b> (usually any language not on that list).</p>
+    <p class="think"><span class="lbl">Think of it like&hellip;</span> a library where half the shelves are English books and many big languages get a few pages.</p>
+  </div>
+  <svg class="ill" width="196pt" height="150pt" viewBox="0 0 196 150">
+    <g class="hand" stroke-linecap="round">
+      <path d="M54 6 V136 H192" stroke="#1d2742" stroke-width="1.1" fill="none"/>
+      <rect x="56" y="10" width="132" height="13" fill="rgba(110,190,255,.5)" stroke="#2350a8" stroke-width="1"/>
+      <rect x="56" y="28" width="17" height="13" fill="rgba(255,176,90,.5)" stroke="#c9701c" stroke-width="1"/>
+      <rect x="56" y="46" width="17" height="13" fill="rgba(255,176,90,.5)" stroke="#c9701c" stroke-width="1"/>
+      <rect x="56" y="64" width="14" height="13" fill="rgba(255,176,90,.5)" stroke="#c9701c" stroke-width="1"/>
+      <rect x="56" y="82" width="14" height="13" fill="rgba(255,176,90,.5)" stroke="#c9701c" stroke-width="1"/>
+      <rect x="56" y="100" width="3" height="13" fill="rgba(255,140,185,.6)" stroke="#c2352b" stroke-width="1"/>
+      <path d="M57 118 V131" stroke="#c2352b" stroke-width="1.2"/>
+    </g>
+    <text x="50" y="20" text-anchor="end" font-size="9">English</text><text x="150" y="20" font-size="9" fill="#2350a8">45.88%</text>
+    <text x="50" y="38" text-anchor="end" font-size="9">Russian</text><text x="78" y="38" font-size="9">5.97%</text>
+    <text x="50" y="56" text-anchor="end" font-size="9">German</text><text x="78" y="56" font-size="9">5.88%</text>
+    <text x="50" y="74" text-anchor="end" font-size="9">Chinese</text><text x="75" y="74" font-size="9">4.87%</text>
+    <text x="50" y="92" text-anchor="end" font-size="9">French</text><text x="75" y="92" font-size="9">4.73%</text>
+    <text x="50" y="110" text-anchor="end" font-size="9">Bengali</text><text x="64" y="110" font-size="9" fill="#c2352b">0.093%</text>
+    <text x="50" y="128" text-anchor="end" font-size="9">Punjabi</text><text x="64" y="128" font-size="9" fill="#c2352b">0.0061%</text>
+    <text x="120" y="148" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">share of Common Crawl</text>
+  </svg>
+</div>
+
+<h3 style="margin-top:5pt"><span class="n">a)</span> How under-represented is a language?</h3>
+<p>Compare a language's share of the <b>world's population</b> with its share of <b>Common Crawl</b>:</p>
+<div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+  <div style="width: 210pt;">
+    <div class="box center" data-box="purple" style="padding: 5pt 6pt;"><span class="cav c-purple" style="font-size: 16pt; font-weight: 700;">ratio = % of world pop. &divide; % of CC</span></div>
+    <div class="small mt4">Ideal ratio = <b>1</b>. The <b>higher</b> the ratio, the more under-represented the language. (A world population of 8 billion was used.)</div>
+    <div class="eg small" data-box="green" data-dash><span class="lbl">Worked example</span><br>Punjabi: 1.41% of people, 0.0061% of CC<br>1.41 &divide; 0.0061 &asymp; <b class="c-red">231</b> &rarr; about 231&times; less data than its share of people.<br>English: 18.15 &divide; 45.88 = <b class="c-green">0.40</b> &rarr; over-represented.</div>
+  </div>
+  <table class="h lang" style="flex: 1;">
+    <tr><th style="text-align:left">Language</th><th>speakers (M)</th><th>% world</th><th>% CC</th><th>ratio</th></tr>
+    <tr><td>Punjabi</td><td>113</td><td>1.41%</td><td>0.0061%</td><td><b class="c-red">231.5</b></td></tr>
+    <tr><td>Swahili</td><td>71</td><td>0.89%</td><td>0.0077%</td><td><b class="c-red">115.2</b></td></tr>
+    <tr><td>Urdu</td><td>231</td><td>2.89%</td><td>0.0274%</td><td><b class="c-red">105.3</b></td></tr>
+    <tr><td>Kannada</td><td>64</td><td>0.80%</td><td>0.0122%</td><td>65.57</td></tr>
+    <tr><td>Telugu</td><td>95</td><td>1.19%</td><td>0.0183%</td><td>64.89</td></tr>
+    <tr><td>Gujarati</td><td>62</td><td>0.78%</td><td>0.0126%</td><td>61.51</td></tr>
+    <tr><td>Marathi</td><td>99</td><td>1.24%</td><td>0.0213%</td><td>58.10</td></tr>
+    <tr><td>Bengali</td><td>272</td><td>3.40%</td><td>0.0930%</td><td>36.56</td></tr>
+    <tr><td><b>English</b></td><td>1,452</td><td>18.15%</td><td>45.88%</td><td><b class="c-green">0.40</b></td></tr>
+  </table>
+</div>
+
+<h3><span class="n">b)</span> Problem 1: worse quality outside English</h3>
+<p>Because English dominates the data, general-purpose models work <b>much better in English</b> (several studies show this).</p>
+<div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+  <ul class="d" style="flex: 1;">
+    <li><span class="kw hl" data-h="b">MMLU</span> is a benchmark of <b>14,000 multiple-choice questions</b> across <b>57 subjects</b>. OpenAI translated it (with Azure AI Translator): <b>GPT-4</b> scored much better in English than in languages such as <b>Telugu</b>.</li>
+    <li>GPT-4's <b>three worst</b> MMLU languages, <b>Telugu, Marathi and Punjabi</b>, are among the most under-represented in Common Crawl.</li>
+    <li><b>Math test</b> (Yennie Jun, six Project Euler problems): GPT-4 solved them in English <b>more than 3&times; as often</b> as in Armenian or Farsi, and failed <b>all six</b> in <b>Burmese</b> and <b>Amharic</b>.</li>
+  </ul>
+  <svg class="ill" width="150pt" height="92pt" viewBox="0 0 150 92">
+    <g class="hand" stroke-linecap="round">
+      <path d="M8 6 V74 H146" stroke="#1d2742" stroke-width="1.1" fill="none"/>
+      <rect x="16" y="14" width="22" height="60" fill="rgba(120,222,130,.5)" stroke="#2c7a4b" stroke-width="1"/>
+      <rect x="48" y="52" width="22" height="22" fill="rgba(255,176,90,.5)" stroke="#c9701c" stroke-width="1"/>
+      <rect x="80" y="54" width="22" height="20" fill="rgba(255,176,90,.5)" stroke="#c9701c" stroke-width="1"/>
+      <path d="M112 73 H134 M118 73 H128" stroke="#c2352b" stroke-width="2"/>
+    </g>
+    <text x="27" y="86" text-anchor="middle" font-size="8.5">English</text>
+    <text x="59" y="86" text-anchor="middle" font-size="8.5">Armenian</text>
+    <text x="91" y="86" text-anchor="middle" font-size="8.5">Farsi</text>
+    <text x="123" y="86" text-anchor="middle" font-size="8.5" fill="#c2352b">Burmese</text>
+    <text x="123" y="66" text-anchor="middle" font-size="9" fill="#c2352b">0 / 6</text>
+    <text x="88" y="20" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">math solved</text>
+    <text x="88" y="31" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">(shape only)</text>
+  </svg>
+</div>
+<div class="sticky pink small mt4">Under-representation is a <b>big</b> reason, but <b>not the only one</b>: a language's <b>structure</b> and the <b>culture</b> it carries can also make it harder for a model to learn.</div>
+
+<h3><span class="n">c)</span> Problem 2: "Just translate to English and back"?</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>Many people translate the question into English, get the answer, and translate it back. It's <b>not ideal</b>:</p>
+    <ul class="d">
+      <li>You still need a model that understands the under-represented language <b>well enough to translate it</b>.</li>
+      <li>Translation can <b>lose information</b>. Vietnamese pronouns show the <b>relationship</b> between the two speakers; in English they all become just <b>I</b> and <b>you</b>.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="196pt" height="80pt" viewBox="0 0 196 80">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="80" height="50" rx="6" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.18)"/>
+      <path d="M90 35 H112 M106 30 L113 35 L106 40" stroke="#1d2742" stroke-width="1.3"/>
+      <rect x="118" y="10" width="74" height="50" rx="6" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.15)"/>
+    </g>
+    <text x="44" y="26" text-anchor="middle" font-size="9.5" fill="#c9701c">m&#7865; = I (as mother)</text>
+    <text x="44" y="40" text-anchor="middle" font-size="9.5" fill="#c9701c">con = you (as child)</text>
+    <text x="44" y="54" text-anchor="middle" font-size="8.5" fill="#6b7080">Vietnamese</text>
+    <text x="155" y="30" text-anchor="middle" font-size="11" fill="#2350a8">I &middot; you</text>
+    <text x="155" y="48" text-anchor="middle" font-size="8.5" fill="#6b7080">English</text>
+    <text x="98" y="76" text-anchor="middle" font-size="9.5" class="cv" fill="#c2352b">"mother/child" is lost</text>
+  </svg>
+</div>
+</div></body></html>

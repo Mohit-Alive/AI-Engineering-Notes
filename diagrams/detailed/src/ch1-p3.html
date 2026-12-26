@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.cmp td:first-child { white-space: nowrap; font-weight: 700; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 3 of 23">
+
+<h3 class="t c-orange">Two types of language models</h3>
+<p>The two main types differ in <b>what information they may use</b> to predict a token.</p>
+
+<div class="grid mt4" style="grid-template-columns: 1fr 1fr; gap: 14pt;">
+  <div class="box" data-box="orange">
+    <div><b class="hl" data-h="o">Masked language model</b></div>
+    <p class="small">Trained to predict <b>missing tokens anywhere</b> in a sequence, using the words <b>before and after</b> the gap. It learns to <b>fill in the blank</b>.</p>
+    <svg class="ill mt4" width="236pt" height="50pt" viewBox="0 0 236 50">
+      <text x="2" y="30" font-size="12.5">My favorite</text>
+      <text x="118" y="30" font-size="12.5">is blue</text>
+      <g class="hand" fill="none" stroke-linecap="round">
+        <rect x="76" y="15" width="38" height="21" stroke="#c9701c" stroke-width="1.5" fill="rgba(255,176,90,.28)"/>
+        <path d="M36 14 Q56 -2 84 11" stroke="#c9701c" stroke-width="1.3"/><path d="M78 7 L84 11 L78 14" stroke="#c9701c" stroke-width="1.3"/>
+        <path d="M146 14 Q130 -2 106 11" stroke="#c9701c" stroke-width="1.3"/><path d="M112 7 L106 11 L112 14" stroke="#c9701c" stroke-width="1.3"/>
+      </g>
+      <text x="95" y="30" text-anchor="middle" font-size="12" fill="#c9701c">?</text>
+      <text x="164" y="30" font-size="12" fill="#c9701c">&#8594; "color"</text>
+      <text x="95" y="48" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">looks both ways</text>
+    </svg>
+    <ul class="d small">
+      <li>Famous example: <b>BERT</b> = <i>bidirectional encoder representations from transformers</i> (Devlin et al., 2018).</li>
+      <li>Used for <b>non-generative</b> tasks: <b>sentiment analysis</b> (is this review happy or angry?) and <b>text classification</b>.</li>
+      <li>Good when you need the <b>whole context</b>, e.g. <b>code debugging</b>: to spot a bug you must read the code before <i>and</i> after it.</li>
+    </ul>
+  </div>
+  <div class="box" data-box="blue">
+    <div><b class="hl" data-h="b">Autoregressive language model</b></div>
+    <p class="small">Trained to predict the <b>next token</b>, using <b>only the tokens before it</b>. It can keep going, one token after another.</p>
+    <svg class="ill mt4" width="236pt" height="50pt" viewBox="0 0 236 50">
+      <text x="2" y="30" font-size="12.5">My favorite color is</text>
+      <g class="hand" fill="none" stroke-linecap="round">
+        <rect x="128" y="15" width="42" height="21" stroke="#2350a8" stroke-width="1.5" fill="rgba(110,190,255,.28)"/>
+        <path d="M30 14 Q80 -4 134 11" stroke="#2350a8" stroke-width="1.3"/><path d="M128 7 L134 11 L128 14" stroke="#2350a8" stroke-width="1.3"/>
+        <path d="M176 26 H200" stroke="#6b7080" stroke-width="1.1" stroke-dasharray="2 3"/>
+      </g>
+      <text x="149" y="30" text-anchor="middle" font-size="12" fill="#2350a8">blue</text>
+      <text x="204" y="30" font-size="10" class="cv" fill="#6b7080">no peeking</text>
+      <text x="80" y="48" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">only looks back</text>
+    </svg>
+    <ul class="d small">
+      <li>Also called <b>causal language models</b>. Examples: GPT, Claude, Llama.</li>
+      <li>Today the <b>model of choice for text generation</b>, so far more popular than masked models.</li>
+      <li><span class="hl" data-h="y">In the book, "language model" means autoregressive</span> unless it says otherwise.</li>
+      <li class="tiny c-grey">(With a lot of effort, a masked model like BERT can also generate text.)</li>
+    </ul>
+  </div>
+</div>
+<p class="think mt6">Think of it like two quiz games: the masked model plays "fill in the missing word" with the whole sentence in front of it; the autoregressive model plays "what comes next?" and is not allowed to look ahead.</p>
+
+<!-- generative -->
+<div class="sec row" style="gap: 14pt; align-items: center;">
+  <div style="flex: 1;">
+    <h3 class="t c-red">Open-ended and generative</h3>
+    <p>A language model has a <b>fixed, finite vocabulary</b>, yet it can combine those tokens into <b>infinitely many</b> outputs. Its outputs are <b class="hl" data-h="p">open-ended</b>. A model that can produce open-ended outputs is called <b class="hl" data-h="p">generative</b>, which is where the name <b>generative AI</b> comes from.</p>
+    <p class="small mt2"><span class="lbl c-green">Compare:</span> a spam filter that can only answer "spam" or "not spam" is <b>close-ended</b>: its answers come from a short, fixed list.</p>
+  </div>
+  <svg class="ill" width="170pt" height="92pt" viewBox="0 0 170 92">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <rect x="4" y="22" width="54" height="48" rx="4" stroke="#1d2742" stroke-width="1.3" fill="#fff6c8"/>
+      <path d="M62 46 C 90 46, 96 12, 128 10 M62 46 C 92 46, 100 36, 128 34 M62 46 C 92 46, 100 58, 128 60 M62 46 C 90 46, 96 82, 128 84" stroke="#c2352b" stroke-width="1.2"/>
+    </g>
+    <text x="31" y="42" text-anchor="middle" font-size="10">finite</text>
+    <text x="31" y="55" text-anchor="middle" font-size="10">vocabulary</text>
+    <text x="132" y="13" font-size="10">story</text>
+    <text x="132" y="37" font-size="10">email</text>
+    <text x="132" y="63" font-size="10">code</text>
+    <text x="132" y="87" font-size="10">&#8734; more</text>
+  </svg>
+</div>
+
+<!-- completion machine -->
+<div class="sec">
+  <h3 class="t c-green">A language model is a completion machine</h3>
+  <p>Give it a text, called the <b class="hl" data-h="g">prompt</b>, and it tries to <b class="hl" data-h="g">complete</b> it. Prompt <i>"To be or not to be"</i> &rarr; completion <i>", that is the question."</i></p>
+  <p class="think mt2">Think of it like the "finish this sentence" game. Surprisingly, many jobs can be dressed up as that game.</p>
+  <table class="h mt4">
+    <tr><th>task</th><th>prompt (framed as completion)</th><th>completion</th></tr>
+    <tr><td><b>translation</b></td><td>"How are you in French is ..."</td><td class="c-blue">"Comment ça va"</td></tr>
+    <tr><td><b>spam classifier</b></td><td>"Question: Is this email likely spam? Here's the email: &lt;email&gt; Answer:"</td><td class="c-blue">"Likely spam"</td></tr>
+    <tr><td><b>invented example</b></td><td>"The capital of Japan is"</td><td class="c-blue">" Tokyo."</td></tr>
+  </table>
+  <p class="small mt4">Translation, <b>summarization</b>, <b>coding</b> and even <b>math problems</b> can all be framed as completion. As simple as it sounds, completion is <b>incredibly powerful</b>.</p>
+  <div class="row mt6" style="gap: 12pt; align-items: stretch;">
+    <div class="sticky pink small" style="flex: 1;">
+      <b>Watch out 1: completions are predictions.</b> They are based on <span class="hl" data-h="y">probabilities</span> and are <b>not guaranteed to be correct</b>. This makes language models both exciting and frustrating (Ch 2).
+    </div>
+    <div class="sticky blue small" style="flex: 1;">
+      <b>Watch out 2: completion is not conversation.</b> Ask a plain completion machine a question and it may "complete" it by adding <b>another question</b> instead of answering. <b>Post-training</b> (Ch 2) teaches models to respond properly.
+    </div>
+  </div>
+  <svg class="ill mt8" width="527pt" height="40pt" viewBox="0 0 527 40">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <rect x="4" y="4" width="200" height="26" rx="12" stroke="#2350a8" stroke-width="1.3" fill="#e7f0fc"/>
+      <rect x="250" y="4" width="270" height="26" rx="12" stroke="#c2352b" stroke-width="1.3" fill="#fbe6e3"/>
+      <path d="M208 17 H244 M238 12 L245 17 L238 22" stroke="#1d2742" stroke-width="1.3"/>
+    </g>
+    <text x="104" y="22" text-anchor="middle" font-size="11">"How do I bake bread?"</text>
+    <text x="385" y="22" text-anchor="middle" font-size="11">"How do I bake a cake? How do I make pizza?"</text>
+    <text x="104" y="40" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">user asks</text>
+    <text x="385" y="40" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">a raw completion model might just continue the list (made-up example)</text>
+  </svg>
+</div>
+
+</div></body></html>

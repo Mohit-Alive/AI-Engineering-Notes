@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.chip { white-space: nowrap; }
+.dr td { font-size: 10.6pt; padding: 2.5pt 5pt; }
+.receipt { background: #fff; padding: 7pt 10pt; transform: rotate(0.5deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.35; }
+.receipt td { vertical-align: baseline; padding: 0.5pt 0; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 14 of 20">
+
+<h3 class="c-red" style="font-size: 15pt;">Limitation 2 (cont.): judges change over time</h3>
+<div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <div class="small">An application changes over time, but the way you <b>evaluate</b> it should ideally stay <b>fixed</b>, so the metric shows how the app changed. Yet AI judges are AI apps too, and <b>they change</b>.</div>
+    <div class="small mt4"><b>Example:</b> coherence was <b>90%</b> last month, <b>92%</b> now. Better app? Only if the judge is <b>exactly the same</b>: maybe a coworker fixed a typo in its prompt and it got more lenient. If <b>different teams</b> own the judge and the app, the app team may take credit for a judge change.</div>
+  </div>
+  <svg class="ill" width="176pt" height="124pt" viewBox="0 0 176 124">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="18" width="74" height="60" rx="5" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.15)"/>
+      <rect x="98" y="18" width="74" height="60" rx="5" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.15)"/>
+      <path d="M78 48 H96 M90 43 L97 48 L90 53" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M118 92 L132 80" stroke="#c2352b" stroke-width="1.1"/>
+    </g>
+    <text x="41" y="12" text-anchor="middle" font-size="9" fill="#6b7080">last month</text>
+    <text x="135" y="12" text-anchor="middle" font-size="9" fill="#6b7080">this month</text>
+    <text x="41" y="46" text-anchor="middle" font-size="16" class="cv">90%</text>
+    <text x="135" y="46" text-anchor="middle" font-size="16" class="cv">92%</text>
+    <text x="41" y="66" text-anchor="middle" font-size="8">judge v1</text>
+    <text x="135" y="66" text-anchor="middle" font-size="8" fill="#c2352b">judge v2 (typo fixed)</text>
+    <text x="110" y="106" text-anchor="middle" font-size="11" class="cv" fill="#c2352b">app better, or judge softer?</text>
+  </svg>
+</div>
+<div class="row mt6" style="gap: 12pt; align-items: center;">
+  <div class="box" data-box="red" data-fill="rgba(255,140,185,.12)" style="flex: 1; padding: 5pt 10pt;"><span class="lab c-red">Rule:</span> <b>do not trust any AI judge if you can't see its model and its prompt.</b></div>
+  <div class="small" style="width: 210pt;">Evaluation methods take time to standardize; judges should become more standardized as the field matures.</div>
+</div>
+
+<!-- cost -->
+<div class="sec">
+  <div class="lab c-red">Limitation 3: more cost and latency</div>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <ul class="d small">
+        <li>Many teams use judges as production <b>guardrails</b>: users only see responses the judge rates as good.</li>
+        <li>Use <b>GPT-4</b> to both generate and judge &rarr; <b>twice</b> as many GPT-4 calls, roughly double the API bill. Judge <b>three criteria</b> (overall quality, factual consistency, toxicity) &rarr; <b>4&times;</b> the calls. In some cases evaluation can eat <b>most of the budget</b>, more than generating the answers.</li>
+        <li><b>Cheaper:</b> <b>weaker</b> judges, or <b>spot-check</b> (= sample) only some responses: you may miss failures; bigger samples = more confidence, more cost (Chapter 4). Still <b>far cheaper than humans</b>.</li>
+      </ul>
+    </div>
+    <div class="receipt" style="width: 176pt;">
+      <b>1,000 user requests</b> <span class="c-grey">(made-up)</span>
+      <hr>
+      <table style="width: 100%;">
+        <tr><td>generate answers</td><td style="text-align: right;">1,000 calls</td></tr>
+        <tr><td>judge: quality</td><td style="text-align: right;">1,000</td></tr>
+        <tr><td>judge: factual consistency</td><td style="text-align: right;">1,000</td></tr>
+        <tr><td>judge: toxicity</td><td style="text-align: right;">1,000</td></tr>
+      </table>
+      <hr>
+      <table style="width: 100%;"><tr><td><b>total</b></td><td style="text-align: right;"><b class="c-red">4,000 = 4&times;</b></td></tr>
+      <tr><td>spot-check 10%</td><td style="text-align: right;"><b class="c-green">1,300</b></td></tr></table>
+    </div>
+  </div>
+  <div class="small mt4"><b>Latency:</b> judging a response <b>before</b> sending it lowers risk but makes users wait longer. For apps with strict latency needs, that can be a <b>non-starter</b>.</div>
+</div>
+
+<!-- biases -->
+<div class="sec">
+  <div class="lab c-red">Limitation 4: biases</div>
+  <div class="small mt2">Humans have biases, and so do AI judges; knowing them helps you read (and correct) the scores.</div>
+  <table class="h dr mt4">
+    <tr><th class="c-red" style="width: 104pt;">bias</th><th style="width: 168pt;">what happens</th><th>evidence / fix</th></tr>
+    <tr><td><b>Self-bias</b></td><td>a model prefers <b>its own</b> responses: the same machinery that picks the most likely answer also scores it high</td><td>Zheng et al. (2023): <b>GPT-4</b> favored itself by a <b>10%</b> higher win rate, <b>Claude-v1</b> by <b>25%</b></td></tr>
+    <tr><td><b>First-position</b> bias</td><td>prefers the <b>first</b> answer in a pair or list. Humans do the opposite: <b>recency bias</b> (they favor the last one)</td><td>repeat the test with the <b>order swapped</b>, or use carefully crafted prompts</td></tr>
+    <tr><td><b>Verbosity bias</b></td><td>prefers <b>longer</b> answers, whatever their quality</td><td><b>Wu and Aji (2023)</b>: GPT-4 and Claude-1 preferred ~100-word answers <b>with factual errors</b> over correct ~50-word ones. <b>Saito et al. (2023)</b>, creative tasks: if one answer is about twice as long, the judge almost always picks it (humans favor length too, much less)</td></tr>
+  </table>
+  <div class="small mt4">Good sign: both Zheng et al. and Saito et al. found <b>GPT-4 less prone</b> to verbosity bias than GPT-3.5, so it may fade as models get stronger.</div>
+</div>
+
+<div class="row mt8" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="red" style="flex: 1;"><b class="c-red">Limitation 5: privacy and IP.</b> A proprietary judge means <b>sending your data</b> to its provider. And if the provider doesn't disclose its training data, you can't be sure the judge is <b>commercially safe</b> to use.</div>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.12)" style="flex: 1;"><b class="c-green">Bottom line:</b> the advantages mean AI judges will keep spreading, but they should be <b>backed up by exact evaluation and/or human evaluation</b>.</div>
+</div>
+
+</div></body></html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+/* page 1 */
+.map td { font-size: 10.6pt; padding: 1.6pt 5pt; }
+.map td.n { font-family: "Caveat"; font-weight: 700; font-size: 14pt; width: 22pt; }
+.map td.pg { font-family: "Caveat"; font-size: 13pt; color: var(--grey); text-align: right; white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 1 of 20">
+
+<h1><span class="ch">Ch 3</span> &nbsp;Evaluation Methodology</h1>
+<div class="sub">AI Engineering, Chip Huyen &nbsp;&mdash;&nbsp; detailed notes</div>
+
+<!-- what this chapter is about -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h2 class="c-blue ul" data-u="blue">What this chapter is about</h2>
+    <div><b>Evaluation</b> means checking, in a careful and repeatable way, whether an AI system's outputs are good enough. This chapter explains the main <b>methods</b> for evaluating <b>open-ended</b> models (models that write free text, not just pick a label), <b>how each one works</b>, and <b>where each one breaks</b>.</div>
+    <div class="mt6 small">Chapter 4 then uses these methods to <b>pick models</b> and build an <b>evaluation pipeline</b> for your own application. Evaluation is so important (and so hard) that the book gives it two chapters.</div>
+    <div class="small mt6" style="padding-left: 8pt; border-left: 2pt solid rgba(106,61,154,.35);"><b>Foundation model</b>: a big general-purpose model (like GPT-4 or Llama) used for many tasks. &nbsp;<b>Open-ended</b>: many possible correct answers (a summary); <b>close-ended</b>: pick from a fixed list (a label).</div>
+  </div>
+  <div class="sticky pink small" style="width: 178pt; margin-top: 6pt;">
+    <b class="c-red" style="font-size: 12pt;">Why it matters: real failures</b>
+    <ul class="d mt2">
+      <li>a man took his own life after a chatbot <b>encouraged</b> him</li>
+      <li>lawyers submitted false evidence that an AI had <b>hallucinated</b> (made up)</li>
+      <li><b>Air Canada</b> was ordered to pay damages after its chatbot gave a passenger false information</li>
+    </ul>
+    <div class="mt4">The more AI is used, the more room for <b>catastrophic failure</b>.</div>
+  </div>
+</div>
+
+<!-- the big ideas -->
+<div class="sec row" style="gap: 12pt; align-items: stretch;">
+  <div class="box" data-box="green" data-fill="rgba(120,222,130,.10)" style="flex: 1.15;">
+    <div class="lab c-green">The goal of evaluation</div>
+    <div class="mt2">Evaluation aims to <span class="hl" data-h="g">mitigate risks</span> and <span class="hl" data-h="g">uncover opportunities</span>.</div>
+    <ul class="d small mt4">
+      <li>First find <b>where your system is likely to fail</b>, then design the evaluation around those spots.</li>
+      <li>Sometimes you must <b>redesign the system</b> so its failures become visible.</li>
+      <li>Without knowing where it fails, <b>no amount of metrics or tools</b> makes it robust.</li>
+      <li>Think about evaluation for the <b>whole system</b>, not in isolation.</li>
+    </ul>
+    <div class="sticky blue small mt8" style="transform: rotate(-0.8deg);">OpenAI cofounder Greg Brockman (Dec 2023): <i>"evals are surprisingly often all you need."</i></div>
+  </div>
+  <div class="box" data-box="red" data-fill="rgba(255,140,185,.08)" style="flex: 1;">
+    <div class="lab c-red">The biggest hurdle</div>
+    <div class="small mt2">As teams rush to adopt AI, many find that <b>evaluation is the biggest hurdle</b> between a demo and a real product. For some apps it takes up <b>most of the development effort</b>.</div>
+    <div class="small mt4">Because it's hard, many people settle for shortcuts:</div>
+    <div class="mt4"><span class="chip strike">word of mouth</span> <span class="chip strike">eyeballing ("vibe check")</span></div>
+    <div class="tiny mt4 c-grey">word of mouth = "someone said model X is good" (an a16z study in 2023: 6 of 70 decision makers chose models this way).</div>
+    <div class="small mt4">These add risk and slow you down. The fix: <span class="hl">systematic evaluation</span>, a planned, repeatable process.</div>
+  </div>
+</div>
+
+<!-- chapter map -->
+<div class="sec">
+  <h2 class="c-purple ul" data-u="purple">Map of the chapter</h2> <span class="small">&nbsp; humans are slow and costly &rarr; focus on <b>automatic</b> evaluation</span>
+  <div class="row" style="gap: 12pt; align-items: flex-start;">
+    <svg class="ill" width="222pt" height="188pt" viewBox="0 0 222 188">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="56" y="4" width="110" height="24" rx="5" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.35)"/>
+        <path d="M111 28 V38 M40 38 H182 M40 38 V48 M182 38 V48" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="2" y="48" width="78" height="24" rx="5" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.25)"/>
+        <rect x="142" y="48" width="78" height="24" rx="5" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.25)"/>
+        <path d="M22 72 V84 M60 72 V84" stroke="#2c7a4b" stroke-width="1.1"/>
+        <rect x="2" y="84" width="42" height="40" rx="4" stroke="#2c7a4b" stroke-width="1.1"/>
+        <rect x="48" y="84" width="42" height="40" rx="4" stroke="#2c7a4b" stroke-width="1.1"/>
+        <path d="M181 72 V84" stroke="#c9701c" stroke-width="1.1"/>
+        <rect x="146" y="84" width="70" height="40" rx="4" stroke="#c9701c" stroke-width="1.1"/>
+        <rect x="2" y="148" width="100" height="36" rx="5" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.2)"/>
+        <rect x="118" y="148" width="100" height="36" rx="5" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.2)"/>
+      </g>
+      <text x="111" y="20" text-anchor="middle" font-size="10.5">Automatic evaluation</text>
+      <text x="41" y="64" text-anchor="middle" font-size="10" fill="#2c7a4b">Exact</text>
+      <text x="181" y="64" text-anchor="middle" font-size="10" fill="#c9701c">Subjective</text>
+      <text x="23" y="99" text-anchor="middle" font-size="8">functional</text>
+      <text x="23" y="110" text-anchor="middle" font-size="8">correctness</text>
+      <text x="69" y="99" text-anchor="middle" font-size="8">similarity</text>
+      <text x="69" y="110" text-anchor="middle" font-size="8">to references</text>
+      <text x="181" y="101" text-anchor="middle" font-size="9">AI as a judge</text>
+      <text x="181" y="114" text-anchor="middle" font-size="7.5" fill="#6b7080">(score depends on judge)</text>
+      <text x="52" y="163" text-anchor="middle" font-size="9" fill="#2350a8">LM metrics</text>
+      <text x="52" y="176" text-anchor="middle" font-size="7.5" fill="#6b7080">how well it predicts text</text>
+      <text x="168" y="163" text-anchor="middle" font-size="9" fill="#6a3d9a">Comparative eval</text>
+      <text x="168" y="176" text-anchor="middle" font-size="7.5" fill="#6b7080">rank models by matches</text>
+      <text x="111" y="141" text-anchor="middle" font-size="10.5" class="cv" fill="#c2352b">plus two more tools</text>
+    </svg>
+    <table class="h map" style="flex: 1;">
+      <tr><td class="n c-red">1</td><td><b>Challenges</b> of evaluating foundation models</td><td class="pg">p 2</td></tr>
+      <tr><td class="n c-blue">2</td><td><b>Language modeling metrics</b>: entropy, cross entropy, BPC, BPB, perplexity</td><td class="pg">p 3&ndash;6</td></tr>
+      <tr><td class="n c-green">3</td><td><b>Exact evaluation</b>: functional correctness, similarity to references, embeddings</td><td class="pg">p 7&ndash;11</td></tr>
+      <tr><td class="n c-orange">4</td><td><b>AI as a judge</b>: prompting, limits, biases, specialized judges</td><td class="pg">p 12&ndash;15</td></tr>
+      <tr><td class="n c-purple">5</td><td><b>Comparative evaluation</b>: matches, win rates, rankings</td><td class="pg">p 16&ndash;18</td></tr>
+      <tr><td class="n c-grey">6</td><td><b>Summary</b>, glossary, check yourself, takeaways</td><td class="pg">p 19&ndash;20</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- jargon -->
+<div class="sec box" data-box="grey" data-dash style="padding: 6pt 10pt;">
+  <div class="lab c-grey">Words used everywhere in this chapter</div>
+  <div class="grid small mt2" style="grid-template-columns: 1fr 1fr; gap: 3pt 16pt;">
+    <div><b>Benchmark</b>: a public, fixed test set used to score and compare models.</div>
+    <div><b>Exact</b> vs <b>subjective</b>: one clear verdict vs a verdict that depends on who (or what) judges.</div>
+  </div>
+</div>
+
+</div></body></html>

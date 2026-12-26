@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--green); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.code { font-family: "Patrick Hand"; font-size: 10.8pt; line-height: 1.3; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 7 of 20">
+
+<h2 class="c-green ul" data-u="green">3. Exact evaluation</h2>
+<div class="row mt2" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.10)" style="flex: 1;">
+    <b class="c-green" style="font-size: 12.5pt;">Exact evaluation</b>: gives a verdict with <b>no ambiguity</b>.<br>
+    A multiple-choice answer is <span class="mono">A</span>; you picked <span class="mono">B</span> &rarr; wrong. Nobody can argue.
+    <div class="think mt2" style="font-size: 13.5pt;">like a bathroom scale: same reading, whoever looks</div>
+  </div>
+  <div class="box small" data-box="orange" data-fill="rgba(255,176,90,.10)" style="flex: 1;">
+    <b class="c-orange" style="font-size: 12.5pt;">Subjective evaluation</b>: the verdict <b>depends on the judge</b>.<br>
+    Essay grading: graders differ, and one grader may score the same essay differently weeks later. Clear guidelines make it <b>more</b> exact.
+    <div class="think mt2" style="font-size: 13.5pt;">like a cooking contest: it depends on who tastes</div>
+  </div>
+</div>
+<div class="small mt4">Two <b>exact</b> approaches follow: <b>functional correctness</b> (3.1) and <b>similarity to reference data</b> (3.2). <b>AI as a judge</b> (section 4) is subjective: its result changes with the judge model and prompt. Focus here: <b>open-ended</b> outputs (free text). <b>Close-ended</b> outputs (classification, e.g. <b>intent classification</b> or scoring parts inside a system) are common too, but already well understood.</div>
+
+<!-- functional correctness -->
+<div class="sec">
+  <h2 class="c-green ul" data-u="green" style="font-size: 20pt;">3.1 Functional correctness</h2>
+  <div class="mt2"><span class="kwd hl" data-h="g">Functional correctness</span> = judge a system by whether it <b>does what it is supposed to do</b>. Asked for a website: does it meet your requirements? Asked to book a table at a restaurant: did the booking happen?</div>
+  <div class="row mt4" style="gap: 10pt; align-items: center;">
+    <span class="note c-red">&starf; the <b>ultimate metric</b> for any application</span>
+    <span class="small">&hellip; but often hard to measure, and hard to <b>automate</b>.</span>
+  </div>
+
+  <div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <div class="lab c-green">Code: where it <i>can</i> be automated</div>
+      <div class="small mt2">For code, functional correctness is also called <b>execution accuracy</b>: run the code and check the result. Software engineers did this long before AI, with <b>unit tests</b> (run code in different scenarios, compare with expected outputs). Coding sites like <b>LeetCode</b> and <b>HackerRank</b> grade solutions this way.</div>
+      <div class="box mt6 code" data-box="ink" data-fill="rgba(29,39,66,.04)" style="padding: 5pt 9pt;">
+        <span class="c-grey"># ask the model: write gcd(num1, num2)</span><br>
+        <span class="c-grey"># (greatest common divisor of two numbers)</span><br>
+        test: gcd(15, 20) &rarr; expected <b>5</b><br>
+        model's code returns 5 &nbsp;<span class="c-green">&#10003; pass</span> &nbsp;&nbsp; returns 1 &nbsp;<span class="c-red">&#10007; fail</span>
+      </div>
+      <div class="small mt4">A benchmark problem comes with <b>test cases</b>; each = a scenario to run + the expected output. (HumanEval's sample problem asks whether any two numbers in a list are closer than a threshold, and checks it with a handful of <span class="mono">assert</span> lines.)</div>
+    </div>
+    <div style="width: 200pt;">
+      <table class="h">
+        <tr><th class="c-green" colspan="2">benchmarks using it</th></tr>
+        <tr><td colspan="2" class="tiny c-grey">code generation</td></tr>
+        <tr><td><b>HumanEval</b></td><td>OpenAI</td></tr>
+        <tr><td><b>MBPP</b></td><td>Google; Mostly Basic Python Problems</td></tr>
+        <tr><td colspan="2" class="tiny c-grey">text-to-SQL (plain English &rarr; SQL query)</td></tr>
+        <tr><td><b>Spider</b></td><td>Yu et al., 2018</td></tr>
+        <tr><td><b>BIRD-SQL</b></td><td>Li et al., 2023</td></tr>
+        <tr><td><b>WikiSQL</b></td><td>Zhong et al., 2017</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <div class="lab c-green">pass@k</div>
+      <div class="small mt2">For each problem the model writes <b>k</b> code samples. The problem counts as <b>solved</b> if <b>any one</b> of the k samples passes <b>all</b> its test cases. Then:</div>
+      <div class="box center mt4" data-box="green" data-fill="rgba(120,222,130,.12)" style="padding: 4pt;"><span class="cav" style="font-size: 18pt;"><b>pass@k</b> = solved problems &divide; all problems</span></div>
+      <ul class="d small mt4">
+        <li>Book: 10 problems, 5 solved with k = 3 &rarr; <b>pass@3 = 50%</b>.</li>
+        <li>More samples = more chances, so in expectation <b>pass@1 &le; pass@3 &le; pass@10</b>.</li>
+      </ul>
+    </div>
+    <svg class="ill" width="226pt" height="112pt" viewBox="0 0 226 112">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="30" y="8" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="56" y="8" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/><rect x="82" y="8" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/>
+        <rect x="30" y="30" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="56" y="30" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="82" y="30" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/>
+        <rect x="30" y="52" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/><rect x="56" y="52" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/><rect x="82" y="52" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/>
+        <rect x="30" y="74" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="56" y="74" width="22" height="16" rx="2" stroke="#6b7080" stroke-width="0.9"/><rect x="82" y="74" width="22" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.45)"/>
+      </g>
+      <text x="22" y="20" text-anchor="end" font-size="9">P1</text><text x="22" y="42" text-anchor="end" font-size="9">P2</text>
+      <text x="22" y="64" text-anchor="end" font-size="9">P3</text><text x="22" y="86" text-anchor="end" font-size="9">P4</text>
+      <text x="67" y="104" text-anchor="middle" font-size="8.5" fill="#6b7080">k = 3 samples each</text>
+      <text x="112" y="20" font-size="9.5" fill="#2c7a4b">&#10003; solved</text><text x="112" y="42" font-size="9.5" fill="#c2352b">&#10007; not solved</text>
+      <text x="112" y="64" font-size="9.5" fill="#2c7a4b">&#10003; solved</text><text x="112" y="86" font-size="9.5" fill="#2c7a4b">&#10003; solved</text>
+      <text x="168" y="104" text-anchor="middle" font-size="12" class="cv" fill="#2c7a4b">pass@3 = 3/4 = 75%</text>
+    </svg>
+  </div>
+
+  <div class="row mt6" style="gap: 12pt; align-items: stretch;">
+    <div class="box small" data-box="green" style="flex: 1;"><b class="c-green">Beyond code:</b> any task with a <b>measurable goal</b>. A <b>game bot</b> playing Tetris &rarr; its score. AI that schedules workloads to save energy &rarr; <b>how much energy it saves</b>.</div>
+    <div class="box small" data-box="red" data-dash style="flex: 1;"><b class="c-red">Catch:</b> AI often does only <b>part</b> of a complex task, and judging a part can be harder than judging the end result. In chess, win / lose / draw is easy to judge; one move is not.</div>
+  </div>
+  <div class="mt6"><span class="lab c-green">Why it matters:</span> whenever a task has an outcome you can check automatically, start here. It measures what you actually care about: <b>does it work?</b></div>
+</div>
+
+</div></body></html>

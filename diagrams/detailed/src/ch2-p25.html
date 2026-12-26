@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+.gl { column-count: 2; column-gap: 16pt; font-size: 10.1pt; line-height: 1.22; }
+.gl div { break-inside: avoid; margin-bottom: 2.4pt; }
+.gl b { color: var(--blue); }
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 25 of 26">
+<h2><span class="n">&#9733;</span> <span class="c-blue ul" data-u="blue" data-double>Glossary</span></h2> <span class="note c-grey">&nbsp; keyword &rarr; simple meaning</span>
+<div class="gl mt4">
+  <div><b>Common Crawl</b>: free, huge collection of web pages crawled by a nonprofit (2&ndash;3B pages a month); used by most models.</div>
+  <div><b>C4</b> (Colossal Clean Crawled Corpus): Google's cleaned subset of Common Crawl.</div>
+  <div><b>Heuristic</b>: a simple rule of thumb, e.g. keep Reddit links with &ge; 3 upvotes.</div>
+  <div><b>Curate</b>: carefully pick and build a dataset for a need.</div>
+  <div><b>Low-resource language</b>: a language with little training data (worse, slower, costlier results).</div>
+  <div><b>Domain-specific model</b>: a model trained for one field, e.g. AlphaFold (proteins).</div>
+  <div><b>Benchmark</b>: a standard test used to score models, e.g. MMLU (14,000 questions, 57 subjects).</div>
+  <div><b>Seq2seq</b>: older encoder&ndash;decoder design built from RNNs (2014).</div>
+  <div><b>RNN</b>: network that reads one token at a time, carrying a hidden state.</div>
+  <div><b>Vanishing / exploding gradients</b>: training signal shrinks to zero or blows up across many steps.</div>
+  <div><b>Transformer</b>: the dominant architecture (2017), built on attention; parallel input.</div>
+  <div><b>Attention</b>: weighing every previous token when producing the next one: softmax(QK<sup>T</sup>/&radic;d)V.</div>
+  <div><b>Query / Key / Value</b>: the searcher / page number / page content.</div>
+  <div><b>Multi-head attention</b>: several heads attend to different token groups at once; outputs concatenated &times; W<sub>O</sub>.</div>
+  <div><b>Autoregressive</b>: generates one token at a time, each depending on the previous ones.</div>
+  <div><b>Prefill / decode</b>: process the prompt in parallel / generate output one token at a time.</div>
+  <div><b>KV cache</b>: stored keys and values of earlier tokens; grows with sequence length.</div>
+  <div><b>Transformer block</b>: attention module + MLP module; number of blocks = number of layers.</div>
+  <div><b>MLP / feedforward layer</b>: linear layers with nonlinear activations between them.</div>
+  <div><b>Activation function</b>: adds non-linearity, e.g. ReLU(x) = max(0, x), GELU.</div>
+  <div><b>Embedding / unembedding</b>: tokens &rarr; vectors at the start / vectors &rarr; token probabilities at the end (model head).</div>
+  <div><b>Context length</b>: how many tokens the model can take at once.</div>
+  <div><b>SSM</b> (state space model): long-sequence alternative to attention; S4, H3, Mamba, Jamba.</div>
+  <div><b>Parameter / hyperparameter</b>: learned by the model / set by you.</div>
+  <div><b>Sparse model, MoE</b>: many zero parameters / experts with a few active per token.</div>
+  <div><b>Training tokens</b>: dataset tokens &times; epochs; an <b>epoch</b> is one pass through the data.</div>
+  <div><b>FLOPs vs FLOP/s</b>: total operations a task needs / a machine's speed per second.</div>
+  <div><b>Utilization</b>: share of peak compute actually used (50% okay, 70%+ great).</div>
+  <div><b>Compute-optimal</b>: best model for a fixed compute budget.</div>
+  <div><b>Chinchilla scaling law</b>: training tokens &asymp; 20 &times; parameters.</div>
+  <div><b>Scaling extrapolation</b>: predict big-model hyperparameters from small models.</div>
+  <div><b>Emergent abilities</b>: skills that only appear at scale.</div>
+  <div><b>Inverse scaling</b>: cases where bigger models do worse.</div>
+  <div><b>SFT</b>: finetuning on (prompt, response) demonstration data; aka <b>behavior cloning</b>.</div>
+  <div><b>Preference finetuning</b>: aligning outputs with human preference (RLHF, DPO, RLAIF).</div>
+  <div><b>Comparison data</b>: (prompt, winning response, losing response).</div>
+  <div><b>Reward model</b>: scores a (prompt, response) pair; trained from comparisons.</div>
+  <div><b>PPO</b>: RL algorithm (OpenAI, 2017) used to maximize the reward.</div>
+  <div><b>DPO</b>: preference finetuning without RLHF's complexity (Llama 3).</div>
+  <div><b>Logits</b>: raw scores, one per vocabulary token; not probabilities.</div>
+  <div><b>Softmax</b>: turns logits into probabilities that sum to 1.</div>
+  <div><b>Greedy sampling</b>: always pick the most likely token.</div>
+  <div><b>Temperature</b>: divide logits by T; high = creative, low = consistent.</div>
+  <div><b>Top-k / top-p</b>: sample from the k best tokens / from tokens covering probability p.</div>
+  <div><b>Logprobs</b>: log probabilities; avoid underflow.</div>
+  <div><b>Stopping condition</b>: max tokens, stop words or EOS token.</div>
+  <div><b>Test time compute</b>: generate several outputs, pick the best.</div>
+  <div><b>Beam search</b>: keep the most promising partial outputs at each step.</div>
+  <div><b>Self-consistency</b>: pick the most common answer.</div>
+  <div><b>Verifier</b>: a model that checks or scores candidate answers.</div>
+  <div><b>Robust</b>: output barely changes when the input changes slightly.</div>
+  <div><b>Semantic parsing</b>: natural language &rarr; machine-readable format (text-to-SQL).</div>
+  <div><b>JSON mode</b>: guarantees valid JSON, not correct content.</div>
+  <div><b>Constrained sampling</b>: filter logits with a grammar so only valid tokens can be picked.</div>
+  <div><b>Feature-based transfer</b>: add a classifier head to a base model.</div>
+  <div><b>Probabilistic / deterministic</b>: outputs vary by chance / always the same.</div>
+  <div><b>Seed</b>: starting point of the random number generator.</div>
+  <div><b>Hallucination</b>: output not grounded in facts.</div>
+  <div><b>Self-delusion, snowballing</b>: the model treats its own output as fact and keeps building on a wrong start.</div>
+</div>
+</div></body></html>

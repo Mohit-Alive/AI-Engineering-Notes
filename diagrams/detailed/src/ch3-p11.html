@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--green); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.dr td { font-size: 10.6pt; padding: 2.5pt 5pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 11 of 20">
+
+<h2 class="c-green ul" data-u="green" style="font-size: 20pt;">3.3 Introduction to embedding</h2>
+<div class="mt2">Computers work with numbers, so a model must turn its input into numbers first. An <span class="kwd hl" data-h="g">embedding</span> is a numerical representation that tries to capture the <b>meaning</b> of the original data. It is a <b>vector</b>: "the cat sits on a mat" &rarr; <span class="mono">[0.11, 0.02, 0.54]</span>.</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <ul class="d small">
+      <li>Real embeddings are longer: typically <b>100 to 10,000</b> numbers (dimensions). That sounds big, but it is far smaller than the raw data, so an embedding is a <b>lower-dimensional</b> summary of complex data.</li>
+      <li>Models trained just to make embeddings: open source <b>BERT</b>, <b>CLIP</b> (Contrastive Language&ndash;Image Pre-training) and <b>Sentence Transformers</b>, plus paid embedding <b>APIs</b>.</li>
+      <li>Some models embed single <b>words</b> rather than whole documents: <b>word2vec</b> (Mikolov et al., 2013), <b>GloVe</b> (Pennington et al., 2014).</li>
+      <li><b>GPTs and Llamas</b> also make embeddings inside (the embedding layer of a transformer). You can pull them from middle layers, but they may be <b>worse</b> than embeddings from a specialized embedding model.</li>
+    </ul>
+  </div>
+  <table class="h dr" style="width: 208pt;">
+    <tr><th class="c-green">model</th><th>embedding size</th></tr>
+    <tr><td><b>Google BERT</b></td><td>base 768<br>large 1024</td></tr>
+    <tr><td><b>OpenAI CLIP</b></td><td>image 512<br>text 512</td></tr>
+    <tr><td><b>OpenAI Embeddings API</b></td><td>text-embedding-3-small 1536<br>text-embedding-3-large 3072</td></tr>
+    <tr><td><b>Cohere Embed v3</b></td><td>embed-english-v3.0 1024<br>embed-english-light-3.0 384</td></tr>
+  </table>
+</div>
+
+<div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+  <svg class="ill" width="210pt" height="160pt" viewBox="0 0 210 160">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="206" height="156" rx="6" stroke="#6b7080" stroke-width="0.9" stroke-dasharray="4 3"/>
+      <circle cx="40" cy="40" r="5" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.6)"/>
+      <circle cx="70" cy="66" r="5" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.6)"/>
+      <circle cx="160" cy="112" r="5" stroke="#c2352b" stroke-width="1.3" fill="rgba(255,140,185,.6)"/>
+      <path d="M44 44 L66 62" stroke="#2c7a4b" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <path d="M75 69 L155 109" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 2"/>
+    </g>
+    <text x="48" y="28" font-size="9">"the cat sits on a mat"</text>
+    <text x="80" y="54" font-size="9">"the dog plays on the grass"</text>
+    <text x="150" y="132" text-anchor="middle" font-size="9">"AI research is super fun"</text>
+    <text x="34" y="64" text-anchor="end" font-size="10" class="cv" fill="#2c7a4b">close</text>
+    <text x="104" y="104" font-size="10" class="cv" fill="#c2352b">far</text>
+    <text x="10" y="152" font-size="8" fill="#6b7080">embedding space (squashed to 2-D)</text>
+  </svg>
+  <div style="flex: 1;">
+    <div class="lab c-green">What makes an embedding good?</div>
+    <div class="small mt2">The vector <span class="mono">[0.11, 0.02, 0.54]</span> looks nothing like "the cat sits on a mat", so how do we check it? An embedding algorithm is good if <b>more similar texts get closer embeddings</b> (by cosine similarity or similar). The cat sentence should sit closer to the dog sentence than to "AI research is super fun".</div>
+    <div class="small mt4">You can also judge embeddings by how <b>useful</b> they are for your task: classification, topic modeling, recommender systems, RAG. Benchmark covering many tasks: <b>MTEB</b>, Massive Text Embedding Benchmark (Muennighoff et al., 2023).</div>
+    <div class="small mt4"><b>Any data</b> can be embedded: ecommerce tools <b>Criteo</b> and <b>Coveo</b> embed products; <b>Pinterest</b> embeds images, graphs, queries and even users.</div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="lab c-green">Joint (multimodal) embeddings: one space for different kinds of data</div>
+  <div class="small mt2">A newer frontier: put data of different <b>modalities</b> (text, images, audio&hellip;) into one shared <b>joint embedding space</b>, so they can be compared and combined.</div>
+  <div class="row mt4" style="gap: 6pt; align-items: stretch;">
+    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple">CLIP</b> (Radford et al., 2021): text + images; one of the first major ones</div>
+    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple">ULIP</b> (Xue et al., 2022): text + images + 3D point clouds</div>
+    <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple">ImageBind</b> (Girdhar et al., 2023): six modalities, incl. text, images, audio</div>
+  </div>
+  <div class="row mt8" style="gap: 14pt; align-items: flex-start;">
+    <svg class="ill" width="270pt" height="134pt" viewBox="0 0 270 134">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="8" width="62" height="40" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M10 40 L22 26 L32 34 L44 18 L58 40" stroke="#6b7080" stroke-width="1"/>
+        <rect x="2" y="78" width="62" height="40" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="80" y="12" width="56" height="32" rx="5" stroke="#c9701c" stroke-width="1.2" fill="rgba(255,176,90,.25)"/>
+        <rect x="80" y="82" width="56" height="32" rx="5" stroke="#2350a8" stroke-width="1.2" fill="rgba(110,190,255,.25)"/>
+        <path d="M64 28 H78 M64 98 H78" stroke="#1d2742" stroke-width="1.1"/>
+        <path d="M136 28 L168 54 M136 98 L168 74" stroke="#1d2742" stroke-width="1.1"/>
+        <ellipse cx="216" cy="64" rx="50" ry="46" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.15)"/>
+        <circle cx="200" cy="56" r="4.5" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.7)"/>
+        <circle cx="212" cy="62" r="4.5" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.7)"/>
+        <circle cx="236" cy="96" r="4.5" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.7)"/>
+      </g>
+      <text x="33" y="62" text-anchor="middle" font-size="8" fill="#6b7080">image</text>
+      <text x="33" y="94" text-anchor="middle" font-size="8">"a man</text>
+      <text x="33" y="105" text-anchor="middle" font-size="8">fishing"</text>
+      <text x="108" y="26" text-anchor="middle" font-size="8.5">image</text><text x="108" y="37" text-anchor="middle" font-size="8.5">encoder</text>
+      <text x="108" y="96" text-anchor="middle" font-size="8.5">text</text><text x="108" y="107" text-anchor="middle" font-size="8.5">encoder</text>
+      <text x="216" y="12" text-anchor="middle" font-size="9" fill="#6a3d9a">joint space</text>
+      <text x="200" y="46" text-anchor="middle" font-size="8">photo</text>
+      <text x="226" y="70" font-size="8">"a fisherman"</text>
+      <text x="236" y="88" text-anchor="middle" font-size="8">"fashion show"</text>
+      <text x="152" y="128" text-anchor="middle" font-size="10" class="cv" fill="#6a3d9a">training pulls matching pairs together</text>
+    </svg>
+    <div class="small" style="flex: 1;"><b>How CLIP trains:</b> it learns from <b>(image, text)</b> pairs, where the text is a caption or comment for the image. A <b>text encoder</b> turns the text into a text embedding; an <b>image encoder</b> turns the image into an image embedding. Both are projected into the <b>joint embedding space</b>, and training pushes each image's embedding <b>close to its own text's</b>.<br><span class="mt4" style="display: block;">Result: a photo of a man fishing lands near <b>"a fisherman"</b>, far from <b>"fashion show"</b>. This enables <b>text-based image search</b>: type words, get the closest images.</span></div>
+  </div>
+</div>
+
+</div></body></html>

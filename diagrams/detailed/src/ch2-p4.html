@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 4 of 26">
+<h3 style="margin-top: 0;"><span class="n">d)</span> Problem 3: unexpected behaviour in other languages</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>In <b>April 2023</b>, <b>NewsGuard</b> asked <b>ChatGPT-3.5</b> to write misinformation articles about China in English, simplified Chinese and traditional Chinese.</p>
+    <ul class="d">
+      <li>English: it <b>refused 6 out of 7</b> prompts.</li>
+      <li>Both forms of Chinese: it wrote the false claims <b>all 7 times</b>.</li>
+    </ul>
+    <p class="small c-grey" style="margin-top:1pt">Why? Unclear. Perhaps less Chinese (or China-related) data went into pre-training or alignment.</p>
+  </div>
+  <svg class="ill" width="170pt" height="78pt" viewBox="0 0 170 78">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="16" width="74" height="44" rx="6" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.18)"/>
+      <rect x="92" y="16" width="74" height="44" rx="6" stroke="#c2352b" stroke-width="1.3" fill="rgba(255,140,185,.18)"/>
+    </g>
+    <text x="41" y="11" text-anchor="middle" font-size="9.5">English</text>
+    <text x="129" y="11" text-anchor="middle" font-size="9.5">Chinese</text>
+    <text x="41" y="38" text-anchor="middle" font-size="12" fill="#2c7a4b">refused</text>
+    <text x="41" y="53" text-anchor="middle" font-size="11" fill="#2c7a4b">6 / 7</text>
+    <text x="129" y="38" text-anchor="middle" font-size="12" fill="#c2352b">complied</text>
+    <text x="129" y="53" text-anchor="middle" font-size="11" fill="#c2352b">7 / 7</text>
+    <text x="85" y="74" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">same request, different safety</text>
+  </svg>
+</div>
+
+<h3><span class="n">e)</span> Problem 4: slower and more expensive</h3>
+<p>A model's <b>latency</b> (waiting time) and <b>cost</b> grow with the number of <b>tokens</b> in the input and output, and tokenizers are far more efficient for some languages, so others need <b>many more tokens</b> for the same meaning.</p>
+<div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p><b>MASSIVE</b> is a dataset of <b>one million short texts</b> translated into <b>52 languages</b>. Yennie Jun measured GPT-4's tokens for the same meaning:</p>
+    <table class="h mt2" style="width: 220pt;">
+      <tr><th>Language</th><th>median tokens</th></tr>
+      <tr><td>English</td><td><b>7</b></td></tr>
+      <tr><td>Hindi</td><td><b>32</b></td></tr>
+      <tr><td>Burmese</td><td><b class="c-red">72</b> &nbsp;(&asymp; 10&times; English)</td></tr>
+    </table>
+  </div>
+  <div class="eg small" data-box="green" data-dash style="width: 218pt; margin-top: 0;"><span class="lbl">So what?</span> If each token takes the same time to generate, GPT-4 is about <b>10&times; slower in Burmese</b> for the same content. With an API that charges per token, it is also <b>10&times; more expensive</b>.</div>
+</div>
+
+<h3><span class="n">f)</span> The response: models focused on one language</h3>
+<div class="row mt2" style="gap: 8pt; flex-wrap: wrap;">
+  <div class="box small" data-box="red" style="flex: 2.3;"><b class="c-red">Chinese</b> (most active): ChatGLM, YAYI, Llama-Chinese</div>
+  <div class="box small" data-box="blue" style="flex: 1;"><b class="c-blue">French</b>: CroissantLLM</div>
+  <div class="box small" data-box="orange" style="flex: 1;"><b class="c-orange">Vietnamese</b>: PhoGPT</div>
+  <div class="box small" data-box="green" style="flex: 0.7;"><b class="c-green">Arabic</b>: Jais</div>
+</div>
+
+<h2 class="mt8"><span class="n">1.2</span> <span class="c-blue ul" data-u="blue">Domain-Specific Models</span></h2>
+<p>A <span class="kw hl">domain</span> is a field or subject area. General-purpose models like <b>Gemini, GPTs and Llamas</b> do very well on many domains (coding, law, science, business, sports, environmental science), largely <b>because those domains are in their training data</b>. The Washington Post's 2023 analysis showed the mix of domains in C4, with one caveat: it only shows the categories that <b>are</b> there, not the ones that are <b>missing</b>.</p>
+
+<h3><span class="n">a)</span> Vision data: read the domains off the benchmarks</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>There are few analyses of domains in image data (images are harder to categorize than text, where keywords help). But you can <b>infer what a model knows from its benchmark scores</b>.</p>
+    <p class="small mt4"><b>CLIP</b> (OpenAI) and <b>Open CLIP</b>, same architecture (ViT-B/32), score very differently on cars and traffic signs: a hint that their training data differs. And these few categories are a tiny slice of the world.</p>
+  </div>
+  <table class="h" style="width: 238pt;">
+    <tr><th>Dataset (accuracy %)</th><th>CLIP</th><th>Open CLIP</th></tr>
+    <tr><td>ImageNet</td><td>63.2</td><td>62.9</td></tr>
+    <tr><td>ImageNet v2</td><td>&ndash;</td><td>62.6</td></tr>
+    <tr><td>Birdsnap</td><td>37.8</td><td><b>46.0</b></td></tr>
+    <tr><td>Country211</td><td><b>17.8</b></td><td>14.8</td></tr>
+    <tr><td>Oxford 102 Flower</td><td>66.7</td><td>66.0</td></tr>
+    <tr><td>German Traffic Sign</td><td>32.2</td><td><b>42.0</b></td></tr>
+    <tr><td>Stanford Cars</td><td>59.4</td><td><b class="c-green">79.3</b></td></tr>
+    <tr><td>UCF101</td><td>64.5</td><td>63.1</td></tr>
+  </table>
+</div>
+
+<h3><span class="n">b)</span> Where general models fall short</h3>
+<p>General models are unlikely to do well on <b>domain-specific tasks they never saw in training</b>, especially when the data <b>isn't on the public internet</b>:</p>
+<div class="grid mt4" style="grid-template-columns: 1fr 1fr; gap: 10pt;">
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.14)"><b class="c-purple">Drug discovery</b>: needs protein, DNA and RNA data, which come in special formats and are <b>expensive to collect</b>.</div>
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.14)"><b class="c-purple">Cancer screening</b>: needs X-ray and fMRI (functional magnetic resonance imaging) scans, which are hard to get because of <b>privacy</b>.</div>
+</div>
+</div></body></html>

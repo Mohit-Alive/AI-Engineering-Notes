@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 4 of 21">
+
+<div class="box" data-box="red" data-fill="rgba(255,140,185,.10)">
+  <span class="lbl warn">Watch the words: "prompt" vs "context"</span>
+  <p class="small mt2">People use these two words in different ways, which gets confusing:</p>
+  <table class="h mt2">
+    <tr><th>Who</th><th>What "context" means there</th></tr>
+    <tr><td style="width: 140pt;">GPT-3 paper (2020)</td><td>the <b>entire input</b> to the model, so context = prompt</td></tr>
+    <tr><td>Some people on the author's Discord</td><td><b>part</b> of the prompt: the information the model needs to do what the prompt asks</td></tr>
+    <tr><td>Google's PaLM 2 docs</td><td>how the model should respond all through a chat (words, topics, style), so context = <b>task description</b></td></tr>
+  </table>
+  <p class="small mt4"><b>In this book:</b> <span class="hl">prompt = the whole input</span> to the model; <span class="hl" data-h="g">context = the information given to the model so it can do the task</span>.</p>
+</div>
+
+<div class="sec">
+  <h2 class="c-blue ul" data-u="blue">3. System prompt and user prompt</h2>
+  <p>Many model APIs let you split a prompt into two pieces:</p>
+  <div class="row mt4" style="gap: 12pt; align-items: stretch;">
+    <div id="sysp" class="box" data-box="green" data-fill="rgba(120,222,130,.16)" style="flex: 1;">
+      <b class="c-green">System prompt</b> = the <b>task description</b><br>
+      <span class="small">usually written by the <b>application developer</b>: the role, the rules, the style</span>
+    </div>
+    <div id="usrp" class="box" data-box="purple" data-fill="rgba(180,150,230,.16)" style="flex: 1;">
+      <b class="c-purple">User prompt</b> = the <b>task</b><br>
+      <span class="small">usually written by the <b>end user</b>: their question, plus any files they upload</span>
+    </div>
+  </div>
+  <p class="mt4"><span class="lbl think">Think of it like&hellip;</span> a restaurant. The <b>system prompt</b> is the training the manager gives a waiter before the shift ("be polite, recommend the soup"). The <b>user prompt</b> is what each customer actually orders.</p>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">3.1 Worked example: a property-disclosure chatbot</h3>
+  <p class="small">A buyer uploads a property disclosure (a document listing the home's known problems) and asks things like "How old is the roof?" You want the bot to act like a <b>real estate agent</b>. The role goes in the system prompt; the document and the question go in the user prompt.</p>
+  <div class="row mt4" style="gap: 12pt; align-items: stretch;">
+    <div class="code" style="flex: 1.15;">
+      <span class="cav c-green" style="font-size: 13pt; font-weight: 700;">System prompt</span><br>
+      <span class="s">You're an experienced real estate agent. Read each disclosure carefully, assess the property's condition fairly, and help your buyer see its risks and opportunities. Answer each question briefly and professionally.</span>
+    </div>
+    <div class="code" style="flex: 1;">
+      <span class="cav c-purple" style="font-size: 13pt; font-weight: 700;">User prompt</span><br>
+      <span class="u">Context: [disclosure.pdf]<br>Question: Summarize the noise complaints, if any, about this property.<br>Answer:</span>
+    </div>
+  </div>
+  <ul class="d small mt4">
+    <li>Almost every generative AI app, <b>ChatGPT</b> included, has a system prompt.</li>
+    <li>You can also move instructions around (everything in the system prompt, or everything in the user prompt) and test which layout works best.</li>
+  </ul>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">3.2 Chat templates: how the two pieces become one</h3>
+  <p>The model doesn't really see two pieces. It joins them into <b>one</b> input, following a fixed pattern called its <span class="kw hl">chat template</span>. Example: the <b>Llama 2 chat</b> template.</p>
+  <div class="row mt4" style="gap: 10pt; align-items: center;">
+    <div class="code" style="flex: 1;">
+      <span class="cav c-red" style="font-size: 12.5pt; font-weight: 700;">Llama 2 template</span><br>
+      <span class="t">&lt;s&gt;[INST] &lt;&lt;SYS&gt;&gt;</span><br>
+      <span class="s">{{ system_prompt }}</span><br>
+      <span class="t">&lt;&lt;/SYS&gt;&gt;</span><br>
+      <span class="u">{{ user_message }}</span> <span class="t">[/INST]</span>
+    </div>
+    <svg class="ill" width="46pt" height="40pt" viewBox="0 0 46 40">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 24 H40 M33 18 L41 24 L33 30" stroke="#c2352b" stroke-width="1.4"/>
+      </g>
+      <text x="22" y="12" text-anchor="middle" font-size="10" class="cv" fill="#c2352b">fill in</text>
+    </svg>
+    <div class="code" style="flex: 1;">
+      <span class="cav c-red" style="font-size: 12.5pt; font-weight: 700;">Final prompt the model gets</span><br>
+      <span class="t">&lt;s&gt;[INST] &lt;&lt;SYS&gt;&gt;</span><br>
+      <span class="s">Translate the text below into French</span><br>
+      <span class="t">&lt;&lt;/SYS&gt;&gt;</span><br>
+      <span class="u">How are you?</span> <span class="t">[/INST]</span>
+    </div>
+  </div>
+  <p class="small mt4">Filled with system = <i>"Translate the text below into French"</i> and user = <i>"How are you?"</i>. The grey bits are <b>special markers</b> that show where each part starts and ends. The <b>model's developers</b> define the template; you find it in the model's documentation.</p>
+  <p class="mt6"><b>Templates differ between models, and even between versions of one model.</b> For <b>Llama 3 chat</b>, Meta changed it to:</p>
+  <div class="code mt2"><span class="t">&lt;|begin_of_text|&gt;</span><span class="t">&lt;|start_header_id|&gt;</span>system<span class="t">&lt;|end_header_id|&gt;</span> <span class="s">{{ system_prompt }}</span><span class="t">&lt;|eot_id|&gt;</span><br><span class="t">&lt;|start_header_id|&gt;</span>user<span class="t">&lt;|end_header_id|&gt;</span> <span class="u">{{ user_message }}</span><span class="t">&lt;|eot_id|&gt;</span> <span class="t">&lt;|start_header_id|&gt;</span>assistant<span class="t">&lt;|end_header_id|&gt;</span></div>
+  <p class="small mt2">Each span between <span class="mono">&lt;|</span> and <span class="mono">|&gt;</span>, like <span class="mono">&lt;|begin_of_text|&gt;</span>, is read by the model as a <span class="hl">single token</span>.</p>
+</div>
+
+</div></body></html>

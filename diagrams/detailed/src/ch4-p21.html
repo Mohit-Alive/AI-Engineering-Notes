@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 21 of 27"><div class="content">
+
+<div class="lbl c-green" style="font-size: 16pt;">Part 3 &middot; Evaluation pipeline</div>
+<h2 class="ul" data-u="green"><span class="n">10.</span> Design your evaluation pipeline</h2>
+<p>An <span class="hl kw" data-h="g">evaluation pipeline</span> = a repeatable process that scores your app's outputs, so you can <b>tell good outcomes from bad</b>, and keep doing it as the app changes. An app's success often depends on exactly this. This section is about <b>open-ended tasks</b>; close-ended ones are easier and follow the same steps.</p>
+<div class="think">a factory's quality-control line: checks at each station, a clear rulebook for "pass" and "fail", and the same rules every day so this week can be compared with last week.</div>
+
+<div class="mt8" style="display: flex; gap: 14pt; align-items: stretch;">
+  <div class="box small center" data-box="green" data-fill="rgba(120,222,130,.14)" id="st1" style="flex: 1;"><b class="c-green">Step 1</b><br>evaluate <b>all components</b></div>
+  <div class="box small center" data-box="green" data-fill="rgba(120,222,130,.14)" id="st2" style="flex: 1;"><b class="c-green">Step 2</b><br>write an <b>evaluation guideline</b></div>
+  <div class="box small center" data-box="green" data-fill="rgba(120,222,130,.14)" id="st3" style="flex: 1;"><b class="c-green">Step 3</b><br>choose <b>methods and data</b></div>
+  <div class="box small center" data-box="orange" data-fill="rgba(255,176,90,.14)" id="st4" style="flex: 1;"><b class="c-orange">Then</b><br>evaluate the pipeline, <b>iterate</b></div>
+</div>
+<i class="arr" data-from="st1" data-to="st2" data-pad="1"></i><i class="arr" data-from="st2" data-to="st3" data-pad="1"></i><i class="arr" data-from="st3" data-to="st4" data-pad="1"></i>
+
+<h3 class="c-green sec" style="font-size: 15pt;">Step 1. Evaluate all components in a system</h3>
+<p style="margin-top: 0;">Real apps have <b>many components</b>, and a task may take <b>many turns</b>. Evaluation can happen <b>per task</b>, <b>per turn</b> and <b>per intermediate output</b>. Evaluate the <b>end-to-end output</b> <i>and</i> <b>each component's output</b> on its own, or you won't know <b>where</b> it fails.</p>
+
+<div class="cols mt6" style="align-items: center;">
+  <svg class="ill" style="flex: 1.25;" width="100%" height="112pt" viewBox="0 0 240 112">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 14 H40 L52 26 V72 H6 Z" stroke="#1d2742" stroke-width="1.2" fill="#fff"/>
+      <path d="M54 44 H74 M69 40 L75 44 L69 48" stroke="#1d2742" stroke-width="1.1"/>
+      <rect x="78" y="26" width="62" height="36" rx="5" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.18)"/>
+      <path d="M140 44 H158 M153 40 L159 44 L153 48" stroke="#1d2742" stroke-width="1.1"/>
+      <rect x="162" y="26" width="74" height="36" rx="5" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.18)"/>
+      <path d="M109 64 V80 M199 64 V80" stroke="#2c7a4b" stroke-width="1" stroke-dasharray="3 2"/>
+    </g>
+    <text x="27" y="40" font-size="8.5" text-anchor="middle">resume</text>
+    <text x="27" y="52" font-size="8.5" text-anchor="middle">PDF</text>
+    <text x="109" y="41" font-size="9" text-anchor="middle" fill="#2350a8">1. PDF &rarr;</text>
+    <text x="109" y="53" font-size="9" text-anchor="middle" fill="#2350a8">text</text>
+    <text x="199" y="41" font-size="9" text-anchor="middle" fill="#6a3d9a">2. text &rarr;</text>
+    <text x="199" y="53" font-size="9" text-anchor="middle" fill="#6a3d9a">current employer</text>
+    <text x="109" y="92" font-size="9" text-anchor="middle" fill="#2c7a4b">check: similarity</text>
+    <text x="109" y="103" font-size="9" text-anchor="middle" fill="#2c7a4b">to true text</text>
+    <text x="199" y="92" font-size="9" text-anchor="middle" fill="#2c7a4b">check: accuracy</text>
+    <text x="199" y="103" font-size="9" text-anchor="middle" fill="#2c7a4b">(given good text)</text>
+  </svg>
+  <div style="flex: 1;">
+    <span class="lbl c-green">Example from the book</span>
+    <p style="margin-top: 1pt;">Extract a person's <b>current employer</b> from their resume PDF, in 2 steps. A wrong answer could come from <b>either step</b>. Score step 1 by <b>similarity</b> between extracted and ground-truth text; score step 2 by <b>accuracy</b>, given correctly extracted text.</p>
+  </div>
+</div>
+
+<h3 class="c-green sec">Turn-based vs task-based evaluation</h3>
+<p style="margin-top: 0;">A <span class="kw">turn</span> is one exchange; it may contain several internal steps and messages and still count as one turn. Chat apps often need several turns for one task: you ask a model to debug failing Python code; it first asks for your hardware or Python version, and only then helps.</p>
+<div class="cols mt4" style="align-items: stretch;">
+  <div class="box" data-box="blue" data-fill="rgba(110,190,255,.08)"><b class="c-blue">Turn-based evaluation</b><br>judges the <b>quality of each output</b>: is this one reply relevant, correct, safe? A turn can hide several internal steps (e.g. retrieve, call a tool, write the reply) and still be scored as one output. Easier to set up, but a run of decent replies can still fail to solve the user's problem.</div>
+  <div class="box" data-box="green" data-fill="rgba(120,222,130,.08)"><b class="c-green">Task-based evaluation</b><br>did the system <b>complete the task</b>? In <b>how many turns</b>? Fixing a bug in 2 turns vs 20 is a big difference. <b>More important</b> (it's what users care about), but <b>task boundaries</b> are hard to find: is a new message a follow-up or a new task?</div>
+</div>
+
+<div class="cols sec" style="align-items: center;">
+  <div style="flex: 1.2;">
+    <span class="lbl c-green">Task-based example: <span class="kw">twenty_questions</span></span>
+    <p style="margin-top: 2pt;">A <b>BIG-bench</b> task based on the game Twenty Questions. One copy of the model (<b>Alice</b>) picks a concept (apple, car&hellip;); another (<b>Bob</b>) asks yes/no questions to guess it. Score = <b>did Bob guess it</b>, and <b>in how many questions</b>.</p>
+  </div>
+  <div class="box small" data-box="ink" data-fill="#fff" style="flex: 1;">
+    <div><b class="c-blue">Bob:</b> Is it an animal? &nbsp;<b class="c-purple">Alice:</b> No.</div>
+    <div><b class="c-blue">Bob:</b> A plant? &nbsp;<b class="c-purple">Alice:</b> Yes.</div>
+    <div><b class="c-blue">Bob:</b> Grows in the ocean? &nbsp;<b class="c-purple">Alice:</b> No.</div>
+    <div><b class="c-blue">Bob:</b> Grows on a tree? &nbsp;<b class="c-purple">Alice:</b> Yes.</div>
+    <div><b class="c-blue">Bob:</b> Is it an apple? &nbsp;<b class="c-green">correct, task done in 5 questions</b></div>
+    <div class="tiny c-grey">(paraphrased from BIG-bench's repository)</div>
+  </div>
+</div>
+
+<h3 class="c-green sec" style="font-size: 15pt;">Step 2. Create an evaluation guideline</h3>
+<p style="margin-top: 0;">The <span class="hl" data-h="g"><b>most important step</b></span>. An ambiguous guideline gives <b>ambiguous, misleading scores</b>. If you don't know what a bad response looks like, you can't catch one.</p>
+<ul class="d">
+  <li>Define what the app <b>should</b> do <b>and what it shouldn't</b>. Should a support chatbot answer questions about an <b>upcoming election</b>? If not, define which inputs are <b>out of scope</b>, how to <b>detect</b> them, and how to <b>respond</b>.</li>
+</ul>
+
+</div></div></body></html>

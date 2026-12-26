@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+table.f td:first-child { width: 120pt; }
+table.uc td:first-child { white-space: nowrap; font-weight: 700; }
+table.ex td:last-child { text-align: right; white-space: nowrap; }
+table.nw td:first-child, table.nw th:first-child { white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 20 of 23">
+
+<h3 class="t c-red" style="font-size: 19pt;">4.4 &nbsp;The application development layer</h3>
+<p class="small">With traditional ML, teams built apps on their <b>own</b> models, so <b>model quality</b> set them apart. With foundation models, many teams use the <b>same</b> models, so the difference must come from <b>application development</b>. Its jobs: <b>evaluation</b>, <b>prompt engineering</b> (with context construction) and the <b>AI interface</b>.</p>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <div><b class="hl" data-h="p">Evaluation</b>: checking how well the model or app works, to <b>reduce risks</b> and <b>find opportunities</b>.</div>
+    <p class="small mt2">Needed all through adaptation: to <b>pick models</b>, <b>benchmark progress</b>, decide if the app is <b>ready to deploy</b>, and <b>spot problems and improvements</b> in production. It was always important, but it matters <b>more</b> now, for two reasons (Ch 3 goes deeper):</p>
+    <ul class="d small mt2">
+      <li><b>Open-ended outputs.</b> In close-ended tasks like fraud detection there is an expected <b>ground truth</b> (correct answer) to compare with. A chatbot has so many possible good replies that you can't list them all.</li>
+      <li><b>So many adaptation techniques.</b> A system that does poorly with one technique may do much better with another.</li>
+    </ul>
+    <p class="think mt4">Think of grading a math test (one right answer, easy to mark) versus grading an essay (many good answers, hard to mark). Foundation models mostly write essays.</p>
+  </div>
+  <div class="box small" data-box="red" data-fill="#fdf0ee" style="width: 232pt;">
+    <b class="c-red">Case: the Gemini launch (Dec 2023)</b><br>Google said Gemini beat ChatGPT on the <b>MMLU</b> benchmark. But Gemini was tested with a prompt technique called <b>CoT@32</b> (shown <b>32 examples</b>), while ChatGPT (GPT-4) got only <b>5 examples</b>. With 5 examples each, <b>GPT-4 won</b>.
+    <table class="h mt4">
+      <tr><th>MMLU</th><th>5-shot</th><th>CoT@N</th></tr>
+      <tr><td>Gemini Ultra</td><td>83.7%</td><td><b>90.04%</b> (@32)</td></tr>
+      <tr><td>Gemini Pro</td><td>71.8%</td><td>79.13% (@8)</td></tr>
+      <tr><td>GPT-4</td><td><b>86.4%</b> (reported)</td><td>87.29% (@32, via API)</td></tr>
+      <tr><td>GPT-3.5</td><td>70%</td><td>&ndash;</td></tr>
+    </table>
+    <div class="tiny mt2"><b>5-shot</b> = the prompt includes 5 worked examples.</div>
+  </div>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <div><b class="hl" data-h="y">Prompt engineering</b>: getting the model to behave the way you want <b>from the input alone</b>, without changing its weights.</div>
+    <p class="small mt2">The Gemini story shows its power: just by changing the prompting technique, Gemini Ultra's MMLU score went from <b>83.7% to 90.04%</b>. The right instructions can make a model do your task in the <b>format you choose</b>.</p>
+    <ul class="d small mt2">
+      <li>It's not only telling the model what to do: it's also giving it the needed <b>context</b> and <b>tools</b>. This is <b class="hl" data-h="g">context construction</b> (RAG and agents live here).</li>
+      <li>For complex tasks with long context, the model may need a <b>memory management system</b> to keep track of its history.</li>
+      <li>Prompt engineering is Ch 5; context construction is Ch 6.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="220pt" height="150pt" viewBox="0 0 220 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="6" width="120" height="126" rx="5" stroke="#c9701c" stroke-width="1.4" fill="#fffaf0"/>
+      <rect x="12" y="16" width="104" height="24" rx="3" stroke="#c9701c" stroke-width="1.1" fill="#fff3a6"/>
+      <rect x="12" y="46" width="104" height="24" rx="3" stroke="#2350a8" stroke-width="1.1" fill="#dcefff"/>
+      <rect x="12" y="76" width="104" height="24" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="#dcf5d9"/>
+      <rect x="12" y="106" width="104" height="20" rx="3" stroke="#6a3d9a" stroke-width="1.1" fill="#f1e9fa"/>
+      <path d="M128 68 H156 M150 63 L157 68 L150 73" stroke="#1d2742" stroke-width="1.4"/>
+      <rect x="162" y="46" width="54" height="44" rx="8" stroke="#1d2742" stroke-width="1.4" fill="#e7f0fc"/>
+    </g>
+    <text x="64" y="32" text-anchor="middle" font-size="10">instructions</text>
+    <text x="64" y="62" text-anchor="middle" font-size="10">context (e.g. RAG docs)</text>
+    <text x="64" y="92" text-anchor="middle" font-size="10">tools the model can use</text>
+    <text x="64" y="120" text-anchor="middle" font-size="10">memory / history</text>
+    <text x="189" y="72" text-anchor="middle" font-size="10.5">model</text>
+    <text x="64" y="146" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">what goes into a modern prompt</text>
+  </svg>
+</div>
+
+<div class="sec">
+  <div><b class="hl" data-h="b">AI interface</b>: the way end users interact with your AI app.</div>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div class="small" style="flex: 1;">
+      <b>Before:</b> only organizations that could build models could build AI apps, usually <b>embedded</b> in their own products: fraud detection inside <b>Stripe, Venmo, PayPal</b>; recommender systems inside <b>Netflix, TikTok, Spotify</b>.<br>
+      <b>Now:</b> anyone can build. Apps can be <b>standalone</b> (<b>ChatGPT</b>, <b>Perplexity</b>) or <b>embedded</b> in other products, even other people's: <b>GitHub Copilot</b> as a VSCode plug-in, <b>Grammarly</b> as a browser extension for Google Docs, <b>Midjourney</b> via its web app or inside <b>Discord</b>.
+    </div>
+    <ul class="d small" style="width: 238pt;">
+      <li>standalone <b>web, desktop, mobile</b> apps</li>
+      <li><b>browser extensions</b> to query AI while browsing</li>
+      <li><b>chatbots</b> inside Slack, Discord, WeChat, WhatsApp</li>
+      <li><b>plug-ins and add-ons</b> through product APIs (VSCode, Shopify, Microsoft 365); agents can use these APIs too (Ch 6)</li>
+      <li>beyond chat: <b>voice</b> (voice assistants) and <b>embodied</b> (AR/VR, augmented and virtual reality)</li>
+    </ul>
+  </div>
+  <p class="small mt2"><b>Feedback:</b> chat makes it <b>easy for users to give feedback</b> in plain language, but that feedback is <b>harder to extract</b> (Ch 10). Common tools for AI web apps: Streamlit, Gradio, Plotly Dash.</p>
+</div>
+
+<table class="h mt4 nw">
+  <tr><th>app development job</th><th>with traditional ML</th><th>with foundation models</th></tr>
+  <tr><td><b>AI interface</b></td><td>less important</td><td><b>important</b></td></tr>
+  <tr><td><b>Prompt engineering</b></td><td>not applicable</td><td><b>important</b></td></tr>
+  <tr><td><b>Evaluation</b></td><td>important</td><td><b>more important</b></td></tr>
+</table>
+
+</div></body></html>

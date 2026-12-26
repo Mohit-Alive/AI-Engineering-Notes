@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier type than the revision sheets */
+.page { font-size: 11.5pt; line-height: 1.3; padding: 24pt 24pt 26pt 50pt; }
+h2 { font-size: 23pt; margin-bottom: 1pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.5pt; margin-top: 6pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.small { font-size: 10.3pt; line-height: 1.25; }
+.tiny { font-size: 9.3pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14pt; line-height: 1; }
+.think { font-family: "Caveat"; font-size: 14.5pt; line-height: 1.08; color: var(--purple); margin-top: 3pt; }
+.think::before { content: "Think of it like: "; font-weight: 700; }
+.why { margin-top: 4pt; }
+.why::before { content: "Why it matters: "; font-family: "Caveat"; font-weight: 700; font-size: 14pt; color: var(--red); }
+.eg { margin-top: 5pt; padding: 5pt 8pt; }
+.kw { font-weight: 700; }
+.sec { margin-top: 10pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 18pt; }
+ol.n li { margin-top: 2pt; }
+table.h th { font-size: 13.5pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.24; padding: 2pt 5pt; }
+table.h.big td { font-size: 11pt; }
+svg.ill text { font-family: "Patrick Hand"; }
+.cols { display: flex; gap: 14pt; align-items: flex-start; }
+.cols > * { flex: 1; min-width: 0; }
+.sticky { font-size: 10.8pt; line-height: 1.25; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 4 notes / page 14 of 27"><div class="content">
+
+<ul class="d" style="margin-top: 0;">
+  <li>The author's experience: one model's accuracy sat around <b>20%</b> for the first prompts, then jumped to <b>70%</b> after she <b>split the task into two steps</b>. Another stayed unusable after <b>weeks of tweaking</b>, and she gave up on it.</li>
+  <li>The same attribute can be either: <b>latency</b> is <b>soft</b> if you can access and optimize the model yourself, <b>hard</b> if someone else hosts it.</li>
+</ul>
+
+<h3 class="c-purple sec" style="font-size: 15pt;"><span class="n">7.2</span> The model selection workflow (four steps)</h3>
+<div class="think">hiring. First drop applicants who fail the must-haves (visa, location), then shortlist from CVs, then interview the shortlist with your own questions, then keep reviewing the person after they start.</div>
+
+<div class="mt8" style="display: flex; gap: 14pt; align-items: stretch;">
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.12)" id="w1" style="flex: 1;"><b class="c-purple">1. Filter by hard attributes</b><br>drop models that break your rules: license, privacy, <b>API vs self-host</b>. Depends heavily on <b>your internal policies</b>.</div>
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.12)" id="w2" style="flex: 1;"><b class="c-purple">2. Public evaluation</b><br>use <b>benchmark scores</b> and <b>leaderboard rankings</b> to narrow down to promising models, balancing quality, latency and cost.</div>
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.12)" id="w3" style="flex: 1;"><b class="c-purple">3. Private evaluation</b><br>run experiments with <b>your own evaluation pipeline</b> (your prompts, your metrics) to find the best model, again balancing all objectives.</div>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.12)" id="w4" style="flex: 1;"><b class="c-green">4. Monitoring</b><br>keep watching the model <b>in production</b> to catch failures and collect <b>feedback</b> to improve the app (Ch 10).</div>
+</div>
+<i class="arr" data-from="w1" data-to="w2" data-pad="1"></i><i class="arr" data-from="w2" data-to="w3" data-pad="1"></i><i class="arr" data-from="w3" data-to="w4" data-pad="1"></i>
+
+<div class="cols mt8" style="align-items: center;">
+  <svg class="ill" style="flex: 1;" width="100%" height="130pt" viewBox="0 0 200 130">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 8 H190 L130 60 V96 H70 V60 Z" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.12)"/>
+      <path d="M38 32 H162" stroke="#6a3d9a" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M70 60 H130" stroke="#6a3d9a" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M70 78 H130" stroke="#6a3d9a" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M100 96 V114 M95 108 L100 115 L105 108" stroke="#2c7a4b" stroke-width="1.3"/>
+      <path d="M180 92 Q196 50 176 16" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="4 3"/>
+      <path d="M172 24 L176 15 L184 21" stroke="#c2352b" stroke-width="1.1"/>
+    </g>
+    <text x="100" y="24" font-size="9" text-anchor="middle">hundreds of models</text>
+    <text x="100" y="48" font-size="9" text-anchor="middle">pass hard filters</text>
+    <text x="100" y="72" font-size="8.5" text-anchor="middle">shortlist</text>
+    <text x="100" y="90" font-size="8.5" text-anchor="middle">tested privately</text>
+    <text x="100" y="126" font-size="9.5" text-anchor="middle" fill="#2c7a4b">deployed + monitored</text>
+    <text x="150" y="108" font-size="10" class="cv" fill="#c2352b">go back</text>
+    <text x="150" y="119" font-size="10" class="cv" fill="#c2352b">if needed</text>
+  </svg>
+  <div style="flex: 1.3;">
+    <p style="margin-top: 0;">The steps are <span class="hl" data-h="p"><b>iterative</b></span>: new information can change an earlier decision.</p>
+    <div class="eg small" data-box="green" data-dash><span class="lbl c-green">Example from the book</span><br>You plan to <b>host open source models</b>. After public and private evaluation you find no open model reaches the quality you need &rarr; you <b>switch to commercial APIs</b> (back to step 1).</div>
+  </div>
+</div>
+
+<h2 class="sec ul" data-u="purple"><span class="n">8.</span> Model build vs buy</h2>
+<p style="margin-top: 0;">"Build or buy?" is an evergreen question for any technology. Most companies won't train a foundation model from scratch, so here it means: <span class="hl" data-h="p"><b>use a commercial model API, or host an open source model yourself?</b></span> The answer can shrink your list of candidate models a lot.</p>
+<div class="cols mt6" style="align-items: stretch;">
+  <div class="box" data-box="blue" data-fill="rgba(110,190,255,.10)"><b class="c-blue">Buy = model API</b><br>send your request to someone else's hosted model (e.g. OpenAI, Anthropic), pay per use.</div>
+  <div class="box" data-box="green" data-fill="rgba(120,222,130,.10)"><b class="c-green">"Build" = self-host</b><br>download open weights and run them on your own machines (or a private deployment you control).</div>
+</div>
+
+<h3 class="c-purple sec" style="font-size: 15pt;"><span class="n">8.1</span> Open source, open weight, and model licenses</h3>
+<p style="margin-top: 0;">The term <span class="kw">open source model</span> is contentious.</p>
+<ul class="d">
+  <li><b>Originally</b>: any model people can <b>download and use</b>. For many use cases that's enough.</li>
+  <li><b>Some argue</b>: a model's performance depends mostly on its <b>training data</b>, so it's only truly open if that data is public too.</li>
+  <li><b>Open data</b> allows more: <b>retraining</b> from scratch with changes to architecture, training process or data; <b>understanding</b> the model; and <b>auditing</b> (e.g. checking it wasn't trained on compromised or illegally obtained data).</li>
+</ul>
+
+<div class="cols mt6" style="align-items: center;">
+  <table class="h big" style="flex: 1.5;">
+    <tr><th>Term</th><th>Weights public?</th><th>Training data public?</th></tr>
+    <tr><td><b class="c-blue">open weight</b></td><td class="c-green">yes</td><td class="c-red">no</td></tr>
+    <tr><td><b class="c-green">open model</b></td><td class="c-green">yes</td><td class="c-green">yes</td></tr>
+  </table>
+  <svg class="ill" style="flex: 1;" width="100%" height="74pt" viewBox="0 0 180 84">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="22" width="70" height="48" rx="6" stroke="#2350a8" stroke-width="1.3"/>
+      <path d="M20 22 V14 Q41 2 62 14 V22" stroke="#2350a8" stroke-width="1.3"/>
+      <rect x="100" y="22" width="70" height="48" rx="6" stroke="#2c7a4b" stroke-width="1.3"/>
+      <path d="M114 22 V14 Q135 2 156 14 V18" stroke="#2c7a4b" stroke-width="1.3"/>
+    </g>
+    <text x="41" y="42" font-size="9" text-anchor="middle">weights &#10003;</text>
+    <text x="41" y="56" font-size="9" text-anchor="middle" fill="#c2352b">data: locked</text>
+    <text x="135" y="42" font-size="9" text-anchor="middle">weights &#10003;</text>
+    <text x="135" y="56" font-size="9" text-anchor="middle" fill="#2c7a4b">data &#10003;</text>
+    <text x="41" y="82" font-size="9.5" text-anchor="middle" class="cv" fill="#2350a8">open weight</text>
+    <text x="135" y="82" font-size="9.5" text-anchor="middle" class="cv" fill="#2c7a4b">open model</text>
+  </svg>
+</div>
+
+</div></div></body></html>

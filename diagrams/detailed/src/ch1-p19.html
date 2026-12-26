@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+table.f td:first-child { width: 120pt; }
+table.uc td:first-child { white-space: nowrap; font-weight: 700; }
+table.ex td:last-child { text-align: right; white-space: nowrap; }
+table.nw td:first-child, table.nw th:first-child { white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 19 of 23">
+
+<div class="box" data-box="purple" data-fill="#f7f2fc">
+  <div class="lbl c-purple" style="font-size: 16pt;">Training, pre-training, finetuning, post-training: what's the difference?</div>
+  <p class="small mt2"><b>Training always changes model weights, but not every weight change is training.</b> Example: <b class="hl" data-h="p">quantization</b>, lowering the <b>precision</b> of the weights (e.g. storing each number with fewer digits to save memory), changes the weights but is <b>not</b> training. "Training" is often used loosely for the three phases below:</p>
+  <table class="h mt4">
+    <tr><th>term</th><th>meaning</th><th>details</th></tr>
+    <tr><td><b class="hl" data-h="b">Pre-training</b></td><td>training <b>from scratch</b>: weights start <b>random</b></td><td>for LLMs, usually <b>text completion</b>. By far the most resource-hungry step: for <b>InstructGPT</b>, pre-training took up to <b>98%</b> of all compute and data. Slow, and one small mistake can cost a fortune and set a project back, so it's an art few practice, and those experts are in high demand</td></tr>
+    <tr><td><b class="hl" data-h="g">Finetuning</b></td><td><b>continuing</b> to train an already-trained model</td><td>the model already knows a lot from pre-training, so it needs <b>fewer resources</b> (data, compute)</td></tr>
+    <tr><td><b class="hl" data-h="o">Post-training</b></td><td>training <b>after pre-training</b>; conceptually the <b>same</b> as finetuning</td><td>the words hint at <b>who</b> does it: <b>model developers</b> post-train (e.g. OpenAI making a model follow instructions before release); <b>application developers</b> finetune (e.g. you adapting an OpenAI model to your needs)</td></tr>
+  </table>
+  <svg class="ill mt4" width="490pt" height="50pt" viewBox="0 0 490 50">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="8" width="230" height="24" rx="4" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.35)"/>
+      <rect x="240" y="8" width="70" height="24" rx="4" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.35)"/>
+      <rect x="316" y="8" width="60" height="24" rx="4" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.35)"/>
+      <path d="M380 20 H404 M398 15 L405 20 L398 25" stroke="#1d2742" stroke-width="1.3"/>
+    </g>
+    <text x="119" y="24" text-anchor="middle" font-size="10.5">pre-training (random start, huge cost)</text>
+    <text x="275" y="24" text-anchor="middle" font-size="10">post-training</text>
+    <text x="346" y="24" text-anchor="middle" font-size="10">finetuning</text>
+    <text x="410" y="24" font-size="10">your app</text>
+    <text x="119" y="45" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">model developers</text>
+    <text x="275" y="45" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">model developers</text>
+    <text x="346" y="45" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">app developers</text>
+  </svg>
+  <p class="small mt2"><b>Teaching through the prompt is NOT training.</b> A Business Insider writer said she "trained" ChatGPT to imitate her younger self by feeding it her childhood journal entries. In everyday speech that's fair, but technically, teaching a model through its <b>context input</b> is <b>prompt engineering</b>. Likewise, people sometimes say "finetuning" when they mean prompt engineering.</p>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <div><b class="hl" data-h="g">Dataset engineering</b>: <b>curating</b>, <b>generating</b> and <b>annotating</b> (labeling) the data needed to train and adapt AI models.</div>
+    <ul class="d small mt2">
+      <li><b>Close-ended vs open-ended:</b> classic ML outputs come from a fixed set (spam / not spam). Foundation models are open-ended, and <b>annotating open-ended queries is much harder</b>: deciding whether an email is spam is easier than writing an essay.</li>
+      <li><b>Tabular vs unstructured:</b> classic ML works more with tables (feature engineering); AI engineering works with unstructured data, so the work is <b>deduplication</b> (removing repeats), <b>tokenization</b>, <b>context retrieval</b> and <b>quality control</b> (removing <b>sensitive information</b> and <b>toxic data</b>). Covered in Ch 8.</li>
+      <li>Many argue that since models are now <b>commodities</b>, <b>data is the main differentiator</b>. Data needed: <b>training from scratch &gt; finetuning &gt; prompt engineering</b>. Knowing a model's training data also hints at its <b>strengths and weaknesses</b>.</li>
+    </ul>
+  </div>
+  <div style="width: 196pt;">
+    <div><b class="hl" data-h="o">Inference optimization</b>: making models <b>faster and cheaper</b> to run.</div>
+    <div class="box small mt4" data-box="orange" data-fill="#fdf3e6">
+      <b>Worked numbers (book):</b> foundation models are often <b>autoregressive</b>: tokens come out <b>one at a time</b>.<br>
+      10 ms per token &times; 100 tokens = <b>1 second</b><br>
+      users expect about <b>100 ms</b> from a typical internet app<br>
+      &rarr; a huge challenge; now an active field in industry and research.
+    </div>
+    <div class="small mt4">Always mattered (users never refuse faster models; companies love cheaper ones), but bigger models make it <b>even more important</b>. Techniques like <b>quantization, distillation, parallelism</b>: Chapters 7&ndash;9.</div>
+  </div>
+</div>
+
+<table class="h mt6 nw">
+  <tr><th>model development job</th><th>with traditional ML</th><th>with foundation models</th></tr>
+  <tr><td><b>Modeling and training</b></td><td>ML knowledge <b>required</b> to train from scratch</td><td>ML knowledge is <b>nice to have</b>, not a must-have</td></tr>
+  <tr><td><b>Dataset engineering</b></td><td>more <b>feature engineering</b>, especially on tabular data</td><td>more deduplication, tokenization, context retrieval, quality control</td></tr>
+  <tr><td><b>Inference optimization</b></td><td>important</td><td><b>even more important</b></td></tr>
+</table>
+
+<div class="why mt8"><span class="lbl">Why it matters:</span> for most AI engineers, the model development layer is no longer about inventing architectures. It is about <b>choosing and adapting</b> models, <b>preparing the right data</b>, and making answers <b>fast and cheap enough</b> for real users. Each of these gets its own chapters later in the book.</div>
+
+</div></body></html>

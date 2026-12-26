@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 6 of 23">
+
+<h3 class="t c-green">Two big shifts that foundation models brought</h3>
+<table class="h mt2">
+  <tr><th></th><th>before</th><th>with foundation models</th></tr>
+  <tr><td><b>1. Split by data type</b></td><td>AI research was divided by modality: <b>NLP</b> (natural language processing) handled only text, e.g. translation, spam detection; <b>computer vision</b> only images, e.g. object detection, image classification; <b>audio</b> models did <b>speech recognition</b> (STT, speech-to-text) and <b>speech synthesis</b> (TTS, text-to-speech)</td><td>one model can handle <b>several modalities</b></td></tr>
+  <tr><td><b>2. Task-specific &rarr; general-purpose</b></td><td>a model was built for <b>one task</b>: a sentiment analysis model could not translate, and vice versa</td><td>thanks to their scale and training, one model does <b>many tasks</b> fairly well out of the box (an LLM can do sentiment analysis <i>and</i> translation), and you can still <b>tweak</b> it to be best at one task</td></tr>
+</table>
+<p class="small mt2">The <b>Super-NaturalInstructions</b> benchmark (Wang et al., 2022) covers a very wide range of task types, which gives a feel for how many different things one foundation model is expected to do.</p>
+
+<!-- CLIP -->
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 class="t c-blue">How multimodal models get their data: CLIP</h3>
+    <p>Multimodal models also need lots of data, and <b>self-supervision works for them too</b>. OpenAI trained its language-image model <b>CLIP</b> (2021) with a variant called <b class="hl" data-h="b">natural language supervision</b>: instead of paying people to label images, they collected <b>(image, text) pairs that already appeared together</b> on the internet, such as a photo and its caption.</p>
+    <ul class="d small mt4">
+      <li>Result: <b>400 million</b> (image, text) pairs, <b>400&times; larger than ImageNet</b>, with <b>no manual labeling cost</b>.</li>
+      <li>CLIP became the <b>first model</b> that could generalize to <b>many image classification tasks without extra training</b>.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="196pt" height="150pt" viewBox="0 0 196 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="6" width="184" height="120" rx="6" stroke="#6b7080" stroke-width="1.2" fill="#fffdf6"/>
+      <path d="M6 22 H190" stroke="#6b7080" stroke-width="1"/>
+      <circle cx="16" cy="14" r="2.5" stroke="#c2352b" stroke-width="1"/><circle cx="25" cy="14" r="2.5" stroke="#c9701c" stroke-width="1"/>
+      <rect x="20" y="32" width="70" height="54" rx="3" stroke="#2c7a4b" stroke-width="1.3" fill="#e3f4e2"/>
+      <path d="M30 76 Q40 50 52 62 Q62 44 80 76 Z" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.3)"/>
+      <path d="M102 44 H176 M102 56 H168 M102 68 H172 M102 80 H150" stroke="#9aa0ad" stroke-width="1"/>
+      <path d="M20 96 H120" stroke="#2350a8" stroke-width="1"/>
+    </g>
+    <text x="20" y="108" font-size="10" fill="#2350a8">"my dog playing in the park"</text>
+    <text x="98" y="142" text-anchor="middle" font-size="10" class="cv" fill="#6b7080">a web page already pairs a photo with its caption</text>
+  </svg>
+</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: center;">
+  <div class="box" data-box="purple" style="flex: 1;">
+    <div><b class="hl" data-h="p">Embedding</b>: a list of numbers (a <b>vector</b>) that tries to capture the <b>meaning</b> of a piece of data. Things with similar meanings get <b>nearby</b> vectors.</div>
+    <p class="think mt2">Think of a map where every word and picture gets a pin: "dog" and a dog photo land close together, "airplane" lands far away.</p>
+    <p class="small mt4">CLIP is <b>not generative</b> (it does not produce open-ended outputs). It is an <b>embedding model</b> that makes <b>joint embeddings</b> of text and images in the same space. Multimodal embedding models like CLIP are the <b>backbones</b> of generative multimodal models such as <b>Flamingo</b>, <b>LLaVA</b> and <b>Gemini</b> (previously Bard). Embeddings are covered properly later in the book.</p>
+  </div>
+  <svg class="ill" width="150pt" height="130pt" viewBox="0 0 150 130">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <path d="M12 120 H144 M12 120 V6" stroke="#1d2742" stroke-width="1.1"/>
+      <circle cx="44" cy="40" r="4" stroke="#6a3d9a" stroke-width="1.4" fill="rgba(255,140,185,.5)"/>
+      <rect x="54" y="44" width="9" height="8" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.5)"/>
+      <circle cx="122" cy="102" r="4" stroke="#6a3d9a" stroke-width="1.4" fill="rgba(255,140,185,.5)"/>
+      <ellipse cx="52" cy="44" rx="24" ry="16" stroke="#6b7080" stroke-width="1" stroke-dasharray="3 3"/>
+    </g>
+    <text x="32" y="22" font-size="10">"dog"</text>
+    <text x="68" y="62" font-size="10" fill="#2c7a4b">dog photo</text>
+    <text x="96" y="92" font-size="10">"airplane"</text>
+    <text x="78" y="16" font-size="9.5" class="cv" fill="#6b7080">close = similar meaning</text>
+  </svg>
+</div>
+
+<!-- general purpose example -->
+<div class="sec">
+  <h3 class="t c-orange">Worked example: one general-purpose model, many jobs</h3>
+  <div class="row mt2" style="gap: 12pt; align-items: center;">
+    <svg class="ill" width="130pt" height="92pt" viewBox="0 0 130 92">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="14" width="102" height="62" rx="10" stroke="#c9701c" stroke-width="1.6" fill="#fbeedd"/>
+        <circle cx="46" cy="40" r="5" stroke="#1d2742" stroke-width="1.3"/><circle cx="84" cy="40" r="5" stroke="#1d2742" stroke-width="1.3"/>
+        <path d="M48 58 Q65 66 82 58" stroke="#1d2742" stroke-width="1.3"/>
+        <path d="M65 14 V4" stroke="#c9701c" stroke-width="1.4"/><circle cx="65" cy="3" r="2.5" stroke="#c9701c" stroke-width="1.2"/>
+      </g>
+      <text x="65" y="90" text-anchor="middle" font-size="10" fill="#c9701c">one foundation model</text>
+    </svg>
+    <table class="h" style="flex: 1;">
+      <tr><th>you ask (prompt)</th><th>it answers</th><th>old way</th></tr>
+      <tr><td>"Is this review positive or negative? <i>The battery died in a day.</i>"</td><td class="c-blue">"Negative"</td><td class="c-grey">a sentiment model</td></tr>
+      <tr><td>"Translate to Spanish: <i>Good morning</i>"</td><td class="c-blue">"Buenos d&iacute;as"</td><td class="c-grey">a translation model</td></tr>
+      <tr><td>"Summarize this email in one line: ..."</td><td class="c-blue">a one-line summary</td><td class="c-grey">a summarization model</td></tr>
+    </table>
+  </div>
+  <div class="why mt4"><span class="lbl">Why it matters:</span> with one general-purpose model you no longer need a separate model, dataset and team for every task. This is a big reason why building AI apps became cheap and fast. <span class="c-grey">(The prompts above are made-up examples.)</span></div>
+</div>
+
+</div></body></html>

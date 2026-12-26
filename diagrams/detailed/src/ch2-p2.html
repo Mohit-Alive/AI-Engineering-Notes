@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 2 of 26">
+<h2><span class="n">1.</span> <span class="c-blue ul" data-u="blue" data-double>Training Data</span></h2>
+
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p><span class="hl kw">An AI model is only as good as the data it was trained on.</span> If something isn't in the data, the model can't learn it.</p>
+    <ul class="d">
+      <li>No Vietnamese in the training data &rarr; the model can't translate English into Vietnamese.</li>
+      <li>An image classifier that only ever saw <b>animals</b> will do badly on photos of <b>plants</b>.</li>
+    </ul>
+    <p class="think"><span class="lbl">Think of it like&hellip;</span> a student who only studied chapters 1&ndash;5. Ask about chapter 9 and they can only guess.</p>
+  </div>
+  <svg class="ill" width="150pt" height="96pt" viewBox="0 0 150 96">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="14" width="56" height="70" rx="3" stroke="#2350a8" stroke-width="1.3" fill="rgba(110,190,255,.18)"/>
+      <path d="M14 30 H54 M14 40 H54 M14 50 H46 M14 60 H54" stroke="#2350a8" stroke-width="0.9"/>
+      <path d="M70 48 H92 M86 43 L93 48 L86 53" stroke="#1d2742" stroke-width="1.3"/>
+      <circle cx="120" cy="44" r="22" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.25)"/>
+      <circle cx="113" cy="40" r="2" fill="#1d2742" stroke="#1d2742"/>
+      <circle cx="127" cy="40" r="2" fill="#1d2742" stroke="#1d2742"/>
+      <path d="M112 53 Q120 49 128 53" stroke="#1d2742" stroke-width="1.2"/>
+    </g>
+    <text x="34" y="10" text-anchor="middle" font-size="9.5" fill="#2350a8">only ch. 1&ndash;5</text>
+    <text x="120" y="80" text-anchor="middle" font-size="10" fill="#c2352b">"ch. 9?? &hellip;"</text>
+    <text x="75" y="94" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">no data &rarr; no skill</text>
+  </svg>
+</div>
+<p>To make a model better at a task, you add more data for that task. But collecting enough data for a large model is <b>hard and expensive</b>, so developers often <b>rely on whatever data is available</b>, even if it doesn't quite fit their needs.</p>
+
+<h3><span class="n">a)</span> Common Crawl and C4</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p><span class="kw hl" data-h="b">Common Crawl</span>: a huge free collection of web pages, made by a <b>nonprofit</b> that crawls (automatically visits and saves) websites every now and then. In 2022 and 2023 it collected about <b>2&ndash;3 billion web pages each month</b>.</p>
+    <p><span class="kw hl" data-h="b">C4</span> (<b>Colossal Clean Crawled Corpus</b>): Google's <b>cleaned subset</b> of Common Crawl.</p>
+  </div>
+  <svg class="ill" width="196pt" height="96pt" viewBox="0 0 196 96">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 10 H100 L74 46 V80 H30 V46 Z" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.18)"/>
+      <path d="M108 52 H128 M122 47 L129 52 L122 57" stroke="#1d2742" stroke-width="1.3"/>
+      <rect x="134" y="32" width="58" height="40" rx="5" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.22)"/>
+    </g>
+    <text x="52" y="24" text-anchor="middle" font-size="9.5">Common Crawl</text>
+    <text x="52" y="36" text-anchor="middle" font-size="7.5" fill="#c2352b">clickbait, fake news</text>
+    <text x="52" y="64" text-anchor="middle" font-size="8.5" fill="#6b7080">filter</text>
+    <text x="163" y="52" text-anchor="middle" font-size="13" fill="#2c7a4b">C4</text>
+    <text x="163" y="64" text-anchor="middle" font-size="8" fill="#2c7a4b">cleaner subset</text>
+    <text x="98" y="94" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">cleaner, but still not great</text>
+  </svg>
+</div>
+<ul class="d">
+  <li><b>Quality is questionable</b> (for Common Crawl, and for C4 to some degree): clickbait, misinformation, propaganda, conspiracy theories, racism, misogyny. A <b>Washington Post</b> study found that the 1,000 most common websites in the data include several news outlets rated low for trustworthiness by <b>NewsGuard</b>. In short: plenty of fake news.</li>
+  <li>Still, <b>because it is available</b>, some version of Common Crawl is used by most models that say where their data comes from, including <b>OpenAI's GPT-3</b> and <b>Google's Gemini</b>. The author suspects models that don't disclose their data use it too. Many companies have <b>stopped disclosing</b> training data to avoid scrutiny from the public and competitors.</li>
+</ul>
+
+<h3><span class="n">b)</span> Heuristic filtering</h3>
+<p>A <span class="kw hl">heuristic</span> is a simple rule of thumb. Some teams use one to throw away low-quality web data.</p>
+<div class="eg small" data-box="green" data-dash><span class="lbl">Example</span> &nbsp;For <b>GPT-2</b>, OpenAI kept only Reddit links that got <b>at least 3 upvotes</b>. A link with 0 upvotes &rarr; dropped; a link with 12 upvotes &rarr; kept. It screens out links nobody cares about, but Reddit is hardly a model of good taste, so plenty of junk still gets in.</div>
+
+<h3><span class="n">c)</span> "Use what we have, not what we want"</h3>
+<p>Training on whatever is available gives a model that is good at the tasks that happen to be <b>in the data</b>, not necessarily at <b>the task you care about</b>. The fix is to <span class="hl">curate</span> (carefully choose and build) datasets that match your needs, for example for <b>specific languages</b> (&sect;1.1) and <b>specific domains</b> (&sect;1.2). Such models can be trained from scratch, but it's also common to <b>finetune them on top of a general-purpose model</b>.</p>
+
+<div class="row mt6" style="gap: 12pt; align-items: stretch;">
+  <div class="box" data-box="blue" style="flex: 1.25;">
+    <div class="lbl c-blue">Why not just train on everything?</div>
+    <div class="small mt2">Many people do. But more data needs <b>more compute</b> and <b>doesn't always give a better model</b>. A small amount of <span class="hl" data-h="g">high-quality data</span> can beat a large amount of low-quality data.</div>
+    <div class="small mt4"><b>Gunasekar et al. (2023):</b> trained a <b>1.3B-parameter</b> model on <b>7B tokens</b> of high-quality coding data. It beat <b>much larger models</b> on several important coding benchmarks. (More on data quality in Ch 8.)</div>
+  </div>
+  <div class="sticky green small" style="flex: 1;">
+    <div class="lbl c-green">Why it matters</div>
+    When you pick a model, ask <b>what it was trained on</b>. If your language or field was rare in its data, expect weaker results, and consider a model built (or finetuned) for it.
+    <div class="mt6">Many providers no longer say what data they used. Then you have to <b>test the model on your own kind of data</b> to find out.</div>
+  </div>
+</div>
+</div></body></html>

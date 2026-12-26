@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+.tok td:nth-child(n+2), .tok th:nth-child(n+2) { text-align: right; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 10 of 26">
+<p class="small c-grey" style="margin-top: 0;">Storing each parameter in fewer bytes cuts this memory need; that's <b>quantization</b>, covered later in the book (Ch 7).</p>
+
+<h3><span class="n">b)</span> Sparse models and Mixture of Experts (MoE)</h3>
+<p>The parameter count can <b>mislead</b> if a model is <span class="kw hl">sparse</span>: a large share of its parameters are <b>zero</b>. A 7B model that is <b>90% sparse</b> has only <b>700 million</b> non-zero parameters. Sparsity allows more efficient storage and computation, so a <b>large sparse model can need less compute than a small dense one</b>.</p>
+<div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p>A popular sparse design is <span class="kw hl" data-h="p">mixture-of-experts (MoE)</span> (Shazeer et al., 2017). The model is split into groups of parameters called <b>experts</b>, and <b>only a few experts are active</b> to process each token.</p>
+    <p class="think"><span class="lbl">Think of it like&hellip;</span> a hospital with 8 specialists. Each patient (token) is sent to just 2 of them, so the hospital has lots of know-how, but each visit costs only two doctors' time.</p>
+  </div>
+  <svg class="ill" width="200pt" height="120pt" viewBox="0 0 200 120">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="78" y="6" width="44" height="22" rx="4" stroke="#1d2742" stroke-width="1.3" fill="rgba(255,226,64,.35)"/>
+      <path d="M100 28 Q60 50 21 72" stroke="#c2352b" stroke-width="2"/>
+      <path d="M100 28 Q136 50 136 72" stroke="#c2352b" stroke-width="2"/>
+      <rect x="6" y="74" width="20" height="26" rx="3" stroke="#c2352b" stroke-width="1.6" fill="rgba(255,140,185,.4)"/>
+      <rect x="30" y="74" width="20" height="26" rx="3" stroke="#6b7080" stroke-width="1"/>
+      <rect x="54" y="74" width="20" height="26" rx="3" stroke="#6b7080" stroke-width="1"/>
+      <rect x="78" y="74" width="20" height="26" rx="3" stroke="#6b7080" stroke-width="1"/>
+      <rect x="102" y="74" width="20" height="26" rx="3" stroke="#6b7080" stroke-width="1"/>
+      <rect x="126" y="74" width="20" height="26" rx="3" stroke="#c2352b" stroke-width="1.6" fill="rgba(255,140,185,.4)"/>
+      <rect x="150" y="74" width="20" height="26" rx="3" stroke="#6b7080" stroke-width="1"/>
+      <rect x="174" y="74" width="20" height="26" rx="3" stroke="#6b7080" stroke-width="1"/>
+    </g>
+    <text x="100" y="21" text-anchor="middle" font-size="9.5">token</text>
+    <text x="150" y="44" font-size="9" fill="#c2352b">router picks 2</text>
+    <text x="100" y="114" text-anchor="middle" font-size="9.5" class="cv" fill="#6b7080">8 experts, only 2 work per token per layer</text>
+  </svg>
+</div>
+<div class="eg small" data-box="green" data-dash><span class="lbl">Worked example: Mixtral 8x7B</span><br>
+8 experts &times; 7B each = <b>56B</b> if no parameters were shared &rarr; some are shared, so the total is <b>46.7B</b>.<br>
+At each layer, for each token, only <b>2 experts</b> are active &rarr; <b>12.9B active parameters</b> per token.<br>
+So it holds 46.7B parameters but has the <b>cost and speed of a 12.9B model</b>.</div>
+
+<h3><span class="n">c)</span> Data size: how much did it learn from?</h3>
+<p>A big model can still <b>lose to a smaller one</b> if it isn't trained on enough data. Imagine a 13B model trained on one sentence: "I like pineapples." A much smaller model trained on far more data would easily beat it.</p>
+<ul class="d">
+  <li><b>Counting samples doesn't work well for text.</b> Google's Flamingo was trained on four datasets, one with 1.8 billion (image, text) pairs and one with 312 million. But for language, one "sample" can be a sentence, a Wikipedia page, a chat or a <b>whole book</b>, and a book is worth far more than a sentence.</li>
+  <li><b>So count tokens.</b> A token is the unit the model works on, so the token count shows how much it can learn. Not perfect either: different tokenizers turn the same dataset into different token counts.</li>
+</ul>
+<div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p><b>Datasets are now trillions of tokens.</b> Meta's Llama models: <b>1.4T</b> (Llama 1) &rarr; <b>2T</b> (Llama 2) &rarr; <b>15T</b> (Llama 3). Together's open <b>RedPajama-v2</b> has <b>30T</b> tokens (about 450 million books, or 5,400&times; Wikipedia), but it's indiscriminate, so the high-quality part is much smaller.</p>
+    <p><span class="kw hl" data-h="g">Training tokens</span> &ne; dataset tokens. An <span class="kw">epoch</span> is one pass through the dataset:</p>
+    <div class="center mt2"><span class="cav c-green" style="font-size: 16pt; font-weight: 700;">training tokens = dataset tokens &times; epochs</span></div>
+    <p class="small">1T-token dataset &times; 2 epochs = <b>2T training tokens</b>. Large models are usually pre-trained for just <b>one epoch</b>.</p>
+  </div>
+  <table class="h tok" style="width: 214pt;">
+    <tr><th style="text-align:left">Model</th><th>params</th><th>training tokens</th></tr>
+    <tr><td>LaMDA</td><td>137B</td><td>168B</td></tr>
+    <tr><td>GPT-3</td><td>175B</td><td>300B</td></tr>
+    <tr><td>Jurassic</td><td>178B</td><td>300B</td></tr>
+    <tr><td>Gopher</td><td>280B</td><td>300B</td></tr>
+    <tr><td style="white-space:nowrap">MT-NLG 530B</td><td>530B</td><td>270B</td></tr>
+    <tr><td><b class="c-green">Chinchilla</b></td><td><b>70B</b></td><td><b class="c-green">1.4T</b></td></tr>
+    <tr><td colspan="3" class="tiny c-grey" style="text-align:left">source: the Chinchilla paper (DeepMind, 2022)</td></tr>
+  </table>
+</div>
+<div class="sticky small mt4">Size isn't everything: <b>quantity, quality and diversity</b> are the three golden goals for training data (Ch 8).</div>
+
+<h3><span class="n">d)</span> Compute: counting FLOPs</h3>
+<p>Counting machines (GPUs, CPUs, TPUs) is a poor measure of compute, because an NVIDIA A10, an NVIDIA H100 and an Intel Core Ultra are wildly different. The standard unit is the <span class="kw hl" data-h="o">FLOP</span> (<b>floating point operation</b>: one multiply or add on decimal numbers). It counts the operations a task needs. Google's largest <b>PaLM-2</b> was trained with <b>10<sup>22</sup> FLOPs</b>; <b>GPT-3-175B</b> with <b>3.14 &times; 10<sup>23</sup> FLOPs</b>.</p>
+</div></body></html>

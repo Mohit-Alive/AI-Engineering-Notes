@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+table.f td:first-child { width: 120pt; }
+table.uc td:first-child { white-space: nowrap; font-weight: 700; }
+table.ex td:last-child { text-align: right; white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 15 of 23">
+
+<h3 class="t c-blue">3.2 &nbsp;Setting expectations: what does success look like?</h3>
+<p class="small">Once you've decided to build, decide <b>how you'll measure success</b>. The most important measure is the <b>impact on your business</b>. For a <b>customer support chatbot</b>, <b class="hl" data-h="b">business metrics</b> could be:</p>
+<div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+  <ul class="d small" style="flex: 1;">
+    <li>What <b>percentage of customer messages</b> should the bot automate?</li>
+    <li>How many <b>more messages</b> can you handle with it?</li>
+    <li>How much <b>faster</b> can you respond?</li>
+    <li>How much <b>human labor</b> can it save?</li>
+  </ul>
+  <div class="sticky pink small" style="width: 230pt;">A bot can answer <b>more</b> messages without making users <b>happier</b>. So also track <b>customer satisfaction</b> and customer feedback in general (designing feedback systems comes later in the book).</div>
+</div>
+<p class="small mt6">To avoid showing customers a product before it's ready, agree on a <b class="hl" data-h="y">usefulness threshold</b>: <b>how good it has to be to be useful</b>. It can combine these groups of metrics:</p>
+<table class="h mt4">
+  <tr><th style="white-space: nowrap;">metric group</th><th>what it measures</th></tr>
+  <tr><td><b>Quality</b></td><td>how good the chatbot's responses are</td></tr>
+  <tr><td><b>Latency</b> (delay)</td><td><b>TTFT</b> = time to first token; <b>TPOT</b> = time per output token; <b>total latency</b> = from sending the query to getting the full answer. What's acceptable depends on the use case: if humans now answer with a <b>median of one hour</b>, anything faster may be good enough</td></tr>
+  <tr><td><b>Cost</b></td><td>how much each <b>inference request</b> costs (one call to the model)</td></tr>
+  <tr><td><b>Other</b></td><td><b>interpretability</b> (can we understand why it answered that?) and <b>fairness</b></td></tr>
+</table>
+
+<div class="row mt6" style="gap: 14pt; align-items: center;">
+  <svg class="ill" width="300pt" height="92pt" viewBox="0 0 300 92">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <path d="M8 40 H292 M286 35 L293 40 L286 45" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M10 32 V48" stroke="#1d2742" stroke-width="1.6"/>
+      <path d="M110 32 V48 M140 32 V48 M170 32 V48 M200 32 V48 M230 32 V48" stroke="#2350a8" stroke-width="1.6"/>
+      <path d="M262 30 V50" stroke="#c2352b" stroke-width="1.8"/>
+      <path d="M10 60 V64 H110 V60" stroke="#c9701c" stroke-width="1.2"/>
+      <path d="M140 60 V64 H170 V60" stroke="#2c7a4b" stroke-width="1.2"/>
+      <path d="M10 22 V18 H262 V22" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 3"/>
+    </g>
+    <text x="136" y="12" font-size="10.5" text-anchor="middle" fill="#c2352b">total latency</text>
+    <text x="10" y="58" font-size="9" text-anchor="middle">send</text>
+    <text x="110" y="28" font-size="9" text-anchor="middle" fill="#2350a8">1st token</text>
+    <text x="185" y="28" font-size="9" text-anchor="middle" fill="#2350a8">more tokens...</text>
+    <text x="262" y="60" font-size="9" text-anchor="middle" fill="#c2352b">done</text>
+    <text x="60" y="78" font-size="11" text-anchor="middle" fill="#c9701c">TTFT</text>
+    <text x="155" y="78" font-size="11" text-anchor="middle" fill="#2c7a4b">TPOT</text>
+    <text x="155" y="90" font-size="9" text-anchor="middle" fill="#6b7080">(gap between tokens)</text>
+  </svg>
+  <div class="small" style="flex: 1;"><span class="lbl c-green">Worked example:</span> TTFT = 0.5 s, TPOT = 0.02 s, answer = 200 tokens. Total latency &asymp; 0.5 + 200 &times; 0.02 = <b>4.5 s</b>. <span class="c-grey">(made-up numbers)</span><br><span class="think" style="font-size: 13.5pt;">Like a restaurant: TTFT is how long until the first dish arrives, TPOT how long between dishes.</span></div>
+</div>
+
+<div class="sec">
+  <h3 class="t c-green">3.3 &nbsp;Milestone planning: how do we get there?</h3>
+  <ul class="d small">
+    <li><b>Start by evaluating existing models.</b> How far you must go depends on where you start: the stronger the off-the-shelf model, the less work. <span class="lbl c-green">Example:</span> goal = automate <b>60%</b> of support tickets. If the model you want already automates <b>30%</b>, you have much less to do than if it automates none.</li>
+    <li><b>Goals can change after evaluation.</b> You may find that reaching the usefulness threshold costs <b>more than the app would return</b>, and decide not to pursue it.</li>
+  </ul>
+</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: center;">
+  <div style="flex: 1;">
+    <div class="lbl c-red">The last mile challenge</div>
+    <p class="small mt2">Early success with foundation models can <b>mislead</b> you. Their base abilities are impressive, so a fun <b>demo</b> may take a <b>weekend</b>; a good <b>product</b> can take <b>months or even years</b>.</p>
+    <ul class="d small mt2">
+      <li><b>UltraChat</b> paper (Ding et al., 2023): getting from <b>0 to 60</b> is easy; going from <b>60 to 100</b> is extremely hard.</li>
+      <li><b>LinkedIn</b> (2024) reached <b>80%</b> of the experience they wanted in <b>1 month</b>, which made them badly underestimate the rest. It took <b>4 more months</b> to pass <b>95%</b>, much of it spent on product kinks and <b>hallucinations</b> (the model making things up). Each extra 1% came slowly.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="188pt" height="140pt" viewBox="0 0 188 140">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 120 H182 M22 120 V6" stroke="#1d2742" stroke-width="1.2"/>
+      <path d="M22 120 Q34 40 52 34 Q90 26 120 20 Q150 15 176 13" stroke="#c2352b" stroke-width="1.6"/>
+      <path d="M52 34 V120 M176 13 V120" stroke="#6b7080" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <path d="M22 34 H52 M22 13 H176" stroke="#6b7080" stroke-width="0.9" stroke-dasharray="3 3"/>
+    </g>
+    <text x="18" y="37" font-size="9.5" text-anchor="end">80%</text>
+    <text x="18" y="16" font-size="9.5" text-anchor="end">95%</text>
+    <text x="52" y="132" font-size="9.5" text-anchor="middle">1 month</text>
+    <text x="164" y="132" font-size="9.5" text-anchor="middle">+4 months</text>
+    <text x="112" y="62" font-size="10.5" text-anchor="middle" class="cv" fill="#c2352b">the slow "last mile"</text>
+    <text x="112" y="76" font-size="9" text-anchor="middle" fill="#6b7080">(LinkedIn's two data points)</text>
+  </svg>
+</div>
+
+<div class="row mt8" style="gap: 12pt; align-items: stretch;">
+  <div class="sticky green small" style="flex: 1;">
+    <b>Planning checklist so far</b> (questions to answer before you build)
+    <div class="grid mt4" style="grid-template-columns: 1fr 1fr; gap: 2pt 14pt;">
+      <div>&#9744; Why build it: threat, opportunity, or curiosity?</div>
+      <div>&#9744; Build in-house or buy?</div>
+      <div>&#9744; Is AI critical or complementary? reactive or proactive? dynamic or static?</div>
+      <div>&#9744; How much do humans stay in the loop (crawl, walk, run)?</div>
+      <div>&#9744; What is our moat: technology, distribution or data?</div>
+      <div>&#9744; Which business metrics, and what usefulness threshold?</div>
+      <div>&#9744; How good are existing models already?</div>
+      <div>&#9744; Have we budgeted for the last mile?</div>
+    </div>
+  </div>
+</div>
+
+</div></body></html>

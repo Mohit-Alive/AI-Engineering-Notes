@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 23 of 26">
+<h3 style="margin-top: 0;"><span class="n">a)</span> Inconsistency</h3>
+<p><span class="kw hl" data-h="p">Inconsistency</span>: the model gives very different responses to the <b>same</b> or <b>slightly different</b> prompts.</p>
+<div class="grid mt4" style="grid-template-columns: 1fr 1fr; gap: 12pt;">
+  <div class="box small" data-box="purple"><span class="lbl c-purple">1. Same input, different outputs</span><br>The author used ChatGPT to score essays: the <b>same prompt</b> run twice gave <b>3/5</b> and then <b>5/5</b>.</div>
+  <div class="box small" data-box="purple"><span class="lbl c-purple">2. Slightly different input, very different output</span><br>A tiny change, like accidentally <b>capitalizing one letter</b>, can change the answer a lot.</div>
+</div>
+<div class="row mt4" style="gap: 14pt; align-items: flex-start;">
+  <p style="flex: 1; margin-top: 0;">This makes for a jarring experience. We expect consistency from people: imagine someone telling you a <b>different name</b> every time you meet. Users expect the same from AI. (Looking at 3 months of support requests for an AI company, the author found <b>one-fifth</b> were about handling inconsistency.)</p>
+  <svg class="ill" width="170pt" height="70pt" viewBox="0 0 170 70">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="22" width="54" height="26" rx="5" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M60 30 L96 14 M60 40 L96 56" stroke="#1d2742" stroke-width="1.2"/>
+      <rect x="100" y="2" width="60" height="24" rx="5" stroke="#c2352b" stroke-width="1.3" fill="rgba(255,140,185,.25)"/>
+      <rect x="100" y="44" width="60" height="24" rx="5" stroke="#2c7a4b" stroke-width="1.3" fill="rgba(120,222,130,.25)"/>
+    </g>
+    <text x="31" y="39" text-anchor="middle" font-size="9.5">same essay</text>
+    <text x="130" y="19" text-anchor="middle" font-size="11" fill="#c2352b">3 / 5</text>
+    <text x="130" y="61" text-anchor="middle" font-size="11" fill="#2c7a4b">5 / 5</text>
+  </svg>
+</div>
+<table class="h mt4">
+  <tr><th style="width: 140pt;">Scenario</th><th>Ways to reduce it</th></tr>
+  <tr><td><b>Same input</b></td><td><b>Cache</b> the answer, so the same question gets the same reply. <b>Fix the sampling variables</b> (temperature, top-p, top-k). Fix the <span class="kw">seed</span>: the starting point of the random number generator used to sample tokens.</td></tr>
+  <tr><td><b>Slightly different input</b> <span class="tiny c-grey">(harder)</span></td><td>Fixing settings is still good practice but won't make different inputs give the same output. Carefully crafted <b>prompts</b> (Ch 5) and a <b>memory system</b> (Ch 6) get responses closer to what you want.</td></tr>
+</table>
+<div class="sticky pink small mt6"><b>Even with everything fixed, 100% consistency isn't guaranteed.</b> The <b>hardware</b> matters: different machines execute instructions differently and handle different number ranges. Self-hosting gives you some control; with an API provider (OpenAI, Google) it's up to them. <b>Think of it like</b> a teacher who grades consistently only when sitting in one particular room: fixed settings help, but don't really inspire trust.</div>
+
+<h3><span class="n">b)</span> Hallucination</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p style="margin-top: 0;"><span class="kw hl">Hallucination</span>: a response that <b>isn't grounded in facts</b>. Fatal for tasks that depend on facts: you don't want pseudo-science when asking about a vaccine's pros and cons. In <b>June 2023</b>, a law firm was <b>fined</b> for submitting <b>fictitious legal research</b> to court; they'd used ChatGPT without knowing it can hallucinate.</p>
+    <ul class="d small">
+      <li>Not new: hallucination in text generation was noted as early as <b>2016</b> (Goyal et al.), before transformers and "foundation models"; detecting it has been a staple of natural language generation since.</li>
+      <li>Together with inconsistency, a top blocker: on a July 2023 panel, the author, Dropbox's CEO and LangChain's CEO agreed hallucination is the <b>biggest blocker</b> for many enterprise AI uses.</li>
+    </ul>
+  </div>
+  <div class="box small" data-box="red" style="width: 176pt;"><span class="lbl c-red">Why it's puzzling</span><br>Inconsistency comes from randomness in sampling. Hallucination is subtler: <b>sampling alone doesn't explain it</b>. A model samples from probable options, but how does something it never saw become probable? (We can't even check: no one can comb through all the training data.)</div>
+</div>
+<p class="mt6">You can't fix hallucination without knowing why it happens. There are currently <b>two hypotheses</b>.</p>
+
+<h3><span class="n">c)</span> Hypothesis 1: self-delusion (Ortega et al., DeepMind, 2021)</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p style="margin-top: 0;">The model <b>can't tell apart the data it was given from the data it generated</b>. Each new token depends on everything before it, including the model's own words, so one slightly-off sentence gets treated as a <b>given fact</b> and built upon. The authors called hallucination a form of <span class="kw hl" data-h="p">self-delusion</span>.</p>
+    <div class="eg small" data-box="green" data-dash><span class="lbl">Book's example</span> &nbsp;Prompt: "Who's Chip Huyen?" The model writes "Chip Huyen is an architect." Its next token is now conditioned on "Who's Chip Huyen? Chip Huyen is an architect." and it happily continues with more made-up "facts".</div>
+  </div>
+  <svg class="ill" width="176pt" height="134pt" viewBox="0 0 176 134">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="30" cy="112" r="6" stroke="#c2352b" stroke-width="1.3" fill="rgba(255,140,185,.4)"/>
+      <circle cx="74" cy="96" r="12" stroke="#c2352b" stroke-width="1.3" fill="rgba(255,140,185,.4)"/>
+      <circle cx="132" cy="64" r="26" stroke="#c2352b" stroke-width="1.5" fill="rgba(255,140,185,.4)"/>
+      <path d="M8 124 Q60 120 104 92 Q140 66 168 20" stroke="#6b7080" stroke-width="1" stroke-dasharray="4 3"/>
+    </g>
+    <text x="30" y="132" text-anchor="middle" font-size="8.5" fill="#c2352b">small slip</text>
+    <text x="74" y="99" text-anchor="middle" font-size="8">built on</text>
+    <text x="132" y="62" text-anchor="middle" font-size="9.5" fill="#c2352b">wild</text>
+    <text x="132" y="74" text-anchor="middle" font-size="9.5" fill="#c2352b">claims</text>
+    <text x="10" y="14" font-size="10" class="cv" fill="#6b7080">snowballing</text>
+  </svg>
+</div>
+</div></body></html>

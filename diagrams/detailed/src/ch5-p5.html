@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 5 of 21">
+
+<h3 class="c-red" style="font-size: 14pt;">3.3 When the template is wrong: silent failures</h3>
+<div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <ul class="d">
+      <li>Using the <b>wrong template</b> can cause baffling drops in quality.</li>
+      <li>Even a <b>tiny slip</b>, like an <b>extra new line</b>, can change the model's behavior a lot.</li>
+      <li>These are <span class="kw hl" data-h="p">silent failures</span>: nothing crashes and the model still gives a reasonable-looking answer, so the bug is <b>hard to spot</b>.</li>
+      <li>Template mistakes are <b>very common</b> (many such reports on GitHub and Reddit). The author once spent a <b>day</b> debugging a finetuning problem, only to find a library hadn't updated the chat template for a newer model version.</li>
+      <li class="small c-grey">Usually a wrong template makes things worse; rarely, it happens to make them better.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="190pt" height="160pt" viewBox="0 0 190 160">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="182" height="74" rx="4" stroke="#1d2742" stroke-width="1.1" fill="#fff"/>
+      <rect x="8" y="37" width="174" height="12" rx="2" stroke="#c2352b" stroke-width="1.1" stroke-dasharray="3 2" fill="rgba(255,140,185,.25)"/>
+      <path d="M95 84 V102 M89 96 L95 103 L101 96" stroke="#6b7080" stroke-width="1.2"/>
+      <rect x="14" y="108" width="162" height="48" rx="6" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.18)"/>
+    </g>
+    <text x="12" y="18" font-size="8" fill="#6b7080">&lt;s&gt;[INST] &lt;&lt;SYS&gt;&gt;</text>
+    <text x="12" y="31" font-size="8" fill="#2c7a4b">Translate the text below into French</text>
+    <text x="16" y="46" font-size="8" fill="#c2352b">&#8629;  (an extra empty line slipped in)</text>
+    <text x="12" y="60" font-size="8" fill="#6b7080">&lt;&lt;/SYS&gt;&gt;</text>
+    <text x="12" y="72" font-size="8" fill="#6a3d9a">How are you? [/INST]</text>
+    <text x="95" y="124" text-anchor="middle" font-size="9">"Comment allez-vous ?"</text>
+    <text x="95" y="138" text-anchor="middle" font-size="8" fill="#2c7a4b">looks fine... but behavior may shift</text>
+    <text x="95" y="150" text-anchor="middle" font-size="8" fill="#6b7080">no error, no warning</text>
+  </svg>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: stretch;">
+  <div class="sticky small" style="flex: 1.2;">
+    <span class="lbl warn">Good habits to avoid template bugs</span>
+    <ol class="n mt2">
+      <li>Make your inputs follow the model's chat template <b>exactly</b>.</li>
+      <li>If a <b>third-party tool</b> builds your prompts, <b>check</b> that it uses the right template.</li>
+      <li>Before sending a query, <span class="hl">print out the final prompt</span> and check it matches the template.</li>
+    </ol>
+    <span class="tiny">Many model APIs are designed so you never type the special template tokens yourself, which avoids these mistakes.</span>
+  </div>
+  <div class="box small" data-box="red" data-dash style="flex: 1;">
+    <span class="lbl warn">Don't mix these two up</span><br>
+    <b>Chat template</b>: defined by the <b>model's developers</b>; joins system + user prompts with special tokens.<br>
+    <b>Prompt template</b>: defined by <b>any app developer</b>; a text with slots that you fill (<i>"hydrate"</i>) with data, e.g. <span class="mono">"Summarize this review: {review}"</span>.
+  </div>
+</div>
+
+<div class="sec">
+  <h3 class="c-red" style="font-size: 14pt;">3.4 Why would a system prompt work better than a user prompt?</h3>
+  <p>Model providers say a well-written system prompt helps. Anthropic's docs, for example, say that a role or personality given to Claude in the system prompt is kept up more reliably through the conversation, with more natural responses while staying in character.</p>
+  <p class="mt4">But under the hood the system and user prompts are <b>joined into one prompt</b>, so the model reads them the same way. Any boost likely comes from one or both of these:</p>
+  <div class="row mt4" style="gap: 12pt; align-items: stretch;">
+    <div class="box" data-box="blue" data-fill="rgba(110,190,255,.12)" style="flex: 1;">
+      <b class="cav c-blue" style="font-size: 16pt;">&#9312; It comes first</b><br>
+      <span class="small">The system prompt sits at the <b>start</b> of the final prompt, and models may simply be better at following instructions that come first.</span>
+    </div>
+    <div class="box" data-box="purple" data-fill="rgba(180,150,230,.12)" style="flex: 1.25;">
+      <b class="cav c-purple" style="font-size: 16pt;">&#9313; It was trained to matter more</b><br>
+      <span class="small">The model may have been <b>post-trained</b> to pay more attention to the system prompt, as in OpenAI's paper <i>"The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions"</i> (<b>Wallace et al., 2024</b>). This also helps <b>defend against prompt attacks</b> (section 7).</span>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <h3 class="c-red" style="font-size: 14pt;">3.5 Putting it together: what really reaches the model</h3>
+  <p class="small">The real-estate prompts from page 4, joined with the <b>Llama 3</b> chat template. This one block of text is all the model sees:</p>
+  <div class="row mt4" style="gap: 14pt; align-items: stretch;">
+    <div class="code" style="flex: 1.5;">
+      <span class="t">&lt;|begin_of_text|&gt;&lt;|start_header_id|&gt;</span>system<span class="t">&lt;|end_header_id|&gt;</span><br>
+      <span class="s">You're an experienced real estate agent. Read each disclosure carefully ... answer briefly and professionally.</span><span class="t">&lt;|eot_id|&gt;</span><br>
+      <span class="t">&lt;|start_header_id|&gt;</span>user<span class="t">&lt;|end_header_id|&gt;</span><br>
+      <span class="u">Context: [disclosure.pdf] Question: Summarize the noise complaints, if any, about this property. Answer:</span><span class="t">&lt;|eot_id|&gt;</span><br>
+      <span class="t">&lt;|start_header_id|&gt;</span>assistant<span class="t">&lt;|end_header_id|&gt;</span> <span class="r">&larr; the model writes from here</span>
+    </div>
+    <div class="box small" data-box="green" data-fill="rgba(120,222,130,.12)" style="flex: 1;">
+      <span class="lbl why">Why it matters</span><br>
+      The system/user split is a convenience. What the model really gets is <b>one long text</b>. So always look at that final text, and don't assume the system prompt is walled off from what users type (that's how prompt attacks work, section 6).
+    </div>
+  </div>
+</div>
+
+</div></body></html>

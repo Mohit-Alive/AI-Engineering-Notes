@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 11 of 21">
+
+<h2 class="c-orange ul" data-u="orange">5.6 Evaluate prompt engineering tools</h2>
+<p>For any task there are <b>endless possible prompts</b>, writing them by hand is slow, and the best one is hard to find. So many tools try to <b>help or automate</b> prompt engineering.</p>
+
+<div class="sec">
+  <h3 class="c-red">Type 1: tools that automate the whole workflow</h3>
+  <div class="row mt2" style="gap: 14pt; align-items: center;">
+    <div style="flex: 1;">
+      <p class="small">Examples: <span class="kw">OpenPrompt</span> (Ding et al., 2021) and <span class="kw">DSPy</span> (Khattab et al., 2023). You give them the <b>input and output formats</b>, an <b>evaluation metric</b> and <b>evaluation data</b>. They search for the prompt, or <b>chain of prompts</b>, that scores highest on that data.</p>
+      <p class="small mt4"><span class="lbl think">Think of it like&hellip;</span> <b>AutoML</b> (automated ML), which tries many settings (<i>hyperparameters</i>) of a classic ML model and keeps the best. These are AutoML for prompts.</p>
+    </div>
+    <svg class="ill" width="214pt" height="88pt" viewBox="0 0 214 88">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="70" height="20" rx="3" stroke="#1d2742" stroke-width="1" fill="#fff"/>
+        <rect x="2" y="30" width="70" height="20" rx="3" stroke="#1d2742" stroke-width="1" fill="#fff"/>
+        <rect x="2" y="56" width="70" height="20" rx="3" stroke="#1d2742" stroke-width="1" fill="#fff"/>
+        <path d="M74 14 L96 36 M74 40 H96 M74 66 L96 44" stroke="#6b7080" stroke-width="1"/>
+        <rect x="98" y="22" width="52" height="36" rx="6" stroke="#c9701c" stroke-width="1.3" fill="rgba(255,176,90,.3)"/>
+        <path d="M152 40 H170 M164 35 L171 40 L164 45" stroke="#1d2742" stroke-width="1.2"/>
+        <rect x="172" y="26" width="40" height="28" rx="3" stroke="#2c7a4b" stroke-width="1.4" fill="rgba(120,222,130,.3)"/>
+      </g>
+      <text x="37" y="17" text-anchor="middle" font-size="8">in/out format</text>
+      <text x="37" y="43" text-anchor="middle" font-size="8">metric</text>
+      <text x="37" y="69" text-anchor="middle" font-size="8">eval data</text>
+      <text x="124" y="38" text-anchor="middle" font-size="8">search</text>
+      <text x="124" y="49" text-anchor="middle" font-size="7.5">many prompts</text>
+      <text x="192" y="38" text-anchor="middle" font-size="8">best</text>
+      <text x="192" y="48" text-anchor="middle" font-size="8">prompt</text>
+    </svg>
+  </div>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">Type 2: let an AI model write the prompt</h3>
+  <p class="small">AI models can write prompts too (likely helped by all the prompts shared online that they were trained on). Simplest form: <span class="mono">"Help me write a concise prompt for an application that grades college essays between 1 and 5."</span> You can also ask a model to <b>critique and improve</b> your prompt, or to <b>generate in-context examples</b>. (The book shows a prompt written by <b>Claude 3.5 Sonnet</b>.)</p>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">Type 3: AI-powered prompt optimizers</h3>
+  <div class="row mt2" style="gap: 14pt; align-items: center;">
+    <div style="flex: 1;">
+      <p class="small">DeepMind's <span class="kw">Promptbreeder</span> (Fernando et al., 2023) and Stanford's <span class="kw">TextGrad</span> (Yuksekgonul et al., 2024).</p>
+      <p class="small mt2"><b>Promptbreeder</b> uses an <b>evolutionary strategy</b> to "breed" prompts: start with a prompt &rarr; an AI makes <b>mutations</b> (changed versions), guided by a set of <b>mutator prompts</b> &rarr; keep the most promising &rarr; mutate those again &rarr; repeat until a prompt meets your criteria.</p>
+    </div>
+    <svg class="ill" width="228pt" height="84pt" viewBox="0 0 228 84">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="32" width="38" height="20" rx="3" stroke="#1d2742" stroke-width="1.2" fill="rgba(255,226,64,.4)"/>
+        <path d="M40 42 L66 12 M40 42 L66 42 M40 42 L66 72" stroke="#c9701c" stroke-width="1"/>
+        <rect x="68" y="4" width="30" height="16" rx="2" stroke="#6b7080" stroke-width="1"/>
+        <rect x="68" y="34" width="30" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.6" fill="rgba(120,222,130,.3)"/>
+        <rect x="68" y="64" width="30" height="16" rx="2" stroke="#6b7080" stroke-width="1"/>
+        <path d="M74 8 L92 16 M92 8 L74 16 M74 68 L92 76 M92 68 L74 76" stroke="#c2352b" stroke-width="0.9"/>
+        <path d="M98 42 L124 12 M98 42 L124 42 M98 42 L124 72" stroke="#c9701c" stroke-width="1"/>
+        <rect x="126" y="4" width="30" height="16" rx="2" stroke="#2c7a4b" stroke-width="1.6" fill="rgba(120,222,130,.3)"/>
+        <rect x="126" y="34" width="30" height="16" rx="2" stroke="#6b7080" stroke-width="1"/>
+        <rect x="126" y="64" width="30" height="16" rx="2" stroke="#6b7080" stroke-width="1"/>
+        <path d="M132 38 L150 46 M150 38 L132 46 M132 68 L150 76 M150 68 L132 76" stroke="#c2352b" stroke-width="0.9"/>
+        <path d="M156 12 L180 12 M174 8 L181 12 L174 16" stroke="#c9701c" stroke-width="1"/>
+      </g>
+      <text x="21" y="45" text-anchor="middle" font-size="8">prompt</text>
+      <text x="184" y="15" font-size="10" class="cv" fill="#6b7080">... and so on</text>
+      <text x="164" y="46" font-size="10" class="cv" fill="#c9701c">mutate,</text>
+      <text x="164" y="58" font-size="10" class="cv" fill="#c9701c">keep the best,</text>
+      <text x="164" y="70" font-size="10" class="cv" fill="#c9701c">repeat</text>
+    </svg>
+  </div>
+</div>
+
+<div class="sec">
+  <h3 class="c-red">Type 4: tools that help with one part</h3>
+  <p class="small"><span class="kw">Guidance</span>, <span class="kw">Outlines</span> and <span class="kw">Instructor</span> steer models toward <b>structured outputs</b> (like valid JSON). Other tools <b>perturb</b> your prompt (swap a word for a synonym, rewrite it) to see which variation works best.</p>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 class="c-red">Be careful with tools</h3>
+    <ol class="n small">
+      <li><b>Hidden API calls</b> can quickly max out your bill. A tool may make many variations of a prompt and score each one on your eval set.</li>
+      <li><b>Tool developers make mistakes</b>: the wrong chat template for a model, building a prompt by joining <b>tokens</b> instead of raw text, or <b>typos</b> in their prompt templates (the book shows typos in a <b>LangChain</b> default critique prompt).</li>
+      <li><b>Tools change without warning</b>: new templates, rewritten default prompts. And every tool you add makes your system more complex and error-prone.</li>
+    </ol>
+  </div>
+  <div class="receipt" style="width: 170pt;">
+    <div class="cav c-red center" style="font-size: 15pt; font-weight: 700;">Hidden API calls</div>
+    <hr>
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr><td>eval examples</td><td style="text-align: right;">30</td></tr>
+      <tr><td>&times; prompt variations</td><td style="text-align: right;">10</td></tr>
+      <tr><td colspan="2"><hr></td></tr>
+      <tr><td><b>API calls</b></td><td style="text-align: right;"><b class="c-red">300</b></td></tr>
+    </table>
+    <span class="tiny">...assuming one call per variation. Often there are several per prompt: <b>generate</b>, <b>validate</b> (valid JSON?), <b>score</b>. Free-rein prompt chains can grow long and costly.</span>
+  </div>
+</div>
+
+<div class="sec sticky green small">
+  <span class="lbl why">Advice: keep it simple</span> &nbsp;Start by <b>writing prompts yourself</b>, without tools: you'll understand the model and your needs better. If you do use a tool, <span class="hl">always inspect the prompts it produces</span> and <b>track how many API calls</b> it makes. However brilliant tool developers are, they make mistakes like everyone else. (Hamel Husain sums up this idea in his blog post <i>"Show Me the Prompt"</i>, 2024.)
+</div>
+
+<div class="sec">
+  <table class="h">
+    <tr><th></th><th class="c-green">Good</th><th class="c-red">Watch out</th></tr>
+    <tr><td style="width: 110pt;"><b>Writing prompts by hand</b></td><td>you learn the model's quirks and your own needs; you see every token sent</td><td>slow; the best prompt is hard to find</td></tr>
+    <tr><td><b>Using a prompt tool</b></td><td>explores many prompts for you; used well, can greatly improve performance</td><td>hidden API calls and cost; bugs in its templates; changes without warning; more moving parts</td></tr>
+  </table>
+</div>
+
+</div></body></html>

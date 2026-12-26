@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 26pt 48pt; }
+h1 { font-size: 31pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 23pt; margin-bottom: 3pt; }
+h2 .n { color: var(--red); }
+h3 { display: block; font-size: 12.8pt; margin-top: 8pt; margin-bottom: 1pt; }
+h3 .n { color: var(--grey); font-weight: 400; }
+p { margin-top: 3pt; }
+.kw { font-weight: 700; }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.think { margin-top: 3pt; }
+.think .lbl { color: var(--purple); }
+.why { margin-top: 4pt; }
+.why .lbl { color: var(--orange); }
+.eg { padding: 4pt 8pt 5pt; margin-top: 5pt; position: relative; }
+.eg .lbl { color: var(--green); }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+.note { font-size: 14.5pt; line-height: 1.05; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.7pt; line-height: 1.26; padding: 2pt 5pt; }
+.chip { font-size: 10.8pt; }
+.mono { font-family: "Patrick Hand"; }
+.sticky { padding: 6pt 9pt; }
+.sec { margin-top: 9pt; }
+.c-ink { color: var(--ink); }
+sup, sub { line-height: 0; }
+.arch td:first-child { width: 70pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 2 notes / page 9 of 26">
+<p style="margin-top: 0;"><b>Why is it so hard to beat?</b> The transformer has been <b>heavily optimized since 2017</b> (it was first designed by Google to run fast on <b>TPUs</b>, and only later optimized for GPUs). A challenger must perform <b>at the scale people care about, on the hardware people care about</b>.</p>
+<p class="small c-grey">Ilya Sutskever's argument: neural networks can simulate many programs, and training (gradient descent) is really a search for the best one. Existing architectures may already simulate new ones, so a new design wins only if it can do things the old ones can't.</p>
+<p>Still, several alternatives are gaining traction. <b>Modeling long sequences</b> remains a core challenge, and that's where most of them aim:</p>
+<table class="h arch mt4">
+  <tr><th>Name</th><th>Idea</th><th>What the book highlights</th></tr>
+  <tr><td><b class="c-blue">RWKV</b><br><span class="tiny c-grey">Peng et al., 2023</span></td><td>an <b>RNN</b> that can be <b>trained in parallel</b></td><td>in theory <b>no context-length limit</b> like transformers; in practice that doesn't guarantee good performance on long context</td></tr>
+  <tr><td><b class="c-purple">SSMs</b><br><span class="tiny c-grey">Gu et al., 2021</span></td><td><b>state space models</b>: carry a compact running state through the sequence instead of attending to every token</td><td>very promising for <b>long-range memory</b>; since 2021 many techniques made them more efficient, better on long sequences and bigger</td></tr>
+  <tr><td>&nbsp;&#8627; <b>S4</b></td><td>"Efficiently Modeling Long Sequences with Structured State Spaces" (2021)</td><td>made SSMs <b>more efficient</b></td></tr>
+  <tr><td>&nbsp;&#8627; <b>H3</b></td><td>"Hungry Hungry Hippos" (Fu et al., 2022)</td><td>lets the model <b>recall early tokens</b> and <b>compare tokens</b> across sequences: same job as attention, but <b>more efficient</b></td></tr>
+  <tr><td>&nbsp;&#8627; <b>Mamba</b></td><td>"Linear-Time Sequence Modeling with Selective State Spaces" (Gu and Dao, 2023)</td><td>scales SSMs to <b>3B parameters</b>. Mamba-3B <b>beats transformers of the same size</b> and <b>matches transformers twice its size</b>. Inference compute grows <b>linearly</b> with sequence length (transformers: <b>quadratically</b>); improves on real data up to million-length sequences</td></tr>
+  <tr><td>&nbsp;&#8627; <b>Jamba</b></td><td>hybrid: <b>interleaves transformer and Mamba</b> blocks (Lieber et al., 2024)</td><td>a mixture-of-experts model with <b>52B total</b> parameters (<b>12B active</b>) built to fit on <b>one 80 GB GPU</b>; strong on standard benchmarks and long context up to <b>256K tokens</b>; small memory footprint vs plain transformers</td></tr>
+</table>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p class="eg small" data-box="green" data-dash style="margin-top: 0;"><span class="lbl">Linear vs quadratic</span> &nbsp;Double the text length: linear cost <b>doubles</b> (&times;2); quadratic cost goes <b>&times;4</b>. At 10&times; the length: &times;10 vs &times;100. That's why long context is where challengers aim.</p>
+    <p class="small mt6">If another architecture does take over, some adaptation techniques in this book may change, but <b>the fundamental approaches won't</b>, just as the move from ML engineering to AI engineering kept many things the same.</p>
+  </div>
+  <svg class="ill" width="180pt" height="110pt" viewBox="0 0 180 110">
+    <g class="hand" fill="none" stroke-linecap="round">
+      <path d="M20 96 H172 M20 96 V6" stroke="#6b7080" stroke-width="1"/>
+      <path d="M20 96 L168 60" stroke="#2c7a4b" stroke-width="2.2"/>
+      <path d="M20 96 Q100 92 140 8" stroke="#c2352b" stroke-width="2.2"/>
+    </g>
+    <text x="118" y="80" font-size="9.5" fill="#2c7a4b">Mamba: linear</text>
+    <text x="44" y="22" font-size="9.5" fill="#c2352b">transformer:</text>
+    <text x="44" y="33" font-size="9.5" fill="#c2352b">quadratic</text>
+    <text x="96" y="108" text-anchor="middle" font-size="9" fill="#6b7080">sequence length &rarr;</text>
+    <text x="14" y="60" font-size="9" fill="#6b7080" transform="rotate(-90 14 60)">compute</text>
+  </svg>
+</div>
+
+<h2 class="mt8" style="font-size: 19pt;"><span class="n">2.2</span> <span class="c-purple">Model Size</span></h2>
+<p>Much recent AI progress comes from <b>bigger models</b>. The parameter count is usually in the name: <b>Llama-13B</b> = the version of Meta's Llama family with <b>13 billion parameters</b>. More parameters usually means more <b>capacity to learn</b>: in the same family, a 13B model is likely much better than a 7B one.</p>
+<div class="sticky blue small mt4"><b>But newer beats older:</b> as people learn to train better, newer models beat older ones of the same size. <b>Llama 3-8B</b> (2024) even beats <b>Llama 2-70B</b> (2023) on MMLU.</div>
+
+<h3><span class="n">a)</span> Parameters tell you how much memory you need</h3>
+<div class="row" style="gap: 12pt; align-items: center;">
+  <div class="box center" data-box="purple" style="padding: 5pt 8pt;"><span class="cav c-purple" style="font-size: 16pt; font-weight: 700;">memory &ge; parameters &times; bytes per parameter</span></div>
+  <div class="small" style="flex: 1;">7B parameters &times; <b>2 bytes</b> (16 bits) each = 14 billion bytes = <b>at least 14 GB</b> of GPU memory just to run it. The real need is higher (Ch 7 shows how to calculate it).</div>
+</div>
+</div></body></html>

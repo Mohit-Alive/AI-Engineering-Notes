@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* detailed notes: roomier than the revision sheets */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 22pt 24pt 20pt 46pt; }
+h1 { font-size: 30pt; }
+.sub { font-size: 14.5pt; }
+h2 { font-size: 21pt; margin-bottom: 2pt; }
+h3 { font-size: 12.4pt; margin-bottom: 1pt; }
+.small { font-size: 10.5pt; line-height: 1.27; }
+.tiny { font-size: 9.6pt; line-height: 1.24; }
+.note { font-size: 14pt; }
+.sec { margin-top: 9pt; }
+.sub-sec { margin-top: 6pt; }
+p + p { margin-top: 3pt; }
+.kw { font-weight: 700; color: var(--blue); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 13.5pt; line-height: 1; }
+.lbl.think { color: var(--orange); }
+.lbl.why { color: var(--green); }
+.lbl.ex { color: var(--purple); }
+.lbl.warn { color: var(--red); }
+table.h th { font-size: 14pt; padding: 1pt 5pt; }
+table.h td { font-size: 10.6pt; line-height: 1.25; padding: 2pt 5pt; }
+.code { font-family: "Patrick Hand"; font-size: 10pt; line-height: 1.3; background: #fff; padding: 4pt 7pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.code .t { color: var(--grey); } .code .s { color: var(--green); } .code .u { color: var(--purple); } .code .r { color: var(--red); } .code .o { color: var(--orange); } .code .b { color: var(--blue); }
+.card { background: #fff; padding: 5pt 8pt; box-shadow: 1pt 1.4pt 0 rgba(0,0,0,.07); }
+.receipt { background: #fff; padding: 6pt 9pt; transform: rotate(0.6deg); box-shadow: 1.2pt 1.8pt 0 rgba(0,0,0,.08); font-family: "Patrick Hand"; font-size: 10.4pt; line-height: 1.32; }
+.receipt hr { border: none; border-top: 1pt dashed #999; margin: 3pt 0; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+ol.n { padding-left: 16pt; } ol.n li { margin-top: 2pt; }
+.sticky { padding: 7pt 10pt; }
+
+</style></head>
+<body><div class="page" data-tag="Ch 5 notes / page 9 of 21">
+
+<h2 class="c-orange ul" data-u="orange">5.3 Break complex tasks into simpler subtasks</h2>
+<p><span class="kw hl">Prompt decomposition</span> = splitting a big, multi-step task into <b>subtasks</b>, each with <b>its own prompt</b>, then <b>chaining</b> them (the output of one feeds the next).</p>
+<p class="mt2"><span class="lbl think">Think of it like&hellip;</span> a hospital front desk: the receptionist only works out <b>which department</b> you need, then the right specialist handles you. Nobody has to know everything.</p>
+
+<div class="sec">
+  <h3 class="c-red">Worked example: a customer support chatbot</h3>
+  <div class="row mt4" style="gap: 22pt; align-items: center;">
+    <div id="cq" class="card small center" style="width: 92pt;"><b>Customer</b><br><span class="mono">"I need to get my internet working again."</span></div>
+    <div id="ic" class="box small center" data-box="blue" data-fill="rgba(110,190,255,.16)" style="width: 112pt;"><b class="c-blue">Prompt 1</b><br><b>intent classification</b><br><span class="tiny">output: {"primary": "Technical Support", "secondary": "Troubleshooting"}</span></div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 5pt;">
+      <div class="box tiny" data-box="grey" data-dash>Billing prompt</div>
+      <div id="ts" class="box tiny" data-box="green" data-fill="rgba(120,222,130,.18)"><b class="c-green">Prompt 2: Troubleshooting response</b></div>
+      <div class="box tiny" data-box="grey" data-dash>Account Management prompt</div>
+      <div class="box tiny" data-box="grey" data-dash>General Inquiry prompt &hellip;</div>
+    </div>
+  </div>
+  <i class="arr" data-from="cq" data-to="ic" data-pad="3"></i>
+  <i class="arr" data-from="ic" data-to="ts" data-pad="3" data-c="green" data-ts="l"></i>
+  <p class="small mt4">Step 1 finds the <b>intent</b> (what the customer wants). Step 2 uses a prompt written just for that intent. <b>Ten possible intents &rarr; ten response prompts.</b> (Example from OpenAI's prompt engineering guide; summarized here.)</p>
+  <div class="row mt4" style="gap: 12pt; align-items: stretch;">
+    <div class="code" style="flex: 1;">
+      <span class="cav c-blue" style="font-size: 13pt; font-weight: 700;">Prompt 1: intent classification (gist)</span><br>
+      <span class="b">SYSTEM:</span> You'll get customer service queries. Classify each into a <b>primary</b> and a <b>secondary</b> category. Answer in JSON with keys <i>primary</i> and <i>secondary</i>.<br>
+      Primary: Billing, Technical Support, Account Management, General Inquiry.<br>
+      Each has secondary categories, e.g. Technical Support &rarr; Troubleshooting, &hellip;<br>
+      <span class="u">USER:</span> I need to get my internet working again.
+    </div>
+    <div class="code" style="flex: 1;">
+      <span class="cav c-green" style="font-size: 13pt; font-weight: 700;">Prompt 2: troubleshooting (gist)</span><br>
+      <span class="s">SYSTEM:</span> Help with technical troubleshooting:<br>
+      &bull; ask them to check all router cables (they often come loose);<br>
+      &bull; still broken? ask which router model they use;<br>
+      &bull; still broken after a restart and 5 minutes? hand over to IT support by outputting <span class="mono">{"IT support requested"}</span>;<br>
+      &bull; off-topic? confirm they want to end this chat and re-classify.<br>
+      <span class="u">USER:</span> I need to get my internet working again.
+    </div>
+  </div>
+  <p class="small mt4"><b>How small should each step be?</b> Why not split Prompt 1 into two prompts (one per category level)? It depends on your <b>performance, cost and latency</b> trade-off. Experiment.</p>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 class="c-green">Benefits</h3>
+    <table class="h">
+      <tr><td style="width: 74pt;"><b>Performance</b></td><td>models still do better with <b>simple</b> instructions than complex ones</td></tr>
+      <tr><td><b>Monitoring</b></td><td>you can watch every <b>intermediate output</b>, not just the final one</td></tr>
+      <tr><td><b>Debugging</b></td><td>find the failing step and fix it <b>alone</b>, without changing the others</td></tr>
+      <tr><td><b>Parallelization</b></td><td>run independent steps <b>at the same time</b>: e.g. one story each for first grade, eighth grade and college freshman readers (example from Anthropic's guide)</td></tr>
+      <tr><td><b>Effort</b></td><td>simple prompts are <b>easier to write</b></td></tr>
+    </table>
+  </div>
+  <div style="flex: 0.85;">
+    <h3 class="c-red">Downsides</h3>
+    <ul class="d small">
+      <li><b>Higher perceived latency</b>: more steps before the final one, so users wait longer for the <b>first token</b> of the answer, worst when they can't see intermediate steps.</li>
+      <li><b>More model calls</b> &rarr; maybe more cost. But <b>not necessarily double</b>: APIs charge per token and small prompts have fewer tokens; and simple steps can use <b>cheaper models</b> (a weak model for intent classification, a strong one for replies).</li>
+      <li>Even if cost rises, better <b>performance and reliability</b> can be worth it.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec sticky blue small">
+  <span class="lbl ex">Real case: GoDaddy (2024)</span> &nbsp;As they kept adding instructions, examples and edge cases, their support chatbot's prompt <b>bloated to over 1,500 tokens</b> after one iteration. After splitting it into smaller prompts for different subtasks, the model <span class="hl">performed better and token costs went down</span>.
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: center;">
+  <svg class="ill" width="270pt" height="92pt" viewBox="0 0 270 92">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="62" y="8" width="60" height="12" rx="2" stroke="#c2352b" stroke-width="1" fill="rgba(255,140,185,.3)"/>
+      <rect x="124" y="8" width="60" height="12" rx="2" stroke="#c2352b" stroke-width="1" fill="rgba(255,140,185,.3)"/>
+      <rect x="186" y="8" width="60" height="12" rx="2" stroke="#c2352b" stroke-width="1" fill="rgba(255,140,185,.3)"/>
+      <rect x="62" y="40" width="60" height="12" rx="2" stroke="#2c7a4b" stroke-width="1" fill="rgba(120,222,130,.3)"/>
+      <rect x="62" y="54" width="60" height="12" rx="2" stroke="#2c7a4b" stroke-width="1" fill="rgba(120,222,130,.3)"/>
+      <rect x="62" y="68" width="60" height="12" rx="2" stroke="#2c7a4b" stroke-width="1" fill="rgba(120,222,130,.3)"/>
+      <path d="M62 88 H262 M256 84 L263 88 L256 92" stroke="#6b7080" stroke-width="1"/>
+    </g>
+    <text x="2" y="17" font-size="8.5" fill="#c2352b">one by one</text>
+    <text x="2" y="63" font-size="8.5" fill="#2c7a4b">in parallel</text>
+    <text x="92" y="17" text-anchor="middle" font-size="7">1st grade</text>
+    <text x="154" y="17" text-anchor="middle" font-size="7">8th grade</text>
+    <text x="216" y="17" text-anchor="middle" font-size="7">college</text>
+    <text x="92" y="49" text-anchor="middle" font-size="7">1st grade</text>
+    <text x="92" y="63" text-anchor="middle" font-size="7">8th grade</text>
+    <text x="92" y="77" text-anchor="middle" font-size="7">college</text>
+    <text x="132" y="66" font-size="11" class="cv" fill="#2c7a4b">done in a third of the time</text>
+    <text x="250" y="82" text-anchor="end" font-size="7" fill="#6b7080">time</text>
+  </svg>
+  <div class="box small" data-box="green" data-fill="rgba(120,222,130,.12)" style="flex: 1;">
+    <span class="lbl why">Why it matters</span><br>
+    One giant prompt is hard to write, hard to debug and easy to break. A chain of small prompts is easier to test, watch and fix, and often cheaper.
+  </div>
+</div>
+
+</div></body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+table.f td:first-child { width: 120pt; }
+table.uc td:first-child { white-space: nowrap; font-weight: 700; }
+table.ex td:last-child { text-align: right; white-space: nowrap; }
+table.adv td:first-child { width: 168pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 14 of 23">
+
+<h3 class="t c-orange">The role of humans in the product</h3>
+<p class="small">Will AI <b>support humans</b> in the background, <b>make decisions directly</b>, or both? For a <b>customer support chatbot</b>, AI replies can be used in three ways:</p>
+<div class="row mt4" style="gap: 14pt; align-items: center;">
+  <table class="h" style="flex: 1;">
+    <tr><th>level</th><th>what AI does</th><th>humans</th></tr>
+    <tr><td><b>low</b></td><td>shows <b>several suggested replies</b> that agents use to answer faster</td><td>write every reply</td></tr>
+    <tr><td><b>medium</b></td><td>answers <b>simple requests</b> itself, routes complex ones to humans</td><td>handle hard cases</td></tr>
+    <tr><td><b>high</b></td><td>answers <b>all requests</b> directly</td><td>not involved</td></tr>
+  </table>
+  <div class="box small" data-box="orange" data-fill="#fdf3e6" style="width: 168pt;"><b class="hl" data-h="o">Human-in-the-loop</b>: involving humans in AI's decision-making, e.g. a person checks the AI's answer before it goes out.</div>
+</div>
+
+<div class="sec">
+  <div class="lbl c-orange">Microsoft's Crawl-Walk-Run (2023): add automation step by step</div>
+  <svg class="ill mt4" width="527pt" height="130pt" viewBox="0 0 527 130">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 124 H176 V90 H352 V56 H520" stroke="#c9701c" stroke-width="1.8"/>
+      <circle cx="26" cy="102" r="6" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M32 106 L58 110 M38 107 L34 123 M54 109 L58 123 M44 108 L44 122" stroke="#1d2742" stroke-width="1.3"/>
+      <circle cx="200" cy="56" r="6" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M200 62 V76 M200 76 L192 89 M200 76 L208 89 M200 66 L190 72 M200 66 L210 70" stroke="#1d2742" stroke-width="1.3"/>
+      <circle cx="380" cy="22" r="6" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M378 28 L372 42 M372 42 L362 55 M372 42 L386 49 L389 55 M376 32 L388 36 M376 32 L364 30" stroke="#1d2742" stroke-width="1.3"/>
+      <path d="M352 30 H359 M350 38 H357" stroke="#6b7080" stroke-width="1"/>
+    </g>
+    <text x="70" y="78" font-size="13" fill="#c9701c">1. Crawl</text>
+    <text x="70" y="94" font-size="10">human involvement</text>
+    <text x="70" y="107" font-size="10">is mandatory</text>
+    <text x="222" y="40" font-size="13" fill="#c9701c">2. Walk</text>
+    <text x="222" y="56" font-size="10">AI talks directly to</text>
+    <text x="222" y="69" font-size="10">internal employees</text>
+    <text x="402" y="14" font-size="13" fill="#c9701c">3. Run</text>
+    <text x="402" y="30" font-size="10">more automation, maybe</text>
+    <text x="402" y="43" font-size="10">AI talks to external users</text>
+  </svg>
+  <p class="small mt2"><span class="lbl c-green">Example:</span> start by letting AI <b>suggest</b> replies to human agents while you evaluate it. If agents use, say, <b>95%</b> of AI suggestions for simple requests <b>word for word</b>, let customers talk to the AI directly for those simple requests. The role of humans can shrink as quality grows.</p>
+</div>
+
+<div class="sec">
+  <h3 class="t c-red">AI product defensibility: what is your moat?</h3>
+  <div class="row" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <p class="small">A <b class="hl" data-h="p">moat</b> is whatever stops competitors from copying you (like the water ditch around a castle). The <b>low entry barrier</b> is a blessing and a curse: if it's easy for you to build, it's easy for others too.</p>
+      <ul class="d small mt2">
+        <li><b>Your layer can be swallowed.</b> An app on top of a foundation model is a <b>layer</b> on that model. If the model gets better, it can <b>subsume</b> your layer. Example: a PDF-parsing app built because ChatGPT can't parse PDFs well loses its edge once ChatGPT can. (It may still make sense on <b>open source</b> models, for users who want to host models in-house.)</li>
+        <li><b>"Just a feature."</b> A VC partner saw many startups whose whole product could be a feature of Google Docs or Microsoft Office. If they take off, what stops Google or Microsoft putting <b>three engineers</b> on it for <b>two weeks</b>? (A running joke: AI startups are just "OpenAI or Claude wrappers".)</li>
+      </ul>
+    </div>
+    <svg class="ill" width="150pt" height="124pt" viewBox="0 0 150 124">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="75" cy="70" rx="70" ry="40" stroke="#2350a8" stroke-width="1.5" fill="rgba(110,190,255,.22)"/>
+        <ellipse cx="75" cy="70" rx="40" ry="20" stroke="#1d2742" stroke-width="1.2" fill="#fdfbf4"/>
+        <path d="M56 66 V48 H62 V54 H70 V48 H80 V54 H88 V48 H94 V66" stroke="#1d2742" stroke-width="1.2" fill="#fff6c8"/>
+      </g>
+      <text x="75" y="80" text-anchor="middle" font-size="9.5">your product</text>
+      <text x="75" y="22" text-anchor="middle" font-size="12" class="cv" fill="#2350a8">moat</text>
+      <text x="75" y="122" text-anchor="middle" font-size="9" fill="#2350a8">tech / data / distribution</text>
+    </svg>
+  </div>
+  <table class="h mt6 adv">
+    <tr><th>competitive advantage</th><th>who usually has it</th></tr>
+    <tr><td><b>Technology</b></td><td>with foundation models, most companies' core technology is <b>similar</b></td></tr>
+    <tr><td><b>Distribution</b> (the ability to put your product in front of users)</td><td>likely <b>big companies</b></td></tr>
+    <tr><td><b>Data</b></td><td>big companies have more existing data, but a startup that <b>gets to market first</b> and gathers enough <b>usage data</b> to keep improving can make data its moat. Even if user data can't train models directly, usage shows <b>user behavior and product gaps</b> that guide data collection and training. (Startups kept saying "<b>data flywheel</b>".)</td></tr>
+  </table>
+  <p class="small mt4"><b>Hope for startups:</b> <b>Calendly</b> could have been a Google Calendar feature, <b>Mailchimp</b> a Gmail feature, <b>Photoroom</b> a Google Photos feature. Many startups overtake bigger rivals by building the feature those rivals overlooked.</p>
+</div>
+
+<div class="why mt8"><span class="lbl">Why it matters:</span> before building, ask <b>"what happens when the base model gets better, or a big company copies us?"</b> If the honest answer is "we disappear", look for a moat in <b>data</b> (usage that keeps improving the product) or a niche the big players ignore.</div>
+
+</div></body></html>

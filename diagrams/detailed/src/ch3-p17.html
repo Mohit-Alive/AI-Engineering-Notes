@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+body { font-size: 11.8pt; line-height: 1.32; }
+.page { padding: 24pt 26pt 24pt 52pt; }
+h1 { font-size: 30pt; }
+h2 { font-size: 22pt; margin-bottom: 2pt; }
+h3 { font-family: "Kalam"; font-weight: 700; font-size: 12.6pt; display: inline-block; }
+.sec { margin-top: 11pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.lab { font-family: "Caveat"; font-weight: 700; font-size: 15pt; line-height: 1; }
+.small { font-size: 10.6pt; line-height: 1.28; }
+.tiny { font-size: 9.6pt; line-height: 1.25; }
+.note { font-size: 15pt; }
+table.h th { font-size: 14.5pt; }
+table.h td { font-size: 10.8pt; line-height: 1.27; padding: 2pt 5pt; }
+.chip { font-size: 11pt; }
+ul.d li { margin-top: 2pt; padding-left: 12pt; }
+.sticky { padding: 8pt 10pt; }
+.kwd { font-weight: 700; color: var(--purple); font-size: 13pt; }
+.chip { white-space: nowrap; }
+.dr td { font-size: 10.6pt; padding: 2.5pt 5pt; }
+</style></head>
+<body><div class="page" data-tag="Ch 3 notes / page 17 of 20">
+
+<h3 class="c-purple" style="font-size: 15pt;">5.2 From matches to a ranking</h3>
+<div class="mt2">A <span class="kwd hl" data-h="p">rating algorithm</span> turns the comparison results into a <b>score per model</b>, then ranks the models by score.</div>
+
+<div class="row mt6" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <ul class="d small">
+      <li>Comparative evaluation is new in AI but almost a <b>century old</b> elsewhere, especially in <b>sports</b> and <b>games</b> such as chess. Their rating algorithms carry over: <b>Elo</b>, <b>Bradley&ndash;Terry</b>, <b>TrueSkill</b>.</li>
+      <li><b>Chatbot Arena</b> first used Elo, then switched to <b>Bradley&ndash;Terry</b>: Elo turned out to be sensitive to the <b>order</b> of evaluators and prompts.</li>
+      <li>For a while it kept calling its ratings "Elo scores": the Bradley&ndash;Terry scores were scaled to look like Elo (&times; 400, + 1,000, then rescaled so <b>Llama-13b = 800</b>).</li>
+    </ul>
+    <div class="think mt4">Think of it like&hellip; chess ratings: a player rated higher should beat a lower-rated player more often than not.</div>
+  </div>
+  <svg class="ill" width="190pt" height="150pt" viewBox="0 0 190 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="10" width="62" height="74" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+      <path d="M10 26 H60 M10 40 H60 M10 54 H60 M10 68 H60" stroke="#6b7080" stroke-width="0.8"/>
+      <path d="M68 48 H90 M84 43 L91 48 L84 53" stroke="#1d2742" stroke-width="1.2"/>
+      <rect x="94" y="30" width="44" height="36" rx="5" stroke="#6a3d9a" stroke-width="1.3" fill="rgba(180,150,230,.25)"/>
+      <path d="M140 48 H152 M146 43 L153 48 L146 53" stroke="#1d2742" stroke-width="1.2"/>
+      <rect x="156" y="10" width="30" height="20" rx="3" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.35)"/>
+      <rect x="156" y="36" width="30" height="20" rx="3" stroke="#2c7a4b" stroke-width="1.1" fill="rgba(120,222,130,.2)"/>
+      <rect x="156" y="62" width="30" height="20" rx="3" stroke="#2c7a4b" stroke-width="1" />
+    </g>
+    <text x="35" y="22" text-anchor="middle" font-size="8">matches</text>
+    <text x="116" y="46" text-anchor="middle" font-size="8.5">rating</text>
+    <text x="116" y="57" text-anchor="middle" font-size="8.5">algorithm</text>
+    <text x="171" y="24" text-anchor="middle" font-size="8.5">#1</text>
+    <text x="171" y="50" text-anchor="middle" font-size="8.5">#2</text>
+    <text x="171" y="76" text-anchor="middle" font-size="8.5">#3</text>
+    <text x="95" y="108" text-anchor="middle" font-size="10" class="cv" fill="#6a3d9a">Elo, Bradley-Terry, TrueSkill</text>
+    <text x="95" y="128" text-anchor="middle" font-size="9" fill="#6b7080">score each model, then sort</text>
+  </svg>
+</div>
+
+<div class="row mt6" style="gap: 12pt; align-items: stretch;">
+  <div class="box small" data-box="purple" data-fill="rgba(180,150,230,.10)" style="flex: 1;"><b class="c-purple">When is a ranking correct?</b> When, for <b>any</b> pair, the higher-ranked model is more likely to win. If A ranks above B, users should prefer A <b>more than half the time</b>.<div class="mt4"><b>Worked check</b> <span class="c-grey">(made-up)</span>: ranking says A &gt; B; in 200 new matches A wins 116 (58%) &rarr; it held. Had A won 90 (45%), it would be wrong for that pair.</div></div>
+  <div class="box small" data-box="purple" style="flex: 1;"><b class="c-purple">So ranking is a prediction problem.</b> Build it from past matches; judge it by how well it <b>predicts future matches</b>. Different algorithms give different rankings, and there's <b>no ground truth</b>. (The author's analysis: Chatbot Arena's ranking is good, at least for pairs with enough matches.)</div>
+</div>
+
+
+<!-- challenges -->
+<div class="sec">
+  <h3 class="c-red" style="font-size: 15pt;">5.3 Challenges of comparative evaluation</h3>
+  <div class="small mt2">With pointwise evaluation the heavy lifting is designing the benchmark; ranking is easy. With comparative evaluation, <b>both</b> gathering signals and ranking are hard. Three common challenges:</div>
+
+  <div class="lab c-red mt6">Challenge 1: scalability bottlenecks</div>
+  <div class="row mt2" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <div class="small">It needs lots of data: the number of model <b>pairs grows quadratically</b> with the number of models (n models &rarr; n(n&minus;1)/2 pairs). In <b>January 2024</b>, LMSYS compared <b>57 models</b> with <b>244,000</b> comparisons. Sounds like a lot, but 57 models make <b>1,596 pairs</b>, so only about <b>153 comparisons per pair</b>: few, given how many tasks we want models to do.</div>
+      <ul class="d small mt4">
+        <li><b>Transitivity</b> helps: if A &gt; B and B &gt; C, assume A &gt; C without comparing them. But it's <b>unclear</b> this holds for AI: human preference isn't necessarily transitive (Boubdir et al.; Balduzzi et al.; Munos et al.), and different pairs are judged by <b>different people on different prompts</b>.</li>
+        <li><b>New models</b> must be compared with existing ones, which can <b>reshuffle</b> the old ranking. <b>Private models</b> (built on your company's data) need your own comparisons and leaderboard, or a paid private evaluation.</li>
+        <li><b>Fix:</b> smarter <b>matching algorithms</b>. Don't pick pairs at random: once a pair's outcome is clear, stop matching it, and sample the matches that <b>reduce the most uncertainty</b> in the overall ranking.</li>
+      </ul>
+    </div>
+    <div style="width: 172pt;">
+      <svg class="ill" width="172pt" height="112pt" viewBox="0 0 172 112">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 6 V92 H166" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M24 91 Q 90 88, 120 60 T 160 10" stroke="#c2352b" stroke-width="1.5"/>
+          <circle cx="40" cy="90" r="2.4" fill="#c2352b" stroke="#c2352b"/>
+          <circle cx="70" cy="85" r="2.4" fill="#c2352b" stroke="#c2352b"/>
+          <circle cx="158" cy="13" r="2.4" fill="#c2352b" stroke="#c2352b"/>
+        </g>
+        <text x="40" y="80" text-anchor="middle" font-size="8">5 &rarr; 10</text>
+        <text x="74" y="74" text-anchor="middle" font-size="8">10 &rarr; 45</text>
+        <text x="118" y="16" text-anchor="end" font-size="8.5" fill="#c2352b">57 &rarr; 1,596</text>
+        <text x="94" y="106" text-anchor="middle" font-size="8.5" fill="#6b7080">number of models</text>
+        <text x="12" y="50" text-anchor="middle" font-size="8.5" fill="#6b7080" transform="rotate(-90 12 50)">pairs</text>
+      </svg>
+      <svg class="ill mt6" width="172pt" height="104pt" viewBox="0 0 172 104">
+        <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="86" cy="16" r="13" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.2)"/>
+          <circle cx="30" cy="80" r="13" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.2)"/>
+          <circle cx="142" cy="80" r="13" stroke="#6a3d9a" stroke-width="1.2" fill="rgba(180,150,230,.2)"/>
+          <path d="M77 27 L40 68 M44 66 L40 69 L41 63" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M44 80 H126 M120 76 L127 80 L120 84" stroke="#1d2742" stroke-width="1.1"/>
+          <path d="M133 69 L96 28 M96 34 L95 28 L101 30" stroke="#c2352b" stroke-width="1.2" stroke-dasharray="3 2"/>
+        </g>
+        <text x="86" y="20" text-anchor="middle" font-size="10">A</text>
+        <text x="30" y="84" text-anchor="middle" font-size="10">B</text>
+        <text x="142" y="84" text-anchor="middle" font-size="10">C</text>
+        <text x="40" y="44" text-anchor="end" font-size="8">beats</text>
+        <text x="86" y="96" text-anchor="middle" font-size="8">beats</text>
+        <text x="132" y="44" font-size="8" fill="#c2352b">but C</text>
+        <text x="132" y="54" font-size="8" fill="#c2352b">beats A?</text>
+      </svg>
+      <div class="tiny c-grey center">like rock-paper-scissors: no single best</div>
+    </div>
+  </div>
+
+  <div class="lab c-red mt6">Challenge 2: lack of standardization and quality control</div>
+  <div class="row mt2" style="gap: 14pt; align-items: center;">
+    <div class="small" style="flex: 1;">One way to collect comparisons is to <b>crowdsource</b> them, as LMSYS Chatbot Arena does: anyone can type a prompt, get answers from two <b>anonymous</b> models and vote for the better one; the model names are shown only <b>after</b> the vote. <b class="c-green">Good:</b> a wide range of signals, and relatively <b>hard to game</b>. <b class="c-red">Bad:</b> hard to enforce standards and quality (next page).</div>
+    <svg class="ill" width="172pt" height="66pt" viewBox="0 0 172 66">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="20" width="40" height="26" rx="4" stroke="#1d2742" stroke-width="1.1"/>
+        <rect x="62" y="4" width="44" height="22" rx="4" stroke="#6a3d9a" stroke-width="1.1" fill="rgba(180,150,230,.2)"/>
+        <rect x="62" y="40" width="44" height="22" rx="4" stroke="#6a3d9a" stroke-width="1.1" fill="rgba(180,150,230,.2)"/>
+        <path d="M42 30 L60 16 M42 36 L60 50 M106 15 L124 30 M106 51 L124 36" stroke="#1d2742" stroke-width="1"/>
+        <rect x="126" y="20" width="44" height="26" rx="4" stroke="#2c7a4b" stroke-width="1.2" fill="rgba(120,222,130,.25)"/>
+      </g>
+      <text x="22" y="37" text-anchor="middle" font-size="8.5">prompt</text>
+      <text x="84" y="19" text-anchor="middle" font-size="8">model ?</text>
+      <text x="84" y="55" text-anchor="middle" font-size="8">model ?</text>
+      <text x="148" y="37" text-anchor="middle" font-size="8.5">vote</text>
+    </svg>
+  </div>
+</div>
+
+</div></body></html>

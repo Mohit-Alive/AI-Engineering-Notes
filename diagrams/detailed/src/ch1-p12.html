@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../hand/hand.css"><script src="../../hand/sketch.js"></script>
+<style>
+/* common */
+body { font-size: 11.6pt; line-height: 1.3; }
+.page { padding: 20pt 24pt 24pt 50pt; }
+h1 { font-size: 25pt; }
+h2.s { font-size: 21pt; margin-bottom: 2pt; }
+h2.s .n { color: var(--red); }
+h3.t { font-family: "Caveat"; font-weight: 700; font-size: 16.5pt; line-height: 1; display: inline-block; margin-bottom: 1pt; }
+p + p { margin-top: 3pt; }
+.small { font-size: 10.5pt; line-height: 1.26; }
+.tiny { font-size: 9.6pt; line-height: 1.22; }
+table.h th { font-size: 14pt; }
+table.h td { font-size: 10.7pt; line-height: 1.25; padding: 2pt 5pt; }
+.think { font-family: "Caveat"; font-size: 15pt; line-height: 1.08; color: var(--purple); }
+.think b { color: var(--purple); }
+.lbl { font-family: "Caveat"; font-weight: 700; font-size: 14.5pt; line-height: 1; }
+.why { font-size: 10.8pt; line-height: 1.26; }
+.why .lbl { color: var(--orange); }
+ul.d li { margin-top: 2pt; }
+.sec { margin-top: 9pt; }
+/* end common */
+table.tech td:first-child { white-space: nowrap; }
+table.f td:first-child { width: 120pt; }
+table.uc td:first-child { white-space: nowrap; font-weight: 700; }
+table.ex td:last-child { text-align: right; white-space: nowrap; }
+</style></head>
+<body><div class="page" data-tag="Ch 1 notes / page 12 of 23">
+
+<h3 class="t c-purple" style="font-size: 18.5pt;">2.5 &nbsp;Conversational bots</h3>
+<div class="row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <p class="small">Bots are versatile: they find information, explain concepts, brainstorm. They can be a <b>companion</b> or <b>therapist</b>, or imitate a personality (a "digital copy" of anyone). AI girlfriends and boyfriends became popular very fast; some people talk to bots more than to humans, and some worry AI will ruin dating. Researchers even used a <b>group of bots to simulate a society</b> and study social dynamics (Park et al., 2023).</p>
+    <ul class="d small mt2">
+      <li><b>Enterprises:</b> the most popular are <b>customer support bots</b>: they cut costs and reply faster than human agents. <b class="hl" data-h="p">Product copilots</b> guide customers through painful tasks: filing <b>insurance claims</b>, doing <b>taxes</b>, looking up corporate policies.</li>
+      <li><b>Not only text:</b> voice assistants (Google Assistant, Siri, Alexa) have existed for years; <b>3D bots</b> are common in games and growing in retail and marketing.</li>
+    </ul>
+  </div>
+  <div class="box small" data-box="purple" data-fill="#f5effb" style="width: 190pt;">
+    <b class="hl" data-h="p">Smart NPCs</b><br><b>NPC</b> = non-player character, the people in a game you don't control. Without AI they follow scripts with a few fixed lines. AI makes them <b>much smarter</b> (see NVIDIA's demos of <b>Inworld</b> and <b>Convai</b>), changing games like <b>The Sims</b> and <b>Skyrim</b> and enabling new kinds of games.
+    <svg class="ill mt4" width="170pt" height="54pt" viewBox="0 0 170 54">
+      <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="22" cy="16" r="9" stroke="#1d2742" stroke-width="1.3"/><path d="M8 50 Q22 26 36 50" stroke="#1d2742" stroke-width="1.3"/>
+        <rect x="46" y="4" width="118" height="30" rx="8" stroke="#6a3d9a" stroke-width="1.2" fill="#fdfbf4"/>
+        <path d="M52 30 L42 38 L58 33" stroke="#6a3d9a" stroke-width="1.2"/>
+      </g>
+      <text x="105" y="17" text-anchor="middle" font-size="9.5">"Back already? Did you find</text>
+      <text x="105" y="29" text-anchor="middle" font-size="9.5">the blacksmith's lost key?"</text>
+      <text x="105" y="50" text-anchor="middle" font-size="8.5" class="cv" fill="#6b7080">an AI NPC remembers you (made up)</text>
+    </svg>
+  </div>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 class="t c-blue" style="font-size: 18.5pt;">2.6 &nbsp;Information aggregation</h3>
+    <p class="small">Keeping up with emails, Slack messages and news is overwhelming; AI is good at <b>gathering and summarizing</b> information. Salesforce's 2023 Generative AI Snapshot Research: <b>74%</b> of generative AI users use it to distill complex ideas and summarize information.</p>
+    <ul class="d small mt2">
+      <li><b class="hl" data-h="b">Talk-to-your-docs</b>: apps that read your contracts, disclosures or papers and let you ask questions in conversation. AI can also summarize websites and research, and write reports.</li>
+      <li><b>Enterprises:</b> better information flow makes a company <b>leaner</b>, easing the load on middle management. AI can surface key facts about potential customers and analyze competitors.</li>
+    </ul>
+  </div>
+  <div class="sticky small" style="width: 196pt; margin-top: 6pt;">
+    <b>Instacart's "Fast Breakdown"</b><br>When Instacart opened an internal prompt marketplace, one of the most popular templates summarized meeting notes, emails and Slack threads into:
+    <div class="mt4" style="font-family: 'Patrick Hand';">&#9656; facts<br>&#9656; open questions<br>&#9656; action items</div>
+    <div class="mt2">The action items can go straight into a project tracker, assigned to the right owners.</div>
+  </div>
+</div>
+
+<div class="sec row" style="gap: 14pt; align-items: flex-start;">
+  <div style="flex: 1;">
+    <h3 class="t c-green" style="font-size: 18.5pt;">2.7 &nbsp;Data organization</h3>
+    <p class="small">We keep producing more data: photos, videos, logs, billions of new contracts a year. Most of it is <b class="hl" data-h="g">unstructured or semistructured</b> (not neat rows and columns, like a photo or a PDF), and it must be organized to be searchable later.</p>
+    <ul class="d small mt2">
+      <li>AI writes <b>text descriptions</b> of images and videos and matches text searches to visuals: <b>Google Photos</b> finds pictures from a query; <b>Google Image Search</b> can even generate an image if none matches.</li>
+      <li>AI is strong at <b>data analysis</b>: writing programs for charts, spotting outliers, forecasting revenue.</li>
+      <li>Enterprises <b>extract structured info</b> from unstructured data: simple (credit cards, driver's licenses, receipts, tickets, contact info in email footers) to complex (contracts, reports, charts). The <b>IDP</b> (intelligent data processing) industry is estimated to reach <b>$12.81 billion by 2030</b>, growing <b>32.9% a year</b>.</li>
+    </ul>
+  </div>
+  <svg class="ill" width="196pt" height="150pt" viewBox="0 0 196 150">
+    <g class="hand" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="8" width="70" height="96" rx="3" stroke="#1d2742" stroke-width="1.3" fill="#fffdf6"/>
+      <path d="M20 22 H70 M20 34 H64 M20 46 H68 M20 58 H52 M20 76 H70 M20 88 H60" stroke="#9aa0ad" stroke-width="1"/>
+      <path d="M86 56 H112 M106 51 L113 56 L106 61" stroke="#2c7a4b" stroke-width="1.4"/>
+      <rect x="118" y="20" width="74" height="72" rx="2" stroke="#2c7a4b" stroke-width="1.3" fill="#eef8ec"/>
+      <path d="M118 38 H192 M118 56 H192 M118 74 H192 M150 20 V92" stroke="#2c7a4b" stroke-width="1"/>
+    </g>
+    <text x="45" y="118" text-anchor="middle" font-size="10">receipt / contract</text>
+    <text x="45" y="130" text-anchor="middle" font-size="9" fill="#6b7080">(unstructured)</text>
+    <text x="122" y="33" font-size="8.5">store</text><text x="154" y="33" font-size="8.5">Cafe Mo</text>
+    <text x="122" y="51" font-size="8.5">date</text><text x="154" y="51" font-size="8.5">3 May</text>
+    <text x="122" y="69" font-size="8.5">total</text><text x="154" y="69" font-size="8.5">$12.40</text>
+    <text x="122" y="87" font-size="8.5">tax</text><text x="154" y="87" font-size="8.5">$1.10</text>
+    <text x="155" y="108" text-anchor="middle" font-size="10" fill="#2c7a4b">neat table</text>
+    <text x="155" y="120" text-anchor="middle" font-size="9" fill="#6b7080">(structured, searchable)</text>
+    <text x="98" y="146" text-anchor="middle" font-size="9" class="cv" fill="#6b7080">made-up receipt values</text>
+  </svg>
+</div>
+
+<div class="sec">
+  <h3 class="t c-red" style="font-size: 18.5pt;">2.8 &nbsp;Workflow automation</h3>
+  <div class="row" style="gap: 14pt; align-items: flex-start;">
+    <div style="flex: 1;">
+      <p class="small">Ultimately, AI should <b>automate as much as possible</b>. For people: booking restaurants, requesting refunds, planning trips, filling out forms. For enterprises: lead management, invoicing, reimbursements, customer requests, data entry. An exciting case: AI can <b>synthesize data</b> or <b>create labels</b> (with humans in the loop to improve them), which then improves the models themselves (Ch 8).</p>
+    </div>
+    <div class="box small" data-box="red" data-fill="#fdf0ee" style="width: 236pt;">
+      Many tasks need <b>external tools</b>. To book a restaurant, an app may need to search the web for the number, use your phone to call, and add the booking to your calendar. AIs that can <b>plan and use tools</b> are called <b class="hl" data-h="p">agents</b>. Interest in them borders on obsession, with reason: they could make everyone far more productive (Ch 6).
+    </div>
+  </div>
+</div>
+
+</div></body></html>
